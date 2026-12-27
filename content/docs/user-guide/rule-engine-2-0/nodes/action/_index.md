@@ -20,7 +20,7 @@ hide_children = true
 | [math function](/docs/user-guide/rule-engine-2-0/nodes/action/math-function/) | Calculates a value with a math operation or formula and saves it | Success |
 | [rpc call request](/docs/user-guide/rule-engine-2-0/nodes/action/rpc-call-request/) | Sends a command to a device and passes on its answer | Success |
 | [rpc call reply](/docs/user-guide/rule-engine-2-0/nodes/action/rpc-call-reply/) | Answers a command that a device sent, for example on MQTT `v1/devices/me/rpc/request/{id}` | Success |
-| [rest call reply](/docs/user-guide/rule-engine-2-0/nodes/action/rest-call-reply/) | Answers a REST API call that was sent into the rule engine | Success |
+| [rest call reply](/docs/user-guide/rule-engine-2-0/nodes/action/rest-call-reply/) | Answers a REST API call that was sent into the rule engine (nothing to answer in 4.4.3.30) | Success |
 | [integration downlink](/docs/user-guide/rule-engine-2-0/nodes/action/integration-downlink/) | Sends the message out through an integration | Success |
 | [device state](/docs/user-guide/rule-engine-2-0/nodes/action/device-state/) | Reports device activity, connect and disconnect events | Success |
 | [gps geofencing events](/docs/user-guide/rule-engine-2-0/nodes/action/gps-geofencing-events/) | Reports when a device enters or leaves an area, or stays inside or outside | Entered, Left, Inside, Outside |

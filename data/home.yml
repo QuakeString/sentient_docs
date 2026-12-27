@@ -24,5 +24,5 @@ changes:
   items:
     - {title: Versioned docs, path: /docs/, text: "pick your release from the version menu at the top"}
     - {title: Offline search, path: /docs/, text: "search works without internet access"}
-    - {title: Review in progress, path: /docs/, text: "pages marked as carried over are being checked against SENTIENT"}
+    - {title: Videos, path: /docs/videos/, text: "54 short training videos, each on the page it belongs to"}
     - {title: Coming soon, path: /docs/troubleshooting/, text: "pages marked SOON show the outline of a page being written"}

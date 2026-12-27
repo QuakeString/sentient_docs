@@ -33,7 +33,7 @@ For an offline plant, run [Ollama](https://ollama.com) on a PC with a suitable G
 | **GitHub Models** | **Personal access token**, **Model ID** |
 | **Ollama** | **Base URL** such as `http://192.168.10.5:11434`, **Model ID** such as `llama3.1:8b`, and **Authentication**: **None**, **Basic** (user name and password) or **Token** |
 
-> **Note for 4.3.0.57:** **Amazon Bedrock** and **Google Vertex AI Gemini** can be chosen but do not work yet: requests fail with a message saying so.
+> **Note for 4.4.3.30:** **Amazon Bedrock** and **Google Vertex AI Gemini** can be chosen but do not work yet: requests fail with a message saying so.
 
 Keys are stored encrypted and shown masked after you save.
 

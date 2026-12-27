@@ -28,7 +28,7 @@ Every notification for you appears in the bell at the top right of SENTIENT as s
 | **SMS** | At the phone number in the user's profile | [SMS provider](/docs/user-guide/ui/sms-provider-settings/) |
 | **Telegram**, **WhatsApp** | At the account the user linked | [Notification channels](/docs/user-guide/notification-channels/) |
 | **Mobile app** | As a push message | [Notification channels](/docs/user-guide/notification-channels/#mobile-app-push) |
-| **Slack**, **Microsoft Teams** | In a channel or direct message. From the release after 4.3.0.57 | [Slack](/docs/user-guide/ui/slack-settings/), [Microsoft Teams](/docs/user-guide/ui/microsoft-teams-settings/) |
+| **Slack**, **Microsoft Teams** | In a channel or direct message | [Slack](/docs/user-guide/ui/slack-settings/), [Microsoft Teams](/docs/user-guide/ui/microsoft-teams-settings/) |
 
 A method that is not set up cannot be chosen. Each user can switch methods off for each kind of notification under their initials › **Account** › **Notification settings**.
 
@@ -76,7 +76,7 @@ A **rule** sends a template to recipients when its trigger fires. Click **+** in
 | **Alarm comment** | Someone comments on an alarm | Alarm types, severities; **Notify only user comments** |
 | **Alarm assignment** | An alarm is assigned or unassigned | Alarm types, severities |
 
-> **Note for 4.3.0.57:** the system administrator's triggers (**Entities limit**, **API usage limit**, **Exceeded rate limits**, **New platform version**, **Rule engine lifecycle event**, **Edge connection**, **Edge communication failure**, **Task processing failure**, **Resources shortage**) can be saved but do not send anything yet. Licence limit warnings are sent.
+> **Note for 4.4.3.30:** the system administrator's triggers **Entities limit**, **New platform version**, **Task processing failure** and **Resources shortage** can be saved but do not send anything yet.
 
 ### Escalation for alarms
 

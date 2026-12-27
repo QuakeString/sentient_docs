@@ -6,7 +6,7 @@ description = "The widgets and widget bundles that come with SENTIENT, how to fi
 status = "checked"
 checked = "4.3.0.57"
 +++
-The **widgets library** holds every widget you can put on a [dashboard](/docs/user-guide/dashboards/). SENTIENT 4.3.0.57 ships about 1,350 widgets and symbols in 44 **bundles**. You add them from a dashboard in edit mode with **Add widget**; the library pages are for looking through them and for managing your own.
+The **widgets library** holds every widget you can put on a [dashboard](/docs/user-guide/dashboards/). SENTIENT IIoT ships about 1,350 widgets and symbols in 44 **bundles**. You add them from a dashboard in edit mode with **Add widget**; the library pages are for looking through them and for managing your own.
 
 Open **Resources > Widgets library** in the left menu. It has two lists:
 

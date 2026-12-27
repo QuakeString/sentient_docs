@@ -8,6 +8,8 @@ status = "checked"
 checked = "4.4.3.30"
 hide_children = true
 +++
+{{ video(n="5.6") }}
+
 An integration brings data into SENTIENT IIoT from a system that does not speak the device API: a LoRaWAN network server, an MQTT broker of another vendor, a message queue, a cloud service that pushes over HTTP, or devices that send raw TCP or UDP frames.
 
 Each integration has an **uplink data converter**, a short script that turns the incoming message into a device name, telemetry and attributes. From there the data takes the normal path: the device is found or created, and the message goes through the rule engine like any other.

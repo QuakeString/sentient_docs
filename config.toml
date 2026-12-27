@@ -208,7 +208,7 @@ go_home = "Về trang chủ tài liệu"
 
 [extra]
 # The docs version this build describes. tools/build.sh overrides it per version branch.
-version = "4.3.0.57"
+version = "4.4.3.30"
 versions_url = "/versions.json"
 repo_edit_url = "https://github.com/QuakeString/sentient_docs/edit/master/content/"
 

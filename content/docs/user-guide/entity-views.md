@@ -9,13 +9,7 @@ checked = "4.3.0.57"
 +++
 An **entity view** is meant to show a customer only part of a device or asset: chosen time-series keys and attributes, and only for a period, for example while the customer rents the machine. Several views of one device can go to different customers.
 
-<div class="st-callout warn">
-
-**In 4.3.0.57 entity views do not show data.** You can create and assign them, but widgets that use a view stay empty, and reading its time series through the REST API fails with "Unsupported entity type for telemetry". **From the release after 4.3.0.57** views work as described on this page. Until then, use one of the ways below.
-
-</div>
-
-### In 4.3.0.57: share part of a device's data another way
+### Other ways to share part of a device's data
 
 | Need | Do this |
 |---|---|
@@ -36,8 +30,6 @@ Open **Entities > Entity views** in the left menu, click **+** and fill in:
 | **Client attributes**, **Shared attributes**, **Server attributes** | The attributes the view shows |
 
 ## What a view shows
-
-*From the release after 4.3.0.57.*
 
 - **Time series:** the target's values for the listed keys, only between the start and end time. This holds everywhere: the **Latest telemetry** tab, dashboards and live updates, and the REST API (`GET /api/plugins/telemetry/ENTITY_VIEW/{id}/values/timeseries`). When the target's newest value is after the end time, the view shows the last value inside its period.
 - **Attributes:** saving the view copies the listed client, server and shared attributes from the target onto the view. After that, a [copy to view](/docs/user-guide/rule-engine-2-0/nodes/action/copy-to-view/) rule node keeps them up to date when they change.

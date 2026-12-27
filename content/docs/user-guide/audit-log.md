@@ -6,6 +6,8 @@ description = "See who did what and when: sign-ins, changes to devices and dashb
 status = "checked"
 checked = "4.4.3.30"
 +++
+{{ video(n="8.4") }}
+
 The **audit log** records what users do: who signed in, who changed a device, who sent a command, who acknowledged an alarm. Use it to find out what happened, and to show an auditor that changes are traceable.
 
 ## Open it

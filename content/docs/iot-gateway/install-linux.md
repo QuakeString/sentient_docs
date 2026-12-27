@@ -5,9 +5,9 @@ weight = 222
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
-SENTIENT Gateway runs on Linux as a systemd service or in a Docker container. Both run the same program, so the choice depends only on how you run other software on that machine. This page was checked against gateway 4.14.0.
+SENTIENT Gateway runs on Linux as a systemd service or in a Docker container. Both run the same program, so the choice depends only on how you run other software on that machine. This page was checked against gateway 4.21.0.
 
 You need a gateway device in SENTIENT first: open **Entities > Gateways**, click **+**, give it a name and click **Create**. The machine must reach SENTIENT's MQTT port, normally **1883**.
 

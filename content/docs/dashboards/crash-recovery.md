@@ -7,7 +7,6 @@ weight = 72
 status = "checked"
 checked = "4.3.0.57"
 +++
-> **From the release after 4.3.0.57.** In 4.3.0.57, unsaved dashboard edits exist only in the open tab. Save often, especially on large SCADA screens.
 
 While you edit a dashboard, SENTIENT keeps a copy of your unsaved changes in the browser. If the browser crashes, the computer restarts or the tab is closed without saving, the changes are not lost: the next time you open the dashboard, SENTIENT offers them back.
 

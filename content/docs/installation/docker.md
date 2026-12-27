@@ -103,7 +103,7 @@ The files use `quakestring/sentient:latest`. On a plant system, pin the release 
 
 ```yaml
   sentient:
-    image: "quakestring/sentient:4.3.0.57"
+    image: "quakestring/sentient:4.4.3.30"
 ```
 
 To upgrade, see [Upgrade and roll back](/docs/operations/upgrade/).

@@ -26,7 +26,7 @@ error_id = "ST-AUTH-008"
 - Set the phone's time to automatic and try a fresh code.
 - For e-mail or SMS, use **Resend code** and enter the newest code.
 - Use one of your backup codes if you have them.
-- Lost the authenticator and the backup codes: from the release after 4.3.0.57, an administrator can open the user and use **Reset two-factor authentication**. In 4.3.0.57, contact support.
+- Lost the authenticator and the backup codes: an administrator can open the user and use **Reset two-factor authentication**.
 
 ## Check that it worked
 

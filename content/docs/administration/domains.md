@@ -8,7 +8,7 @@ weight = 169
 status = "checked"
 checked = "4.3.0.57"
 +++
-A **domain** is a host name users type to reach SENTIENT, for example `sentient.example.com`. In SENTIENT 4.3.0.57, domains decide which [OAuth 2.0](/docs/user-guide/oauth-2-support/) sign-in buttons the sign-in page shows: a provider's button appears only on the domains it is linked to.
+A **domain** is a host name users type to reach SENTIENT, for example `sentient.example.com`. Domains decide which [OAuth 2.0](/docs/user-guide/oauth-2-support/) sign-in buttons the sign-in page shows: a provider's button appears only on the domains it is linked to.
 
 The system administrator manages them under **Security > OAuth 2.0 > Domains**.
 

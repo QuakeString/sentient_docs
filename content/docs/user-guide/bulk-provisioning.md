@@ -1,6 +1,6 @@
 +++
 title = "Bulk provisioning"
-description = "Add many devices at once in SENTIENT 4.3.0.57: the state of CSV import, and the ways that work today."
+description = "Add many devices or assets at once: import from a CSV file, through the gateway, by provisioning, or with a script."
 
 [extra]
 status = "checked"
@@ -8,15 +8,22 @@ checked = "4.3.0.57"
 +++
 **Bulk provisioning** means adding many devices or assets at once, for example the 200 meters of a new building, instead of one by one.
 
-> **Note for 4.3.0.57:** CSV import does not work yet. **Import device** under **Entities > Devices** does not read the rows of your file, and **Import assets** fails. Do not use them in 4.3.0.57: the device import can add test devices named `csv-device-1` to `csv-device-5`; delete them if you see them. A later version will add CSV import. Use one of the ways below meanwhile. CSV import of devices and assets is fixed for the release after 4.3.0.57: it reads your rows through the column mapping (name, type, label, description, gateway flag, attributes, time series and access token, MQTT basic or X.509 credentials), can update entities with the same name, and lists failed rows by line.
-
-## Ways that work
+## The ways
 
 | Way | Best for |
 |---|---|
+| **CSV import** | A list in a spreadsheet, below |
 | **Through the gateway** | PLCs, Modbus and OPC UA equipment. The [SENTIENT Gateway](/docs/iot-gateway/) creates a device in SENTIENT for each device in its connector settings the first time it sends data. Nothing to add by hand |
 | **Device provisioning** | Devices with their own MQTT, HTTP or CoAP client. Each device adds itself on first start with the profile's key and secret. See [Device profiles](/docs/user-guide/device-profiles/#device-provisioning) |
-| **REST API script** | A list in a spreadsheet. A short script reads it and calls the API for each row, below |
+| **REST API script** | A list that another program produces. A short script calls the API for each row, below |
+
+## Import from a CSV file
+
+1. Save the list as a CSV file with a header row, one device or asset per row.
+2. Open **Entities > Devices** (or **Assets**), click **+** and **Import device** (**Import assets**).
+3. Choose the file, then say for each column what it is: name, type, label, description, gateway, an attribute, a time series value, or the credentials (access token, MQTT or X.509).
+4. With **Update existing** on, a row whose name already exists updates that device instead of failing.
+5. Start the import. Rows that fail are listed with their line number.
 
 ## Add devices from a list with the REST API
 

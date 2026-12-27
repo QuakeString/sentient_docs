@@ -18,13 +18,13 @@ error_id = "ST-AUTH-005"
 
 ## Why it happens
 
-In 4.3.0.57 every password must have 8 to 72 characters and at least three of: a lowercase letter, an uppercase letter, a digit, a special character. The password policy fields in **Security settings** are not applied yet.
+The password does not meet the password policy under **Security settings**. Until a policy is saved, a password needs at least 8 characters with an uppercase letter, a lowercase letter and a digit.
 
-From the release after 4.3.0.57, the password policy applies instead, with messages such as `Password must be at least N characters long.` or `Password must not contain spaces.`, listing every rule the password breaks.
+The message lists every rule the password breaks, such as `Password must be at least N characters long.` or `Password must not contain spaces.`.
 
 ## Fix it
 
-Choose a password that meets the rules in the message. `Plant2025` meets the 4.3.0.57 rule; `plant2025` does not.
+Choose a password that meets the rules in the message. `Plant2025` meets the default rule; `plant2025` does not.
 
 ## Check that it worked
 

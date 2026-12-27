@@ -7,6 +7,8 @@ aliases = ["/docs/iot-gateway/mqtt/", "/docs/iot-gateway/resources/mqtt-gui-exte
 status = "checked"
 checked = "gateway 4.21.0"
 +++
+{{ video(n="2.7") }}
+
 The **MQTT** connector connects the gateway to an MQTT broker at the site, for example the broker of a machine line or of a sensor network. The gateway subscribes to topics, reads each message and sends the values to SENTIENT IIoT as devices.
 
 A sensor that can send in the SENTIENT IIoT format needs no gateway. It connects directly; see [How to connect your device](/docs/reference/protocols/).

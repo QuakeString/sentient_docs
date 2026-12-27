@@ -57,7 +57,7 @@ Click a profile to open it. The tabs are:
 | **MQTT** | MQTT devices whose topics or payload format you cannot change |
 | **CoAP** | CoAP devices that send Protobuf or need special power-saving settings |
 | **SNMP** | Network equipment read by SENTIENT over SNMP |
-| **LWM2M** | Not available in 4.3.0.57: SENTIENT does not run an LwM2M server yet |
+| **LWM2M** | For LwM2M devices: which resources are read and observed, and under which keys they are stored. See [LwM2M](/docs/reference/lwm2m-api/) |
 
 ### MQTT
 
@@ -70,7 +70,7 @@ Click a profile to open it. The tabs are:
 | **Use Json format for default downlink topics** | With Protobuf, still send attribute updates and commands on the standard `v1/devices/me/…` topics as JSON |
 | **Send PUBACK on PUBLISH message validation failure** | By default SENTIENT closes the connection when a message cannot be read. When on, it acknowledges the message and keeps the connection |
 
-> **Note for 4.3.0.57:** the **MQTT Sparkplug B** option can be switched on, but SENTIENT does not decode Sparkplug messages yet.
+> **Note for 4.4.3.30:** the **MQTT Sparkplug B** option can be switched on, but SENTIENT does not decode Sparkplug messages yet.
 
 ## Device provisioning
 

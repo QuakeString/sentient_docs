@@ -126,6 +126,8 @@ toc:
     section:
     - title: Overview
       path: /docs/dashboards/
+    - title: A dashboard without login
+      path: /docs/dashboards/sharing/
     - title: Drafts and crash recovery
       path: /docs/dashboards/crash-recovery/
     - title: Industrial equipment widgets
@@ -270,12 +272,18 @@ toc:
     path: /docs/asset-health/
   - title: Set up a machine
     path: /docs/asset-health/machine-setup/
+  - title: Sensors
+    path: /docs/asset-health/sensors/
+  - title: The page of a machine
+    path: /docs/asset-health/machine-page/
   - title: Vibration analysis
     path: /docs/asset-health/vibration-analysis/
   - title: Waterfall views
     path: /docs/asset-health/waterfall/
   - title: Work orders
     path: /docs/asset-health/work-orders/
+  - title: Inspection routes
+    path: /docs/asset-health/inspection-routes/
 
 - title: AI features
   section:

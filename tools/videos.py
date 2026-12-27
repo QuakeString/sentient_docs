@@ -33,7 +33,7 @@ PAGES = {
     "3.4": ["user-guide/ui/layouts"], "3.5": ["user-guide/scada/_index"], "3.6": ["user-guide/ui/widget-actions"],
     "3.7": ["dashboards/scada-editor"], "3.8": ["dashboards/sharing"],
     "4.1": ["user-guide/alarm-rules"], "4.2": ["user-guide/alarms"], "4.3": ["user-guide/notifications"],
-    "5.1": ["user-guide/calculated-fields/_index"], "5.2": ["user-guide/calculated-fields/aggregation"],
+    "5.1": ["user-guide/calculated-fields/_index"], "5.2": ["user-guide/calculated-fields/time-series-data-aggregation-calculated-field"],
     "5.3": ["user-guide/rule-engine-2-0/overview"], "5.4": ["user-guide/rhai"], "5.5": ["solution-hub/pipelines"],
     "5.6": ["user-guide/integrations/_index"],
     "6.1": ["reports/templates"], "6.2": ["reports/scheduling"], "6.3": ["user-guide/recipes"], "6.4": ["user-guide/scheduler"],

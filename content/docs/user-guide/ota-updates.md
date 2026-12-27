@@ -8,12 +8,6 @@ checked = "4.3.0.57"
 +++
 **OTA** (over-the-air) updates let you keep firmware and software packages in SENTIENT, say which device or device profile should run which version, and let the devices fetch their package.
 
-<div class="st-callout warn">
-
-**In 4.3.0.57 only part of the update chain works.** You can upload and assign packages, and **CoAP** devices can download a package assigned to the device itself. SENTIENT does not tell devices about a new package, MQTT and HTTP devices cannot download, and the state a device reports is not followed. **From the release after 4.3.0.57** the whole chain on this page works.
-
-</div>
-
 ## Upload a package
 
 Open **Advanced features > OTA updates** in the left menu and click **+**.
@@ -39,11 +33,8 @@ The total size of a tenant's packages may be limited in its [tenant profile](/do
 
 A device's own assignment wins over its profile's. The lists offer only packages of that device profile that have a file or a URL.
 
-In 4.3.0.57 the CoAP download serves only a package assigned to the device itself; a package set only on the profile is not served. Assign packages per device there.
 
 ## What the device receives
-
-*From the release after 4.3.0.57.*
 
 When a package is assigned, SENTIENT sets these **shared attributes** on the device:
 
@@ -74,8 +65,6 @@ After `UPDATED` it can also send `current_fw_title` and `current_fw_version`.
 
 ## Download over MQTT
 
-*From the release after 4.3.0.57.*
-
 1. Subscribe to `v2/fw/response/+/chunk/+` and `v2/fw/error`.
 2. Publish the chunk size in bytes, as text (for example `4096`), to `v2/fw/request/{requestId}/chunk/{n}`, with `n` counting from `0`. `requestId` is any id you choose.
 3. Each chunk arrives on `v2/fw/response/{requestId}/chunk/{n}`. Ask for the next one until a chunk comes back **empty**: the download is complete.
@@ -83,8 +72,6 @@ After `UPDATED` it can also send `current_fw_title` and `current_fw_version`.
 Use `v2/sw/...` for software.
 
 ## Download over HTTP
-
-*From the release after 4.3.0.57.*
 
 ```text
 GET http://sentient.example.com:8080/api/v1/ACCESS_TOKEN/firmware?title=pump-controller&version=2.4.1&size=4096&chunk=0

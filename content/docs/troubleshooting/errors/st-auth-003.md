@@ -18,7 +18,7 @@ error_id = "ST-AUTH-003"
 
 The account reached the maximum number of failed sign-ins in a row, 5 by default. The lockout protects against password guessing. It ends by itself after 5 minutes.
 
-In 4.3.0.57 the limit is always 5. From the release after 4.3.0.57, the **Maximum number of failed login attempts** in **Security settings** sets it.
+The **Maximum number of failed login attempts** in **Security settings** sets the limit; it is 5 unless changed.
 
 ## Fix it
 

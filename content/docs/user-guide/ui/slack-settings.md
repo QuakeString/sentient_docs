@@ -6,7 +6,6 @@ description = "Send SENTIENT notifications and rule chain messages to Slack chan
 status = "checked"
 checked = "4.3.0.57"
 +++
-> **From the release after 4.3.0.57.** In 4.3.0.57, Slack messages are not delivered. Until you update, send alarms by [email, SMS, Telegram or WhatsApp](/docs/user-guide/notification-channels/), or email them to the Slack channel's own address (channel details › **Integrations** › **Send emails to this channel**).
 
 SENTIENT posts to Slack through a Slack app (a bot) in your workspace.
 

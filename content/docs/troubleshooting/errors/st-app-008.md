@@ -25,7 +25,7 @@ error_id = "ST-APP-008"
 ## Fix it
 
 1. Check host, port and security with your mail provider's settings: port 465 usually uses TLS, port 587 STARTTLS.
-2. For Gmail and Microsoft 365, create an app password and check that SMTP sign-in is allowed for the mailbox. OAuth 2.0 sign-in to the mail server is not supported in 4.3.0.57.
+2. For Gmail and Microsoft 365, create an app password and check that SMTP sign-in is allowed for the mailbox. OAuth 2.0 sign-in to the mail server is not supported.
 3. From the server, test the port, for example `nc -vz smtp.example.com 587`.
 
 ## Check that it worked

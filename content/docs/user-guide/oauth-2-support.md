@@ -57,7 +57,7 @@ The **Mapper** decides which SENTIENT user an OAuth sign-in belongs to:
 | **Customer name pattern** | Optional: makes the created user a user of this customer instead of a tenant administrator |
 | **Default dashboard name**, **Always fullscreen** | What the created user sees first |
 
-Mapper type **Basic** fits most providers; **GitHub** reads the email from GitHub's own address; **Custom** asks your own web service to decide. Apple sign-in is not supported in 4.3.0.57.
+Mapper type **Basic** fits most providers; **GitHub** reads the email from GitHub's own address; **Custom** asks your own web service to decide. Apple sign-in is not supported.
 
 > Users created this way become **tenant administrators** unless you set a customer name pattern. With **Allow user creation** on, limit the provider to your own company's accounts, or anyone with an account there gets administrator rights. With the **Domain** or **Email** strategy, every new email domain or address even gets a tenant of its own. For a plant, use **Custom** with your tenant's exact name.
 

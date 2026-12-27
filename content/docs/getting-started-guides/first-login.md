@@ -23,7 +23,7 @@ Open `http://<server>:8080` in Chrome, Edge or Firefox. On the server itself, th
 
 ![The SENTIENT sign-in page](/images/st/login.webp)
 
-The version at the bottom of the page, for example **SENTIENT 4.3.0.57**, is the release you are running. Use it to pick the matching version of this manual in the version menu at the top. The buttons at the top right switch between the light, automatic and dark themes.
+The version at the bottom of the page, for example **SENTIENT 4.4.3.30**, is the release you are running. Use it to pick the matching version of this manual in the version menu at the top. The buttons at the top right switch between the light, automatic and dark themes.
 
 ## 2. Sign in as the system administrator
 

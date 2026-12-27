@@ -41,10 +41,14 @@ toc:
     path: /docs/iot-gateway/config/ethercat/
   - title: EtherNet/IP
     path: /docs/iot-gateway/config/ethernet-ip/
+  - title: FANUC FOCAS
+    path: /docs/iot-gateway/config/focas/
   - title: FTP
     path: /docs/iot-gateway/config/ftp/
   - title: IEC 61850
     path: /docs/iot-gateway/config/iec61850/
+  - title: IO-Link master
+    path: /docs/iot-gateway/config/io-link/
   - title: KNX
     path: /docs/iot-gateway/config/knx/
   - title: Mitsubishi MC protocol

@@ -18,7 +18,7 @@ The system administrator opens **Mobile center** in the left menu. It has three 
 | **Bundles** | An Android and an iOS application that belong together, with the **Layout** of the app's menu (which pages it shows, in which order, and your own pages) and the **OAuth 2.0 clients** offered in the app |
 | **QR code widget** | What the QR code card on the home page shows, see [Mobile app QR code](/docs/user-guide/ui/mobile-qr-code/) |
 
-> **Note for 4.3.0.57:** the app does not yet receive the OAuth 2.0 clients of a bundle, so OAuth sign-in in the app is not available. **Enable Self registration** has no effect yet.
+> **Note for 4.4.3.30:** the app does not yet receive the OAuth 2.0 clients of a bundle, so OAuth sign-in in the app is not available. **Enable Self registration** has no effect yet.
 
 ## Related
 

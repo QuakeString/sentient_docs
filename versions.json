@@ -1,11 +1,13 @@
 {
-  "latest": "4.3.0.57",
+  "latest": "4.4.3.30",
   "versions": [
     {
-      "version": "4.3.0.57",
+      "version": "4.4.3.30",
       "path": "/",
       "note": "Latest",
-      "releases": ["4.3.0.57"]
+      "releases": [
+        "4.4.3.30"
+      ]
     }
   ]
 }

@@ -8,13 +8,11 @@ aliases = ["/docs/mobile/qr-code-settings/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
-The home page of SENTIENT shows a **QR code**. Scanned with a phone, it signs the user in to the SENTIENT mobile app with their own account, without typing the server address or password.
+The home page of SENTIENT IIoT shows a **QR code**. Scanned with a phone, it signs the user in to the SENTIENT mobile app with their own account, without typing the server address or password.
 
 ## Get the app
 
-The SENTIENT mobile app is for Android. It is not in Google Play: download the APK named `SENTIENT-mobile-app-<version>` from the [SENTIENT releases page](https://github.com/QuakeString/sentient-release/releases), open it on the phone and allow the installation when Android asks. See [Mobile app](/docs/mobile/).
-
-> **Note for 4.3.0.57:** the QR code widget shows **Google Play** and **App Store** badges and, scanned without the app installed, leads to a store. Ignore them and install the APK as above.
+The SENTIENT IIoT app is for Android. Install it from Google Play; see [Install the app and sign in](/docs/mobile/getting-started/). The QR code, scanned on a phone without the app, opens a page where the app can be downloaded.
 
 ## Sign in with the QR code
 

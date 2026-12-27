@@ -5,9 +5,9 @@ weight = 221
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
-On Windows, SENTIENT Gateway runs as a Windows service named **SentientGateway**. The setup program installs the service, connects it to SENTIENT, and sets up the [local web page](/docs/iot-gateway/admin-ui/). This page was checked against gateway 4.14.0.
+On Windows, SENTIENT Gateway runs as a Windows service named **SentientGateway**. The setup program installs the service, connects it to SENTIENT, and sets up the [local web page](/docs/iot-gateway/admin-ui/). This page was checked against gateway 4.21.0.
 
 ## Before you start
 

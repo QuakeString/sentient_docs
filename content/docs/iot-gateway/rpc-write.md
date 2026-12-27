@@ -51,7 +51,7 @@ The summary line says how many of the keys will be added.
 
 **Add to RPC write** works for Modbus (single device mode), OPC UA, Siemens S7, Beckhoff ADS, MELSEC MC Protocol, Omron FINS, EtherNet/IP, EtherCAT, IEC 61850, PROFINET, DNP3 and SNMP. For BACnet and KNX, add write keys by hand.
 
-The gateway's [local web page](/docs/iot-gateway/admin-ui/) has the same buttons on a device's keys for Modbus, OPC UA, S7, ADS, MC Protocol, FINS, EtherCAT and EtherNet/IP (gateway 4.14.0 and later).
+The gateway's [local web page](/docs/iot-gateway/admin-ui/) has the same buttons on a device's keys for Modbus, OPC UA, S7, ADS, MC Protocol, FINS, EtherCAT and EtherNet/IP.
 
 ## Write from a dashboard
 

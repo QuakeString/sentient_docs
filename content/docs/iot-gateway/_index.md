@@ -37,6 +37,8 @@ A connector is one protocol. A gateway runs as many connectors as you need.
 | [OPC UA](/docs/iot-gateway/config/opc-ua/) | Machines and control systems with an OPC UA server |
 | [EtherNet/IP](/docs/iot-gateway/config/ethernet-ip/) | Allen-Bradley and other CIP controllers |
 | [Beckhoff ADS](/docs/iot-gateway/config/ads/) | TwinCAT controllers |
+| [FANUC FOCAS](/docs/iot-gateway/config/focas/) | FANUC CNC machines |
+| [IO-Link master](/docs/iot-gateway/config/io-link/) | Smart sensors on an IO-Link master, without a PLC |
 | [MC Protocol](/docs/iot-gateway/config/mcprotocol/) | Mitsubishi MELSEC |
 | [FINS](/docs/iot-gateway/config/fins/) | Omron |
 | [PROFINET](/docs/iot-gateway/config/profinet/) | PROFINET IO devices |

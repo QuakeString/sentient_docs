@@ -51,7 +51,7 @@ With rows selected, **Add to RPC write** and **Add to attribute updates** turn t
 
 With a cell selected, **Ctrl+Shift+←** and **Ctrl+Shift+→** make its column narrower or wider, and **Ctrl+Shift+0** resets it.
 
-From the release after 4.3.0.57, you can also drag the right edge of a column header, and double-click the edge to reset it.
+You can also drag the right edge of a column header, and double-click the edge to reset it.
 
 ## Related
 

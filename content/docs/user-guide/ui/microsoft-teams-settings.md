@@ -6,7 +6,6 @@ description = "Send SENTIENT notifications and rule chain messages to Microsoft 
 status = "checked"
 checked = "4.3.0.57"
 +++
-> **From the release after 4.3.0.57.** In 4.3.0.57, Teams messages are not delivered. Until you update, send alarms by [email, SMS, Telegram or WhatsApp](/docs/user-guide/notification-channels/), or email them to the channel (the channel's **⋯** menu › **Get email address**).
 
 SENTIENT posts to a Teams channel through the channel's **webhook URL**. Nothing needs to be set up in SENTIENT's settings.
 

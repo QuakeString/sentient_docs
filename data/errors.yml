@@ -177,7 +177,7 @@ areas:
     cause: |
       The account reached the maximum number of failed sign-ins in a row, 5 by default. The lockout protects against password guessing. It ends by itself after 5 minutes.
 
-      In 4.3.0.57 the limit is always 5. From the release after 4.3.0.57, the **Maximum number of failed login attempts** in **Security settings** sets it.
+      The **Maximum number of failed login attempts** in **Security settings** sets the limit; it is 5 unless changed.
     fix: |
       - Wait 5 minutes, then sign in with the right password.
       - If the password is forgotten, use **Forgot password?**.
@@ -195,7 +195,7 @@ areas:
     - User password expired!
     - The entered password violates the password policy. Set a new password.
     cause: |
-      From the release after 4.3.0.57. The password policy under **Security settings** has an expiration period that has passed, or **Force to reset password if not valid** is on and the current password no longer meets the policy, for example after the minimum length was raised. In 4.3.0.57 the policy is not applied, so this error does not occur.
+      The password policy under **Security settings** has an expiration period that has passed, or **Force to reset password if not valid** is on and the current password no longer meets the policy, for example after the minimum length was raised.
     fix: |
       Set a new password on the page that opens. It must meet the policy shown there. For REST clients, the error body carries a `resetToken` to set the new password with.
     check: You are signed in with the new password.
@@ -211,11 +211,11 @@ areas:
     - Password must be at least 8 characters
     - "Password must contain at least three of: lowercase letter, uppercase letter, digit, special character"
     cause: |
-      In 4.3.0.57 every password must have 8 to 72 characters and at least three of: a lowercase letter, an uppercase letter, a digit, a special character. The password policy fields in **Security settings** are not applied yet.
+      The password does not meet the password policy under **Security settings**. Until a policy is saved, a password needs at least 8 characters with an uppercase letter, a lowercase letter and a digit.
 
-      From the release after 4.3.0.57, the password policy applies instead, with messages such as `Password must be at least N characters long.` or `Password must not contain spaces.`, listing every rule the password breaks.
+      The message lists every rule the password breaks, such as `Password must be at least N characters long.` or `Password must not contain spaces.`.
     fix: |
-      Choose a password that meets the rules in the message. `Plant2025` meets the 4.3.0.57 rule; `plant2025` does not.
+      Choose a password that meets the rules in the message. `Plant2025` meets the default rule; `plant2025` does not.
     check: The password is saved.
     related:
     - "Security settings|/docs/user-guide/ui/security-settings/#password-policy"
@@ -263,7 +263,7 @@ areas:
       - Set the phone's time to automatic and try a fresh code.
       - For e-mail or SMS, use **Resend code** and enter the newest code.
       - Use one of your backup codes if you have them.
-      - Lost the authenticator and the backup codes: from the release after 4.3.0.57, an administrator can open the user and use **Reset two-factor authentication**. In 4.3.0.57, contact support.
+      - Lost the authenticator and the backup codes: an administrator can open the user and use **Reset two-factor authentication**.
     check: Sign-in continues to the Home page.
     related:
     - "Two-factor authentication|/docs/user-guide/two-factor-authentication/"
@@ -867,9 +867,6 @@ areas:
     where: "**Features > Scheduler**"
     cause: |
       - **Enable scheduler** is off for the event.
-      - The event's type is **Update Firmware**, which does not run in 4.3.0.57. It runs from the release after.
-      - **Trigger** is on for an event that is not **Generate Report**. In 4.3.0.57 triggers run only reports, and such an event does not run at all. From the release after, triggers run every event type.
-      - In 4.3.0.57 a trigger reacts only to values posted through the REST API, not to values devices send over MQTT, HTTP or CoAP.
       - The start time is in another timezone than you expect.
     fix: |
       - Turn on **Enable scheduler**.
@@ -914,11 +911,9 @@ areas:
     summary: An alarm rule that should fire when data stops arriving never raises an alarm.
     where: Alarm rules
     cause: |
-      - In 4.3.0.57 the "missing for" (no data) condition of alarm rules is not evaluated, so it never fires. This is fixed in the release after 4.3.0.57.
-      - From the release after: the argument has never had a value. An argument with no value at all does not count as missing.
-      - From the release after: the alarm is already active and has not been cleared, so no new alarm is raised.
+      - The argument has never had a value. An argument with no value at all does not count as missing.
+      - The alarm is already active and has not been cleared, so no new alarm is raised.
     fix: |
-      - In 4.3.0.57, raise the alarm from the device's inactivity instead. See [Alarm when a device is offline](/docs/user-guide/rule-engine-2-0/tutorials/create-inactivity-alarm/).
       - Make sure the device has sent the argument at least once.
       - Add a clear rule, for example "the argument has any value", so the alarm clears when data comes back and the next silence raises a new one.
     check: Stopping the device raises the alarm after the timeout.
@@ -939,7 +934,7 @@ areas:
       - A firewall blocks the outgoing SMTP port (often 25, 465 or 587).
     fix: |
       1. Check host, port and security with your mail provider's settings: port 465 usually uses TLS, port 587 STARTTLS.
-      2. For Gmail and Microsoft 365, create an app password and check that SMTP sign-in is allowed for the mailbox. OAuth 2.0 sign-in to the mail server is not supported in 4.3.0.57.
+      2. For Gmail and Microsoft 365, create an app password and check that SMTP sign-in is allowed for the mailbox. OAuth 2.0 sign-in to the mail server is not supported.
       3. From the server, test the port, for example `nc -vz smtp.example.com 587`.
     check: The test mail arrives.
     related:

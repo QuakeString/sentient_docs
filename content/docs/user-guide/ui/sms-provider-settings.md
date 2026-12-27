@@ -19,7 +19,7 @@ The system administrator sets the service under **Settings > Notifications**, in
 | **Amazon SNS** | **AWS Access Key ID**, **AWS Secret Access Key** and **AWS Region**, for example `ap-south-1`. The key needs permission to publish SMS (`sns:Publish`) |
 | **Twilio** | **Phone Number From** (your Twilio number in E.164 format, a phone number SID `PN…` or a messaging service SID `MG…`), **Twilio Account SID** and **Twilio Account Token** |
 | **Custom HTTP** | The request your SMS service expects, see below. Use it for local and regional services such as Fast2SMS, MSG91, TextLocal or Gupshup |
-| **SMPP** | Listed, but **not supported in 4.3.0.57**: saving works, sending fails with "SMPP SMS provider is not implemented in SENTIENT". Use Custom HTTP if your operator also offers an HTTP interface |
+| **SMPP** | Listed, but **not supported in 4.4.3.30**: saving works, sending fails with "SMPP SMS provider is not implemented in SENTIENT". Use Custom HTTP if your operator also offers an HTTP interface |
 
 ![SMS provider settings, before a provider type is chosen](/images/st/sysadmin-sms-provider.webp)
 

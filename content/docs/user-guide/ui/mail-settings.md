@@ -29,7 +29,7 @@ The system administrator sets the server under **Settings > Mail server**. A ten
 
 ![Settings > Mail server: sender, SMTP provider, connection and authentication](/images/st/sysadmin-mail-settings.webp)
 
-> **Note for 4.3.0.57:** sign-in to the mail server with OAuth2 (the Microsoft and Google options) is not supported yet. Use a user name and password, or an app password.
+> **Note for 4.4.3.30:** sign-in to the mail server with OAuth2 (the Microsoft and Google options) is not supported yet. Use a user name and password, or an app password.
 
 Click **Save**, then **Send test mail**. SENTIENT sends a message to your own address. If it fails, the error says why.
 

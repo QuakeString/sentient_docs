@@ -33,8 +33,6 @@ You can set a home dashboard in three places:
 
 The Home page uses the first one that applies: the user's own, then (for customer users) the customer's, then the tenant's. A dashboard the user is not allowed to open is skipped, so share the tenant's home dashboard with a customer if its users should see it. If none applies, the user sees the built-in home page.
 
-> **In 4.3.0.57** only the **user's** home dashboard is used: the tenant and customer settings are saved but not read, so set the home dashboard on each user there. The order above applies from the release after 4.3.0.57.
-
 ## A default dashboard
 
 A user's details also have **Default dashboard** and **Always fullscreen**, for tenant administrators and customer users. The default dashboard opens right after the user signs in, instead of Home, and the user can still use the menu. With **Always fullscreen** the user only ever sees that dashboard, without the left menu and header: use it for a control-room screen or kiosk account.

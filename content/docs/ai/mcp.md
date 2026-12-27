@@ -8,6 +8,8 @@ aliases = ["/docs/edge/reference/mcp-server/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="9.3") }}
+
 SENTIENT has a **Model Context Protocol (MCP) server**. With it, an AI tool on an engineer's computer, such as Claude Code or Cursor, can read and change SENTIENT the way the [AI assistant](/docs/ai/assistant/) does: build dashboards, rule chains, calculated fields, or check a setup.
 
 Every request runs as the owner of the API key, with exactly that user's permissions, and is recorded in the audit log. MCP cannot do anything the user could not do in the browser.

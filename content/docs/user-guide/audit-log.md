@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/audit-log.md"
 +++
+{{ video(n="8.4") }}
+
 SENTIENT provides the ability to track user actions in order to keep audit log. 
 It is possible to log user actions related to main entities: assets, devices, dashboard, rules, etc. 
 

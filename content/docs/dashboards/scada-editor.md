@@ -7,6 +7,8 @@ weight = 75
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="3.7") }}
+
 SENTIENT's built-in symbols cover most plant equipment (see [Industrial equipment widgets](/docs/dashboards/industrial-widgets/) and [SCADA dashboards](/docs/user-guide/scada/)). When you need your own, for example a machine drawn the way your operators know it, draw it in any vector editor and make it live in the **SCADA symbol editor**.
 
 ## Open the editor

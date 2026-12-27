@@ -7,6 +7,8 @@ sort_by = "weight"
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="7.1") }}
+
 **Asset health** watches rotating machines (pumps, fans, motors, gearboxes, compressors, conveyors) through their vibration, temperature, sound and process readings. For each machine it says how healthy it is, what is wrong, how sure it is, and what to do next. Findings become alarms and work orders, so the maintenance team works from the same screens.
 
 ## Get started

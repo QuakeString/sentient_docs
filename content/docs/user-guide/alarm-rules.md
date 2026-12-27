@@ -6,6 +6,8 @@ description = "Raise and clear alarms by themselves from telemetry and attribute
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="4.1") }}
+
 An **alarm rule** watches a device's or asset's data and raises an [alarm](/docs/user-guide/alarms/) when a condition is met, at the severity you choose. It can also clear the alarm by itself once the values are back to normal.
 
 A rule belongs to one of these:

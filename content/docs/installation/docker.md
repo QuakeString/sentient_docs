@@ -7,6 +7,8 @@ weight = 10
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="1.3") }}
+
 SENTIENT runs as one container next to its database. You pick the database once, at installation time. Moving to another one later needs a migration.
 
 | Compose file | Database | Choose it when |

@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/ui/widget-actions.md"
 +++
+{{ video(n="3.6") }}
+
 Actions feature can be treated as navigation among [dashboard's states](/docs/user-guide/dashboards/#states) or between different [dashboards](/docs/user-guide/dashboards/).
 Actions allow quickly and easily configuring the transition to created state, transferring to other dashboards, or even updating the dashboard you are in. 
 Depending on the widget, the action sources differ. However, the type of action you are able to choose will be the same for all widgets.

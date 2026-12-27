@@ -7,6 +7,8 @@ aliases = ["/docs/user-guide/ui/device-profiles/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="2.9") }}
+
 A **device profile** holds the settings that a kind of device has in common. Every device has exactly one profile. Change the profile, and every device that uses it follows. Make one profile per kind of equipment, for example `Centrifugal pump`, `Energy meter` or `Plant gateway`.
 
 The tenant administrator manages profiles under **Profiles > Device profiles** in the left menu. The `default` profile exists from the start; new devices get it unless you choose another. To change that, use **Make device profile default** in another profile's row.

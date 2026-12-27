@@ -1,0 +1,10 @@
+{#- Copyright © 2016-2025 The SENTIENT Authors. One training video from data/videos.json: poster first, YouTube loads only after the reader presses play. -#}
+{%- set d = load_data(path="data/videos.json") -%}
+{%- for v in d.videos -%}{%- if v.n == n -%}
+<figure class="st-video" data-yt="{{ v.yt }}">
+<button class="st-video-play" type="button" aria-label="Play video: {{ v.title }}"><img src="/images/videos/{{ v.n }}.webp" alt="" loading="lazy" width="1280" height="720"><span class="st-video-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="st-video-len">{{ v.length }}</span></button>
+<figcaption><b>Video {{ v.n }}: {{ v.title }}</b><span>{{ v.summary }}</span>
+<details><summary>In this video</summary><ol>{% for c in v.chapters %}<li><span>{{ c.t }}</span> {{ c.text }}</li>{% endfor %}</ol></details>
+<a href="https://www.youtube.com/watch?v={{ v.yt }}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+</figure>
+{%- endif -%}{%- endfor -%}

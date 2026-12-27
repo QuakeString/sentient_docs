@@ -7,6 +7,8 @@ weight = 43
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="6.4") }}
+
 The **scheduler** runs actions by itself: write a set point every morning, switch lighting off at night, send a recipe at the start of each shift, or generate a report when a batch ends.
 
 Open **Features > Scheduler** in the left menu. **Reporting > Scheduling** shows the same scheduler, for reports.

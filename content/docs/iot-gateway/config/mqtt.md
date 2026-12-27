@@ -8,6 +8,8 @@ status = "imported"
 checked = ""
 source = "docs/iot-gateway/config/mqtt.md"
 +++
+{{ video(n="2.7") }}
+
 ## Overview
 
 This documentation will help you set up the MQTT connector for the SENTIENT IoT Gateway. We'll explain the configuration 

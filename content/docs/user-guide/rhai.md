@@ -7,6 +7,8 @@ aliases = ["/docs/user-guide/rhai/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="5.4") }}
+
 SENTIENT runs scripts in two languages: **JavaScript** and **Rhai**. Rhai is a small scripting language that runs inside the SENTIENT server itself. It is fast, it cannot reach files or the network, and a script that runs too long is stopped instead of slowing the server down.
 
 Where both are offered, a language switch above the script editor picks one.

@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/ui/chart-widget.md"
 +++
+{{ video(n="3.3") }}
+
 ## Overview
 
 This guide will study Chart widgets: their functionality, features, basic and advanced settings of the widgets, and widgets’ data keys.

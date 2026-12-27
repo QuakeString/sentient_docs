@@ -7,6 +7,8 @@ weight = 90
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="6.2") }}
+
 A **report schedule** generates a report from a template by itself and sends it to people. Open **Reporting > Scheduling**, or click **Schedule report** on a template.
 
 ## Create a schedule

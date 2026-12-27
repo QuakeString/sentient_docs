@@ -14,6 +14,8 @@ toc:
     path: /docs/getting-started-guides/helloworld/
   - title: How to connect your device
     path: /docs/getting-started-guides/connectivity/
+  - title: Video tutorials
+    path: /docs/videos/
 
 - title: Installation and operations
   section:

@@ -8,6 +8,8 @@ status = "imported"
 checked = ""
 source = "docs/edge/index.md"
 +++
+{{ video(n="8.8") }}
+
 <div class="ce-banner" id="ceBanner">
   <span>Looking for white-labeling or premium features? <a href="/docs/" target="_blank">Explore Edge Professional Edition documentation →</a></span>
   <button class="banner-close" aria-label="Close banner">×</button>

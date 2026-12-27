@@ -6,6 +6,8 @@ description = "Keep dashboards, rule chains, device profiles and other configura
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.5") }}
+
 **Version control** stores your SENTIENT configuration in a **Git** repository: dashboards, rule chains, device profiles, devices, assets, customers, entity views and widget bundles. You can then:
 
 - see who changed a dashboard and when, and go back to an earlier version;

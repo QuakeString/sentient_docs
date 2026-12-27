@@ -7,6 +7,8 @@ weight = 157
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="9.2") }}
+
 The **AI assistant** is a chat panel that sees the page you are on. Ask it a question about your plant, or describe what to build. It reads what exists, checks its own work, and asks before it changes anything.
 
 It needs an [AI model](/docs/ai/models/). If none is available, the panel says **No AI model available**.

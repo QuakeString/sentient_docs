@@ -7,6 +7,8 @@ weight = 88
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="6.1") }}
+
 A **report template** is the design of a report: its pages, charts and tables, and where their data comes from. Open **Reporting > Templates**.
 
 ## Create a template

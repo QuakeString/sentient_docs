@@ -7,6 +7,8 @@ aliases = ["/docs/getting-started/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="1.5") }}
+
 In this guide you add one device to SENTIENT, send it readings from your computer as if it were a real pump, and show the readings on a dashboard. It takes about 15 minutes and needs nothing but a browser and a command prompt.
 
 You need:

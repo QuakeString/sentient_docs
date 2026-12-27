@@ -7,6 +7,8 @@ weight = 154
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="7.5") }}
+
 The **Findings and work orders** widget, on the Overview and Machine pages of the Asset Health Monitoring dashboard, is where the maintenance team works.
 
 ## Findings

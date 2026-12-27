@@ -8,6 +8,8 @@ status = "imported"
 checked = ""
 source = "docs/getting-started-guides/what-is-sentient.md"
 +++
+{{ video(n="1.1") }}
+
 SENTIENT is an open-source IoT platform that enables rapid development, management, and scaling of IoT projects. 
 Our goal is to provide the out-of-the-box IoT cloud or on-premises solution that will enable server-side infrastructure for your IoT applications. 
 

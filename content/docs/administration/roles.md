@@ -7,6 +7,8 @@ weight = 164
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.1") }}
+
 A **role** is a list of what a user may do: which kinds of entities (devices, dashboards, alarms …) and which operations on them (read, write, send RPC …). Users get roles through their **user group**, so you set permissions once for a team instead of user by user.
 
 Open **Security > Roles** in the left menu.

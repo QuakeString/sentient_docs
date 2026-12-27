@@ -7,6 +7,8 @@ weight = 14
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.7") }}
+
 A complete SENTIENT backup has three parts. A backup that misses one of them cannot be fully restored.
 
 | Part | Holds |

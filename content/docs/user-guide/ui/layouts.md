@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/ui/layouts.md"
 +++
+{{ video(n="3.4") }}
+
 Dashboard layouts organize how widgets appear on the dashboard grid. 
 Each dashboard state can have its own layout type, settings, and breakpoints, 
 which helps create tailored visual presentations for different IoT use cases and screen resolutions.

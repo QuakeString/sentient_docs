@@ -7,6 +7,8 @@ weight = 3
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="1.4") }}
+
 SENTIENT has three kinds of user:
 
 | User | Does |

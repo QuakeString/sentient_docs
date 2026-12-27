@@ -7,6 +7,8 @@ weight = 11
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="1.3") }}
+
 On Linux you have three choices:
 
 | Way | When to use it |

@@ -6,6 +6,8 @@ description = "Tell people about alarms, device activity and changes, in SENTIEN
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="4.3") }}
+
 The **notification center** decides who hears about what, and how. It sends messages in two ways:
 
 - **Rules** send a notification by themselves when something happens, for example when an alarm is raised or a pump stops reporting.

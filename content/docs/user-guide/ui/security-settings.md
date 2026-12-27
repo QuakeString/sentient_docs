@@ -7,6 +7,8 @@ aliases = ["/docs/user-guide/ui/jwt-security-settings/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.3") }}
+
 The system administrator sets platform-wide sign-in security under **Settings > Security settings**. The page has three parts: **General policy**, **Password policy** and **JWT security settings**.
 
 ## General policy

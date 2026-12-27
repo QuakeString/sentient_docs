@@ -7,6 +7,8 @@ weight = 226
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="2.8") }}
+
 A gateway connector reads values from the equipment through its **time series** and **attribute** keys. To write a value back, for example a set point or a start command, the device needs a write key. There are two kinds:
 
 | Kind | How a write happens |

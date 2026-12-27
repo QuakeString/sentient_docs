@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/iot-gateway/getting-started.md"
 +++
+{{ video(n="2.1") }}
+
 The SENTIENT IoT Gateway is an open-source solution, designed to serve as a bridge between IoT devices connected to 
 legacy and third-party systems with SENTIENT.
 

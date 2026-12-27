@@ -6,6 +6,8 @@ description = "Give a client, a site team or a department its own users, devices
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.2") }}
+
 A **customer** is a group of users who see only what you give them: their own devices, assets and dashboards. Use customers for:
 
 - **End clients** of a system integrator, each seeing only their own plant.

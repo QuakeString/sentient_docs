@@ -7,6 +7,8 @@ aliases = ["/docs/samples/alarms/basic-rules/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="4.2") }}
+
 An **alarm** tells operators that something on a device or asset needs attention, for example a high bearing temperature or a tank running low. [Alarm rules](/docs/user-guide/alarm-rules/) raise and clear alarms by themselves from the incoming data. Rule chains and the API can raise them too.
 
 New alarms and changes reach every open SENTIENT page at once, without reloading: the alarm list, alarm widgets on dashboards, and the bell at the top right.

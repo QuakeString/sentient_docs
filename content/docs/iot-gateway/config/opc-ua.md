@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/iot-gateway/config/opc-ua.md"
 +++
+{{ video(n="2.5") }}
+
 ## Overview
 
 This documentation will help you set up the OPC-UA connector for the SENTIENT IoT Gateway. We'll explain the configuration 

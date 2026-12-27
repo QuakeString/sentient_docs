@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/entities-and-relations.md"
 +++
+{{ video(n="2.10") }}
+
 ## Entities Overview
 
 SENTIENT provides the user interface and REST APIs to provision and manage multiple entity types and their relations in your IoT application.

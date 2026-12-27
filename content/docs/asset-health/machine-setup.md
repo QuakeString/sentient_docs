@@ -7,6 +7,8 @@ weight = 151
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="7.2") }}
+
 The diagnosis compares each measured spectrum with the frequencies the machine's parts produce. It works them out from what you enter in **Machine setup**, on the machine's **Setup** page, so a complete setup gives better findings. Anything missing is listed at the top as **Not configured**; click a line to go to the field. The **Fault frequencies** panel on the right shows what the diagnosis will look for at the current speed.
 
 ## Machine

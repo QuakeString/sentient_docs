@@ -1,0 +1,2294 @@
+{
+ "series": [
+  {
+   "id": "1",
+   "title": "Get started"
+  },
+  {
+   "id": "2",
+   "title": "Connect your equipment"
+  },
+  {
+   "id": "3",
+   "title": "Dashboards and SCADA screens"
+  },
+  {
+   "id": "4",
+   "title": "Alarms and notifications"
+  },
+  {
+   "id": "5",
+   "title": "Calculations, rules and analytics"
+  },
+  {
+   "id": "6",
+   "title": "Reports, recipes and schedules"
+  },
+  {
+   "id": "7",
+   "title": "Asset health"
+  },
+  {
+   "id": "8",
+   "title": "Administration"
+  },
+  {
+   "id": "9",
+   "title": "Mobile app and AI"
+  }
+ ],
+ "videos": [
+  {
+   "n": "1.1",
+   "yt": "ztVyzjAMJCg",
+   "title": "What is SENTIENT IIoT?",
+   "summary": "See what SENTIENT IIoT is and how its parts work together, with a live pumping station as the example. In two minutes you follow a value from the machine to a dashboard, an alarm and a report.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "A live pumping station in the browser"
+    },
+    {
+     "t": "0:14",
+     "text": "The way of a value: sensor, gateway, server, dashboard"
+    },
+    {
+     "t": "0:26",
+     "text": "The gateway: Siemens S7, Modbus and OPC UA"
+    },
+    {
+     "t": "0:39",
+     "text": "The server: devices, latest values and calculations"
+    },
+    {
+     "t": "1:01",
+     "text": "Dashboards without programming"
+    },
+    {
+     "t": "1:16",
+     "text": "Alarms, also by email or SMS"
+    },
+    {
+     "t": "1:31",
+     "text": "PDF and Excel reports on a schedule"
+    },
+    {
+     "t": "1:42",
+     "text": "Windows, Linux, Docker and the mobile app"
+    },
+    {
+     "t": "1:53",
+     "text": "Summary"
+    }
+   ],
+   "length": "2:09",
+   "series": "1",
+   "series_title": "Get started",
+   "page": "/docs/getting-started-guides/what-is-sentient/"
+  },
+  {
+   "n": "1.2",
+   "yt": "k6zE5FJ7Czc",
+   "title": "Install SENTIENT IIoT on Windows",
+   "summary": "Install SENTIENT IIoT on a Windows computer with one setup program. It brings the server, the database and the Platform Manager. You see every step, from the download to the first look in the browser.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "Download and start Setup"
+    },
+    {
+     "t": "0:36",
+     "text": "System check: Windows service or Docker"
+    },
+    {
+     "t": "0:54",
+     "text": "Choose the database and the ports"
+    },
+    {
+     "t": "1:21",
+     "text": "Create the system administrator"
+    },
+    {
+     "t": "1:34",
+     "text": "Check the summary and install"
+    },
+    {
+     "t": "1:52",
+     "text": "Platform Manager and first look in the browser"
+    }
+   ],
+   "length": "2:26",
+   "series": "1",
+   "series_title": "Get started",
+   "page": "/docs/installation/windows/"
+  },
+  {
+   "n": "1.3",
+   "yt": "B1oNP6kClAo",
+   "title": "Install SENTIENT IIoT on Linux with Docker",
+   "summary": "Install SENTIENT IIoT on a Linux computer with one setup program. We let it run in Docker, and Setup installs Docker for you if it is missing. At the end, the server, the database and the Platform Manager are running.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "Download and start Setup"
+    },
+    {
+     "t": "0:31",
+     "text": "System check: Docker or directly in the system"
+    },
+    {
+     "t": "0:49",
+     "text": "Choose the database and the ports"
+    },
+    {
+     "t": "1:14",
+     "text": "Create the system administrator"
+    },
+    {
+     "t": "1:25",
+     "text": "Check the summary and install"
+    },
+    {
+     "t": "1:42",
+     "text": "Platform Manager and first look in the browser"
+    }
+   ],
+   "length": "2:16",
+   "series": "1",
+   "series_title": "Get started",
+   "page": "/docs/installation/linux/"
+  },
+  {
+   "n": "1.4",
+   "yt": "wAUxKfAPAwY",
+   "title": "First login and licence activation in SENTIENT IIoT",
+   "summary": "Sign in to SENTIENT IIoT for the first time. You activate the licence, set your own password and create the login for your plant. You also learn the three kinds of user: system administrator, tenant administrator and customer user.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:26",
+     "text": "Sign in as system administrator"
+    },
+    {
+     "t": "0:41",
+     "text": "Activate the licence or request a free demo licence"
+    },
+    {
+     "t": "1:08",
+     "text": "Set your own password"
+    },
+    {
+     "t": "1:23",
+     "text": "Create the plant and its administrator"
+    },
+    {
+     "t": "1:57",
+     "text": "A first look at the start page and the search"
+    },
+    {
+     "t": "2:24",
+     "text": "Summary"
+    }
+   ],
+   "length": "2:41",
+   "series": "1",
+   "series_title": "Get started",
+   "page": "/docs/getting-started-guides/first-login/"
+  },
+  {
+   "n": "1.5",
+   "yt": "HZTSfw0IrH8",
+   "title": "SENTIENT IIoT quick setup: first device, dashboard and alarm",
+   "summary": "Go from an empty system to live values in about four minutes. You connect one device, watch its temperature on a dashboard, and get an alarm when it is too high. You need a running SENTIENT IIoT server, a tenant administrator login and a command prompt.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:20",
+     "text": "Add the device"
+    },
+    {
+     "t": "0:46",
+     "text": "Send the first value"
+    },
+    {
+     "t": "1:26",
+     "text": "Build the dashboard"
+    },
+    {
+     "t": "2:30",
+     "text": "Create the alarm rule"
+    },
+    {
+     "t": "3:24",
+     "text": "See values and alarm together"
+    },
+    {
+     "t": "4:03",
+     "text": "Summary"
+    }
+   ],
+   "length": "4:19",
+   "series": "1",
+   "series_title": "Get started",
+   "page": "/docs/getting-started-guides/helloworld/"
+  },
+  {
+   "n": "1.6",
+   "yt": "hx1uYC2_3L0",
+   "title": "Install a ready-made plant solution in SENTIENT IIoT",
+   "summary": "Install a complete pumping station from the Solution hub: devices, calculations, alarm rules and the dashboard, all in a few minutes. An emulator sends realistic values, so you can try it before you connect real sensors.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:27",
+     "text": "Choose a solution in the Solution hub"
+    },
+    {
+     "t": "0:48",
+     "text": "Check names and limits, then install"
+    },
+    {
+     "t": "1:18",
+     "text": "Start the emulator and see it live"
+    },
+    {
+     "t": "1:47",
+     "text": "Connect your real devices"
+    },
+    {
+     "t": "2:07",
+     "text": "Change or remove the solution"
+    },
+    {
+     "t": "2:19",
+     "text": "Summary"
+    }
+   ],
+   "length": "2:36",
+   "series": "1",
+   "series_title": "Get started",
+   "page": "/docs/solution-hub/"
+  },
+  {
+   "n": "2.1",
+   "yt": "RH5smTY6AuQ",
+   "title": "Install the SENTIENT Gateway and link it to SENTIENT IIoT",
+   "summary": "The SENTIENT Gateway is a small program near your machines. It speaks their languages and keeps the values when the network fails. In this video you add a gateway in SENTIENT IIoT, start it with Docker, and check that it is active.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "What the gateway does"
+    },
+    {
+     "t": "0:27",
+     "text": "Add the gateway in SENTIENT IIoT"
+    },
+    {
+     "t": "0:40",
+     "text": "Get its configuration file and command"
+    },
+    {
+     "t": "1:02",
+     "text": "Start it with Docker"
+    },
+    {
+     "t": "1:14",
+     "text": "Check that it is active"
+    },
+    {
+     "t": "1:35",
+     "text": "Install it on Windows without Docker"
+    }
+   ],
+   "length": "1:51",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/getting-started/"
+  },
+  {
+   "n": "2.2",
+   "yt": "1KTt3KRojbs",
+   "title": "Set up 48 PLC tags in one go",
+   "summary": "Nobody wants to type 48 tags one by one. Fill in the first row and pull it down: names and addresses count up by themselves. You also calibrate all channels together, find a broken sensor, and move the list to Excel and back.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:12",
+     "text": "Fill in one row first"
+    },
+    {
+     "t": "0:27",
+     "text": "Pull the row down to 48 tags"
+    },
+    {
+     "t": "0:42",
+     "text": "Change all rows together"
+    },
+    {
+     "t": "1:09",
+     "text": "Check the live values and find a broken sensor"
+    },
+    {
+     "t": "1:26",
+     "text": "Search, export and import with Excel"
+    }
+   ],
+   "length": "1:48",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/key-sheets/"
+  },
+  {
+   "n": "2.3",
+   "yt": "F21VUXSz45U",
+   "title": "Read a Siemens S7 PLC with SENTIENT IIoT",
+   "summary": "Read the values of a Siemens S7 PLC, live. You prepare an S7-1200 or S7-1500 in TIA Portal, add the connector, enter the tags or import them from Excel, and check every value.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "What you need"
+    },
+    {
+     "t": "0:27",
+     "text": "Prepare the PLC in TIA Portal"
+    },
+    {
+     "t": "0:41",
+     "text": "Add the Siemens S7 connector"
+    },
+    {
+     "t": "0:56",
+     "text": "Add the PLC: IP address, rack and slot"
+    },
+    {
+     "t": "1:20",
+     "text": "Add the tags or import them from Excel"
+    },
+    {
+     "t": "1:44",
+     "text": "Save"
+    },
+    {
+     "t": "1:54",
+     "text": "Check the live values"
+    },
+    {
+     "t": "2:21",
+     "text": "What to check when no values arrive"
+    }
+   ],
+   "length": "2:41",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/config/s7/"
+  },
+  {
+   "n": "2.4",
+   "yt": "AqDnV-0oFx0",
+   "title": "Read an energy meter with Modbus",
+   "summary": "Read voltage, power and energy from a meter with Modbus TCP. You learn how to count the register addresses right, and how SENTIENT IIoT finds the correct byte order when the numbers make no sense.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "What you need"
+    },
+    {
+     "t": "0:25",
+     "text": "Count the register addresses right"
+    },
+    {
+     "t": "0:39",
+     "text": "Add the Modbus connector"
+    },
+    {
+     "t": "0:52",
+     "text": "Add the meter: TCP or RS-485"
+    },
+    {
+     "t": "1:13",
+     "text": "Add voltage, power and energy"
+    },
+    {
+     "t": "1:46",
+     "text": "Strange values? Detect the byte order"
+    },
+    {
+     "t": "2:20",
+     "text": "Check the values"
+    }
+   ],
+   "length": "2:42",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/config/modbus/"
+  },
+  {
+   "n": "2.5",
+   "yt": "MUWl4gACz6c",
+   "title": "Read an OPC UA server with SENTIENT IIoT",
+   "summary": "Find an OPC UA server in your network, look into it, and pick the tags you need. You do not have to type a single address. The example is a compressor station with three compressors.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "How OPC UA works in SENTIENT IIoT"
+    },
+    {
+     "t": "0:26",
+     "text": "Add the OPC UA connector"
+    },
+    {
+     "t": "0:37",
+     "text": "Find the server in the network"
+    },
+    {
+     "t": "0:52",
+     "text": "Browse the server and pick the tags"
+    },
+    {
+     "t": "1:22",
+     "text": "Check the new devices and their values"
+    }
+   ],
+   "length": "1:47",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/config/opc-ua/"
+  },
+  {
+   "n": "2.6",
+   "yt": "kjo__oSRe54",
+   "title": "Connect IO-Link sensors without a PLC",
+   "summary": "Bring vibration, level and pressure sensors into SENTIENT IIoT through an IO-Link master, without a PLC in between. SENTIENT IIoT finds the sensors on each port and makes one device for each of them.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "How IO-Link works"
+    },
+    {
+     "t": "0:31",
+     "text": "Prepare the IO-Link master"
+    },
+    {
+     "t": "0:43",
+     "text": "Add the connector"
+    },
+    {
+     "t": "0:55",
+     "text": "Enter the address and find the sensors"
+    },
+    {
+     "t": "1:11",
+     "text": "Set up the sensors"
+    },
+    {
+     "t": "1:36",
+     "text": "Sensor settings and replacing a sensor"
+    }
+   ],
+   "length": "1:57",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": ""
+  },
+  {
+   "n": "2.7",
+   "yt": "aKyvCfS5P3U",
+   "title": "Connect a sensor by MQTT, without a gateway",
+   "summary": "Many sensors can send their values by themselves with MQTT. You create a device, send a first test value, and enter the server address, the access token and the topic in a real sensor.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "How MQTT works in SENTIENT IIoT"
+    },
+    {
+     "t": "0:28",
+     "text": "Create the device and send a test value"
+    },
+    {
+     "t": "0:55",
+     "text": "Settings of the real sensor"
+    },
+    {
+     "t": "1:13",
+     "text": "Access token and live values"
+    },
+    {
+     "t": "1:32",
+     "text": "What to check when no values arrive"
+    }
+   ],
+   "length": "1:54",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/config/mqtt/"
+  },
+  {
+   "n": "2.8",
+   "yt": "CkUhwASFNK0",
+   "title": "Write a value to a PLC, safely",
+   "summary": "Change a pressure setpoint in the PLC from a dashboard. You allow one single tag for writing, set limits and a confirmation for the operator, and see in the audit log who changed the value. Safety functions always stay in the PLC.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:18",
+     "text": "Three rules for safe writing"
+    },
+    {
+     "t": "0:32",
+     "text": "Allow one tag for writing"
+    },
+    {
+     "t": "0:59",
+     "text": "Add the control to the dashboard"
+    },
+    {
+     "t": "1:14",
+     "text": "Read the setpoint and send a new one"
+    },
+    {
+     "t": "1:38",
+     "text": "Set limits and a confirmation"
+    },
+    {
+     "t": "1:55",
+     "text": "Try it"
+    },
+    {
+     "t": "2:16",
+     "text": "See who changed the value"
+    }
+   ],
+   "length": "2:29",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/iot-gateway/rpc-write/"
+  },
+  {
+   "n": "2.9",
+   "yt": "_1-Be_jz-tM",
+   "title": "Device profiles: set up a machine once, use it for all",
+   "summary": "Give all machines of one kind the same alarm rules and calculations. You create a device profile for compressors, assign it to the machines, and change one limit for all of them in one place.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "What a device profile holds"
+    },
+    {
+     "t": "0:27",
+     "text": "Create a profile"
+    },
+    {
+     "t": "0:42",
+     "text": "Give the profile to a device"
+    },
+    {
+     "t": "0:57",
+     "text": "Alarm rules and calculated fields for all machines"
+    },
+    {
+     "t": "1:18",
+     "text": "Find all devices of one profile"
+    },
+    {
+     "t": "1:31",
+     "text": "Asset profiles"
+    }
+   ],
+   "length": "1:46",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/user-guide/device-profiles/"
+  },
+  {
+   "n": "2.10",
+   "yt": "Ms5xzMM5yCk",
+   "title": "Build the plant hierarchy: plant, area, machine",
+   "summary": "Tell SENTIENT IIoT where every machine belongs. You build a tree of plant, areas and machines with assets and relations, and see what it is good for: dashboards for each area, totals, and alarms at the right place.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "Assets, devices and relations"
+    },
+    {
+     "t": "0:29",
+     "text": "Create an area"
+    },
+    {
+     "t": "0:43",
+     "text": "The plant contains the area"
+    },
+    {
+     "t": "1:04",
+     "text": "The area contains the machines"
+    },
+    {
+     "t": "1:28",
+     "text": "What the hierarchy is good for"
+    }
+   ],
+   "length": "1:48",
+   "series": "2",
+   "series_title": "Connect your equipment",
+   "page": "/docs/user-guide/entities-and-relations/"
+  },
+  {
+   "n": "3.1",
+   "yt": "zxWxw1WQpRk",
+   "title": "Build your first dashboard for the control room",
+   "summary": "Build a dashboard with two tank levels and a trend of the feed pump. You add widgets, arrange the screen, copy a card for the second tank, and use one clock for live values and for the past.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:23",
+     "text": "Create the dashboard"
+    },
+    {
+     "t": "0:33",
+     "text": "Show a live value"
+    },
+    {
+     "t": "1:05",
+     "text": "Add a trend chart"
+    },
+    {
+     "t": "1:36",
+     "text": "Arrange the screen and copy a card"
+    },
+    {
+     "t": "2:06",
+     "text": "Set the time: live or history"
+    },
+    {
+     "t": "2:32",
+     "text": "Summary"
+    }
+   ],
+   "length": "2:48",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/user-guide/dashboards/"
+  },
+  {
+   "n": "3.2",
+   "yt": "WZPZe2FK1vo",
+   "title": "One dashboard for many machines: aliases and filters",
+   "summary": "Build a dashboard once and use it for every machine. With an alias you choose the compressor at the top, and all values change. With a filter, a table shows only the machines that need a service soon.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:17",
+     "text": "What an alias is"
+    },
+    {
+     "t": "0:30",
+     "text": "Add an alias"
+    },
+    {
+     "t": "0:59",
+     "text": "Use the alias in a widget"
+    },
+    {
+     "t": "1:13",
+     "text": "Many machines in one table"
+    },
+    {
+     "t": "1:25",
+     "text": "Create a filter"
+    },
+    {
+     "t": "1:53",
+     "text": "The result"
+    },
+    {
+     "t": "2:07",
+     "text": "The most used filter types"
+    }
+   ],
+   "length": "2:31",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/user-guide/ui/aliases/"
+  },
+  {
+   "n": "3.3",
+   "yt": "kbZTcn68myw",
+   "title": "Trends and tables: read, zoom and export your data",
+   "summary": "Read the history of a machine. You choose live values or a time in the past, zoom into the chart, pick the right aggregation, and save the values as an Excel file.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "Choose the time window"
+    },
+    {
+     "t": "0:33",
+     "text": "Look at the past"
+    },
+    {
+     "t": "0:47",
+     "text": "Zoom in and choose the right aggregation"
+    },
+    {
+     "t": "1:13",
+     "text": "Save the values as an Excel file"
+    }
+   ],
+   "length": "1:37",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/user-guide/ui/chart-widget/"
+  },
+  {
+   "n": "3.4",
+   "yt": "8Jp5FCgCrh4",
+   "title": "Dashboard pages and pop-ups: open the details with one click",
+   "summary": "Click a machine in the overview and see its details. You add a second page to a dashboard, connect it with an action, and open it as a page, in a dialog or as a pop-up.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "What a dashboard state is"
+    },
+    {
+     "t": "0:28",
+     "text": "Add a page"
+    },
+    {
+     "t": "0:43",
+     "text": "The alias of the new page"
+    },
+    {
+     "t": "0:56",
+     "text": "Add the click action"
+    },
+    {
+     "t": "1:20",
+     "text": "Try it, as a page or in a dialog"
+    },
+    {
+     "t": "1:43",
+     "text": "More things you can click"
+    }
+   ],
+   "length": "2:04",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/user-guide/ui/layouts/"
+  },
+  {
+   "n": "3.5",
+   "yt": "Xk4hGAOEyK8",
+   "title": "Build a live SCADA screen with tanks, pumps and pipes",
+   "summary": "Build a plant screen with two tanks, a pump and the pipes between them, all moving with live values. You choose each symbol, connect it to a device, and test what happens when the pump stops.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:20",
+     "text": "Create the SCADA screen"
+    },
+    {
+     "t": "0:40",
+     "text": "Add the first tank"
+    },
+    {
+     "t": "1:37",
+     "text": "Add the pump"
+    },
+    {
+     "t": "2:03",
+     "text": "Connect the pipes"
+    },
+    {
+     "t": "2:41",
+     "text": "Complete the screen"
+    },
+    {
+     "t": "3:03",
+     "text": "Test it with live values"
+    },
+    {
+     "t": "3:22",
+     "text": "Summary"
+    }
+   ],
+   "length": "3:38",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/user-guide/scada/"
+  },
+  {
+   "n": "3.6",
+   "yt": "Fp0YnmxO5wk",
+   "title": "Control a machine: buttons, switches and input fields",
+   "summary": "Start a cooling pump and change its speed from a dashboard. You learn how a control widget reads the state and sends a command, which widget fits which job, and how to protect a button with a confirmation or a password.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "How a control reads and writes"
+    },
+    {
+     "t": "0:30",
+     "text": "Choose the device"
+    },
+    {
+     "t": "0:41",
+     "text": "Read the state"
+    },
+    {
+     "t": "0:56",
+     "text": "Write the command"
+    },
+    {
+     "t": "1:16",
+     "text": "Try it"
+    },
+    {
+     "t": "1:28",
+     "text": "Which control for which job"
+    },
+    {
+     "t": "1:43",
+     "text": "Type a value in an input field"
+    },
+    {
+     "t": "1:56",
+     "text": "Protect a command"
+    },
+    {
+     "t": "2:16",
+     "text": "Confirm before the start"
+    }
+   ],
+   "length": "2:34",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/user-guide/ui/widget-actions/"
+  },
+  {
+   "n": "3.7",
+   "yt": "N7Z32CvYTaw",
+   "title": "Make your own SCADA symbol from an SVG drawing",
+   "summary": "Turn a simple drawing of a mixing tank into a live SCADA symbol. You name the moving parts, define the values, and connect both with a few lines of code. Then the symbol works on every dashboard.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "The steps from drawing to symbol"
+    },
+    {
+     "t": "0:30",
+     "text": "Upload the SVG drawing"
+    },
+    {
+     "t": "0:40",
+     "text": "Name the moving parts"
+    },
+    {
+     "t": "0:53",
+     "text": "Define the values"
+    },
+    {
+     "t": "1:13",
+     "text": "The render function"
+    },
+    {
+     "t": "1:29",
+     "text": "Preview"
+    },
+    {
+     "t": "1:45",
+     "text": "Save the symbol as a widget"
+    },
+    {
+     "t": "1:57",
+     "text": "Connect it to a device"
+    },
+    {
+     "t": "2:30",
+     "text": "More: properties, clicks and sharing"
+    }
+   ],
+   "length": "2:54",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": "/docs/dashboards/scada-editor/"
+  },
+  {
+   "n": "3.8",
+   "yt": "O1ohJIVh4is",
+   "title": "Share a live dashboard with a public link",
+   "summary": "Show a dashboard on a screen in the production hall, without a login. You make a group, share it with a public link, and learn what to keep out of a public dashboard.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:22",
+     "text": "Login or public link"
+    },
+    {
+     "t": "0:37",
+     "text": "Make a dashboard group"
+    },
+    {
+     "t": "0:47",
+     "text": "Put the dashboard into the group"
+    },
+    {
+     "t": "1:00",
+     "text": "Make it public and copy the link"
+    },
+    {
+     "t": "1:18",
+     "text": "Share the devices too"
+    },
+    {
+     "t": "1:33",
+     "text": "Open the link on the screen"
+    },
+    {
+     "t": "1:44",
+     "text": "Keep it safe"
+    }
+   ],
+   "length": "2:03",
+   "series": "3",
+   "series_title": "Dashboards and SCADA screens",
+   "page": ""
+  },
+  {
+   "n": "4.1",
+   "yt": "RBelLs3sg74",
+   "title": "Create alarm rules with delay and severity",
+   "summary": "Create an alarm rule for a tank that is too full. It warns you early, becomes critical when the level stays too high, and clears by itself. One rule covers all tanks with the same profile.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:23",
+     "text": "Start a new alarm rule"
+    },
+    {
+     "t": "0:43",
+     "text": "Choose the value, set the limit and the delay"
+    },
+    {
+     "t": "1:26",
+     "text": "Add a second severity"
+    },
+    {
+     "t": "1:49",
+     "text": "Set the clear condition"
+    },
+    {
+     "t": "2:17",
+     "text": "Test it with a real tank level"
+    },
+    {
+     "t": "2:53",
+     "text": "Summary"
+    }
+   ],
+   "length": "3:10",
+   "series": "4",
+   "series_title": "Alarms and notifications",
+   "page": "/docs/user-guide/alarm-rules/"
+  },
+  {
+   "n": "4.2",
+   "yt": "dQQ_Dp46Hmg",
+   "title": "Handle alarms on shift",
+   "summary": "A new alarm appears in the list. See what happened, take it over, give it to a colleague, and write down what you did for the next shift. You also filter the list and acknowledge several alarms at once.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "Active, acknowledged, cleared"
+    },
+    {
+     "t": "0:29",
+     "text": "Acknowledge the alarm, assign it, add a comment"
+    },
+    {
+     "t": "0:52",
+     "text": "Find the right alarms"
+    },
+    {
+     "t": "1:05",
+     "text": "Several alarms at once, and more places to see them"
+    }
+   ],
+   "length": "1:31",
+   "series": "4",
+   "series_title": "Alarms and notifications",
+   "page": "/docs/user-guide/alarms/"
+  },
+  {
+   "n": "4.3",
+   "yt": "Mj7eHKR9-Fc",
+   "title": "Send alarm notifications to the right people",
+   "summary": "SENTIENT IIoT tells the right people about an alarm, at the right time. You choose the recipients, write the message, and make a rule that tells the administrators when nobody reacts.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "Three parts, and who gets the message"
+    },
+    {
+     "t": "0:42",
+     "text": "Create a template"
+    },
+    {
+     "t": "0:56",
+     "text": "Write the text"
+    },
+    {
+     "t": "1:10",
+     "text": "Create the rule"
+    },
+    {
+     "t": "1:23",
+     "text": "If nobody reacts: the next stage"
+    },
+    {
+     "t": "1:37",
+     "text": "Only critical alarms"
+    },
+    {
+     "t": "1:47",
+     "text": "Email, SMS and other triggers"
+    }
+   ],
+   "length": "2:12",
+   "series": "4",
+   "series_title": "Alarms and notifications",
+   "page": "/docs/user-guide/notifications/"
+  },
+  {
+   "n": "5.1",
+   "yt": "kufg3-ywftM",
+   "title": "Calculated fields: make new values from machine data",
+   "summary": "Your compressors send the motor current, but you want to see the power in kilowatts. A calculated field works it out, live, for every compressor. A second one uses a small script and turns numbers into one clear word.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "How a calculated field works"
+    },
+    {
+     "t": "0:29",
+     "text": "Start in the device profile, add name and argument"
+    },
+    {
+     "t": "0:53",
+     "text": "Write the formula"
+    },
+    {
+     "t": "1:11",
+     "text": "A script for more"
+    },
+    {
+     "t": "1:41",
+     "text": "Test it before you save"
+    },
+    {
+     "t": "2:02",
+     "text": "Tips"
+    }
+   ],
+   "length": "2:26",
+   "series": "5",
+   "series_title": "Calculations, rules and analytics",
+   "page": "/docs/user-guide/calculated-fields/"
+  },
+  {
+   "n": "5.2",
+   "yt": "vjBQVQG-efE",
+   "title": "Energy per hour, running hours and starts",
+   "summary": "Turn one long meter counter into the energy of every hour, and count the running hours and starts of your compressors. SENTIENT IIoT can also work out the hours before, from the values it already has.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "How totals and averages work"
+    },
+    {
+     "t": "0:28",
+     "text": "Create the field for the energy per hour"
+    },
+    {
+     "t": "0:45",
+     "text": "Argument and metric"
+    },
+    {
+     "t": "1:05",
+     "text": "Choose the interval"
+    },
+    {
+     "t": "1:19",
+     "text": "Calculate the hours before"
+    },
+    {
+     "t": "1:35",
+     "text": "Running hours and starts"
+    },
+    {
+     "t": "2:22",
+     "text": "Averages, minimum, maximum and plant totals"
+    }
+   ],
+   "length": "2:44",
+   "series": "5",
+   "series_title": "Calculations, rules and analytics",
+   "page": ""
+  },
+  {
+   "n": "5.3",
+   "yt": "A4TzhC5wh-Q",
+   "title": "Your first rule chain: act on an alarm automatically",
+   "summary": "The diesel tank is almost empty, and SENTIENT IIoT writes the order by itself. You build a rule chain that filters the right alarm, writes the message, and sends it to another program with a REST call.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:19",
+     "text": "How a rule chain works"
+    },
+    {
+     "t": "0:30",
+     "text": "The root rule chain"
+    },
+    {
+     "t": "0:44",
+     "text": "Create a new rule chain"
+    },
+    {
+     "t": "0:54",
+     "text": "Filter the right alarm"
+    },
+    {
+     "t": "1:09",
+     "text": "Write the order with a script"
+    },
+    {
+     "t": "1:31",
+     "text": "Send it to the other program"
+    },
+    {
+     "t": "1:58",
+     "text": "Connect it to the root chain"
+    },
+    {
+     "t": "2:31",
+     "text": "Tips"
+    }
+   ],
+   "length": "2:51",
+   "series": "5",
+   "series_title": "Calculations, rules and analytics",
+   "page": "/docs/user-guide/rule-engine-2-0/overview/"
+  },
+  {
+   "n": "5.4",
+   "yt": "siCCbSntW7M",
+   "title": "Write and test a script in SENTIENT IIoT",
+   "summary": "A sensor sends Fahrenheit and a number for its state. With a few lines of Rhai script you turn this into degrees Celsius and a clear word. You test the script with a real message before you save it.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:20",
+     "text": "Where you find scripts"
+    },
+    {
+     "t": "0:30",
+     "text": "Take a real message"
+    },
+    {
+     "t": "0:54",
+     "text": "Calculate the temperature"
+    },
+    {
+     "t": "1:04",
+     "text": "Turn numbers into words"
+    },
+    {
+     "t": "1:14",
+     "text": "Give the result back"
+    },
+    {
+     "t": "1:25",
+     "text": "Test it and correct a mistake"
+    },
+    {
+     "t": "1:40",
+     "text": "Save"
+    },
+    {
+     "t": "1:51",
+     "text": "Tips"
+    }
+   ],
+   "length": "2:11",
+   "series": "5",
+   "series_title": "Calculations, rules and analytics",
+   "page": "/docs/user-guide/rhai/"
+  },
+  {
+   "n": "5.5",
+   "yt": "LKlJVOUp9fg",
+   "title": "Analytics pipelines: clean sensor data without code",
+   "summary": "A vibration signal is full of false peaks. Build an analytics pipeline that removes them and raises an alarm only when the vibration really goes up. You drag the steps into place, without writing code.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:22",
+     "text": "How a pipeline works"
+    },
+    {
+     "t": "0:37",
+     "text": "Create a new pipeline"
+    },
+    {
+     "t": "0:48",
+     "text": "Choose the input"
+    },
+    {
+     "t": "1:09",
+     "text": "Remove the peaks with a median filter"
+    },
+    {
+     "t": "1:43",
+     "text": "Check if the value is too high"
+    },
+    {
+     "t": "1:59",
+     "text": "Raise the alarm"
+    },
+    {
+     "t": "2:30",
+     "text": "Tips"
+    }
+   ],
+   "length": "2:52",
+   "series": "5",
+   "series_title": "Calculations, rules and analytics",
+   "page": "/docs/solution-hub/pipelines/"
+  },
+  {
+   "n": "5.6",
+   "yt": "C7fAsSZUffc",
+   "title": "Integrations: get data from other systems into SENTIENT IIoT",
+   "summary": "A rented compressor shows its values only on the website of the rental company. With an integration, the same values arrive in SENTIENT IIoT, live. A small data converter translates the names.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:21",
+     "text": "How an integration works"
+    },
+    {
+     "t": "0:36",
+     "text": "Create an HTTP integration"
+    },
+    {
+     "t": "0:52",
+     "text": "Write and test the data converter"
+    },
+    {
+     "t": "1:25",
+     "text": "Copy the address"
+    },
+    {
+     "t": "1:37",
+     "text": "Start the other side and see the values"
+    },
+    {
+     "t": "1:56",
+     "text": "Tips"
+    }
+   ],
+   "length": "2:17",
+   "series": "5",
+   "series_title": "Calculations, rules and analytics",
+   "page": "/docs/user-guide/integrations/"
+  },
+  {
+   "n": "6.1",
+   "yt": "_pYnEjW8cfU",
+   "title": "Build a PDF report with charts and tables",
+   "summary": "Build a report template with a title, a chart and a table for all compressors. You build it once, and SENTIENT IIoT fills it with new values as often as you want, as PDF or Excel.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:26",
+     "text": "How a report template works"
+    },
+    {
+     "t": "0:36",
+     "text": "Create a new template"
+    },
+    {
+     "t": "0:50",
+     "text": "The report builder"
+    },
+    {
+     "t": "1:00",
+     "text": "Add the title"
+    },
+    {
+     "t": "1:21",
+     "text": "Choose the machines"
+    },
+    {
+     "t": "1:42",
+     "text": "Add the chart"
+    },
+    {
+     "t": "2:11",
+     "text": "Add the table"
+    },
+    {
+     "t": "2:49",
+     "text": "Make a test report"
+    },
+    {
+     "t": "3:05",
+     "text": "Tips"
+    }
+   ],
+   "length": "3:23",
+   "series": "6",
+   "series_title": "Reports, recipes and schedules",
+   "page": "/docs/reports/templates/"
+  },
+  {
+   "n": "6.2",
+   "yt": "AFaGhOfoZtE",
+   "title": "Send reports automatically by email",
+   "summary": "Get a PDF report by email every morning, without doing anything. You choose the template, the people and the time, and you find all earlier reports in one list.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:19",
+     "text": "Before you start"
+    },
+    {
+     "t": "0:31",
+     "text": "Create a schedule"
+    },
+    {
+     "t": "0:42",
+     "text": "Choose the recipients"
+    },
+    {
+     "t": "0:54",
+     "text": "Set the time"
+    },
+    {
+     "t": "1:05",
+     "text": "Repeat it every day, or stop it for a while"
+    },
+    {
+     "t": "1:27",
+     "text": "Find all reports"
+    },
+    {
+     "t": "1:41",
+     "text": "Tips"
+    }
+   ],
+   "length": "1:56",
+   "series": "6",
+   "series_title": "Reports, recipes and schedules",
+   "page": "/docs/reports/scheduling/"
+  },
+  {
+   "n": "6.3",
+   "yt": "bp00L9x_QFo",
+   "title": "Recipes: change the product with one click",
+   "summary": "Keep the settings of every product and send them to the machine with one click. The example is a mixer that changes from ketchup to mayonnaise, with new speed, temperature and time.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:22",
+     "text": "How a recipe works"
+    },
+    {
+     "t": "0:34",
+     "text": "Create the recipe and its first setting"
+    },
+    {
+     "t": "1:06",
+     "text": "Enter the values of a product"
+    },
+    {
+     "t": "1:28",
+     "text": "Send it to the machine"
+    },
+    {
+     "t": "1:38",
+     "text": "A recipe table for the operator"
+    },
+    {
+     "t": "1:54",
+     "text": "Tips"
+    }
+   ],
+   "length": "2:11",
+   "series": "6",
+   "series_title": "Reports, recipes and schedules",
+   "page": "/docs/user-guide/recipes/"
+  },
+  {
+   "n": "6.4",
+   "yt": "4E3FE6UUD20",
+   "title": "Scheduler: switch machines on and off by time",
+   "summary": "SENTIENT IIoT switches light, ventilation and compressor on before the first shift, and off in the evening. You create the event, choose the days, and see everything in a calendar.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:21",
+     "text": "How the scheduler works"
+    },
+    {
+     "t": "0:32",
+     "text": "Create a new event"
+    },
+    {
+     "t": "0:48",
+     "text": "Choose the device and the values"
+    },
+    {
+     "t": "1:28",
+     "text": "Choose the time and the days"
+    },
+    {
+     "t": "1:53",
+     "text": "List and calendar"
+    },
+    {
+     "t": "2:07",
+     "text": "Commands, reports and recipes on a schedule"
+    }
+   ],
+   "length": "2:23",
+   "series": "6",
+   "series_title": "Reports, recipes and schedules",
+   "page": "/docs/user-guide/scheduler/"
+  },
+  {
+   "n": "7.1",
+   "yt": "Gf-tJP5JkBw",
+   "title": "Asset Health overview: which machine needs help first?",
+   "summary": "See a whole plant on one page: 13 machines with 28 sensors. The SENTIENT Asset Monitoring and Reporting system measures the vibration, finds out what is wrong, and shows which machine needs you first and how much time is left.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:19",
+     "text": "How vibration shows a fault"
+    },
+    {
+     "t": "0:32",
+     "text": "The five figures at the top"
+    },
+    {
+     "t": "0:48",
+     "text": "The list of machines"
+    },
+    {
+     "t": "1:07",
+     "text": "Healthy machines and the last 7 days"
+    },
+    {
+     "t": "1:20",
+     "text": "Sort by area or hierarchy"
+    },
+    {
+     "t": "1:33",
+     "text": "Pages for the operator and the plant head"
+    }
+   ],
+   "length": "1:54",
+   "series": "7",
+   "series_title": "Asset health",
+   "page": "/docs/asset-health/"
+  },
+  {
+   "n": "7.2",
+   "yt": "VveNtMgujCU",
+   "title": "Add a machine to Asset Health",
+   "summary": "Add a pump with its sensors, its speed and its bearing numbers. With these, the SENTIENT Asset Monitoring and Reporting system knows the fault frequencies and can tell you which part of a bearing is worn.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "What you need before you start"
+    },
+    {
+     "t": "0:26",
+     "text": "Name, area and machine type"
+    },
+    {
+     "t": "0:38",
+     "text": "Place the sensors"
+    },
+    {
+     "t": "0:52",
+     "text": "Speed and power"
+    },
+    {
+     "t": "1:09",
+     "text": "Enter the bearing numbers"
+    },
+    {
+     "t": "1:30",
+     "text": "What the fault frequencies are good for"
+    },
+    {
+     "t": "1:47",
+     "text": "Import many machines"
+    }
+   ],
+   "length": "2:04",
+   "series": "7",
+   "series_title": "Asset health",
+   "page": "/docs/asset-health/machine-setup/"
+  },
+  {
+   "n": "7.3",
+   "yt": "DR54gTU-MrM",
+   "title": "Connect vibration sensors to your machine",
+   "summary": "Connect Wi-Fi vibration sensors to a pump and see the first values in the SENTIENT Asset Monitoring and Reporting system. You copy the access token, enter it in the sensor, check signal and battery, and choose how often it measures.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "Three ways to connect a sensor"
+    },
+    {
+     "t": "0:28",
+     "text": "Copy the access token"
+    },
+    {
+     "t": "0:44",
+     "text": "Settings on the sensor"
+    },
+    {
+     "t": "0:59",
+     "text": "The first data"
+    },
+    {
+     "t": "1:15",
+     "text": "Check signal, battery and last recording"
+    },
+    {
+     "t": "1:28",
+     "text": "How often it measures"
+    },
+    {
+     "t": "1:41",
+     "text": "Mount the sensor right"
+    }
+   ],
+   "length": "1:58",
+   "series": "7",
+   "series_title": "Asset health",
+   "page": ""
+  },
+  {
+   "n": "7.4",
+   "yt": "A3kJXXGVUFw",
+   "title": "Find a damaged bearing weeks before it fails",
+   "summary": "A compressor motor still runs, and nobody hears a problem. Read its page in the SENTIENT Asset Monitoring and Reporting system and see what is wrong, how bad it is, how much time is left, and the proof in the vibration spectrum.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "Health, finding and time left"
+    },
+    {
+     "t": "0:34",
+     "text": "Why this score"
+    },
+    {
+     "t": "0:50",
+     "text": "Sensors and trend"
+    },
+    {
+     "t": "1:01",
+     "text": "The proof in the vibration spectrum"
+    },
+    {
+     "t": "1:19",
+     "text": "Compare recordings and listen to the machine"
+    },
+    {
+     "t": "1:35",
+     "text": "Bearings, history and sensors"
+    },
+    {
+     "t": "1:50",
+     "text": "Zones A, B, C and D"
+    }
+   ],
+   "length": "2:04",
+   "series": "7",
+   "series_title": "Asset health",
+   "page": ""
+  },
+  {
+   "n": "7.5",
+   "yt": "UVCznBzVTGg",
+   "title": "Work orders: from finding to confirmed repair",
+   "summary": "Turn a finding into a work order with one click, do the repair, and let the SENTIENT Asset Monitoring and Reporting system check that it helped. In the example, the health of a pump goes from 28 to 93.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "Create a work order"
+    },
+    {
+     "t": "0:31",
+     "text": "Who does it, and when"
+    },
+    {
+     "t": "0:44",
+     "text": "Photos, root cause and activity"
+    },
+    {
+     "t": "0:56",
+     "text": "Complete the order"
+    },
+    {
+     "t": "1:11",
+     "text": "Check that the repair helped"
+    },
+    {
+     "t": "1:30",
+     "text": "Report, teams and automatic work orders"
+    }
+   ],
+   "length": "1:53",
+   "series": "7",
+   "series_title": "Asset health",
+   "page": "/docs/asset-health/work-orders/"
+  },
+  {
+   "n": "7.6",
+   "yt": "kQBx3j2wTYo",
+   "title": "Inspection routes: daily rounds on a phone or tablet",
+   "summary": "No sensor sees a leaking seal, but an operator does. Plan a daily round through the plant, check each machine on a phone or tablet, and create a work order when something is wrong. Inspection routes are part of the SENTIENT Asset Monitoring and Reporting system.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:17",
+     "text": "Create a new route"
+    },
+    {
+     "t": "0:29",
+     "text": "Choose the machines and checks"
+    },
+    {
+     "t": "0:50",
+     "text": "Print labels and save"
+    },
+    {
+     "t": "1:02",
+     "text": "Do a round"
+    },
+    {
+     "t": "1:14",
+     "text": "Report a problem"
+    },
+    {
+     "t": "1:32",
+     "text": "The report after the round"
+    },
+    {
+     "t": "1:43",
+     "text": "Late rounds and work without connection"
+    }
+   ],
+   "length": "1:59",
+   "series": "7",
+   "series_title": "Asset health",
+   "page": ""
+  },
+  {
+   "n": "8.1",
+   "yt": "D8sPHHV0Aes",
+   "title": "Users and roles: give an operator the right access",
+   "summary": "Give a shift operator a login that shows the plant screen and handles alarms, but cannot change the setup. You create a role, a group and a user, and test what the operator sees.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:23",
+     "text": "Create the role"
+    },
+    {
+     "t": "1:02",
+     "text": "Create the group"
+    },
+    {
+     "t": "1:26",
+     "text": "Add the user"
+    },
+    {
+     "t": "1:49",
+     "text": "Choose the start screen"
+    },
+    {
+     "t": "2:03",
+     "text": "Test it as the operator"
+    },
+    {
+     "t": "2:23",
+     "text": "Summary"
+    }
+   ],
+   "length": "2:39",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/user-guide/ui/users/"
+  },
+  {
+   "n": "8.2",
+   "yt": "g0IS_w7cs1Q",
+   "title": "Customers: show each customer only their own machines",
+   "summary": "Give a customer an own login with a view of only their own machines. You add the customer and a person, share devices and a dashboard, and check the result through the eyes of the customer.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "Company, customer and user"
+    },
+    {
+     "t": "0:26",
+     "text": "Add the customer"
+    },
+    {
+     "t": "0:36",
+     "text": "Add a person"
+    },
+    {
+     "t": "1:00",
+     "text": "Share the devices"
+    },
+    {
+     "t": "1:16",
+     "text": "Share a dashboard"
+    },
+    {
+     "t": "1:31",
+     "text": "Check what the customer sees"
+    },
+    {
+     "t": "1:57",
+     "text": "Good to know"
+    }
+   ],
+   "length": "2:14",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/user-guide/ui/customers/"
+  },
+  {
+   "n": "8.3",
+   "yt": "a-1eUzTfFz8",
+   "title": "Sign-in security: password rules and two-factor login",
+   "summary": "Protect your accounts. You set the rules for passwords, switch on a second code from the phone, keep backup codes, and let people sign in with their company account.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:21",
+     "text": "What two-factor authentication is"
+    },
+    {
+     "t": "0:32",
+     "text": "Set the rules for passwords"
+    },
+    {
+     "t": "0:50",
+     "text": "Switch on the second factor"
+    },
+    {
+     "t": "1:06",
+     "text": "Set it up for your own account"
+    },
+    {
+     "t": "1:27",
+     "text": "Backup codes"
+    },
+    {
+     "t": "1:38",
+     "text": "Single sign-on with OAuth 2.0"
+    },
+    {
+     "t": "2:03",
+     "text": "When somebody loses the phone"
+    }
+   ],
+   "length": "2:18",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/user-guide/ui/security-settings/"
+  },
+  {
+   "n": "8.4",
+   "yt": "bIvEHY2tk9M",
+   "title": "Audit log: who changed what, and when?",
+   "summary": "The limit of a pump was 80 degrees, and today it is 95. Find out who changed it, when, and what the value was before. The audit log also shows what was refused.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "What the audit log keeps"
+    },
+    {
+     "t": "0:27",
+     "text": "Find a change"
+    },
+    {
+     "t": "0:41",
+     "text": "The value before and after"
+    },
+    {
+     "t": "0:51",
+     "text": "What was refused"
+    },
+    {
+     "t": "1:03",
+     "text": "The log of one device"
+    },
+    {
+     "t": "1:18",
+     "text": "Good to know"
+    }
+   ],
+   "length": "1:35",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/user-guide/audit-log/"
+  },
+  {
+   "n": "8.5",
+   "yt": "R9kX0HfOGR4",
+   "title": "Version control: undo a wrong change",
+   "summary": "Somebody removed a chart from a dashboard. Compare it with the saved version and bring it back with one click. You can also save the whole configuration before a big change, on your server or in a Git repository.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "What a version is"
+    },
+    {
+     "t": "0:29",
+     "text": "Switch on version control"
+    },
+    {
+     "t": "0:48",
+     "text": "Save a version of a dashboard"
+    },
+    {
+     "t": "1:02",
+     "text": "Compare and restore after a mistake"
+    },
+    {
+     "t": "1:26",
+     "text": "Save the whole plant"
+    },
+    {
+     "t": "1:46",
+     "text": "Save automatically with Auto-commit"
+    }
+   ],
+   "length": "2:05",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/user-guide/version-control/"
+  },
+  {
+   "n": "8.6",
+   "yt": "fIEaEoFtfmA",
+   "title": "SENTIENT IIoT licence: check, renew and move",
+   "summary": "Check the limits of your licence, renew it in time, and move it to a new server. You also learn what happens when a licence ends. Your data stays.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:14",
+     "text": "Check your limits"
+    },
+    {
+     "t": "0:32",
+     "text": "What happens when a licence ends"
+    },
+    {
+     "t": "0:45",
+     "text": "Renew the licence"
+    },
+    {
+     "t": "1:00",
+     "text": "Move the licence to a new server"
+    },
+    {
+     "t": "1:22",
+     "text": "When the old server is broken"
+    }
+   ],
+   "length": "1:40",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/installation/licence/"
+  },
+  {
+   "n": "8.7",
+   "yt": "6K2rbj3VoNs",
+   "title": "Back up and update SENTIENT IIoT",
+   "summary": "Save all your data in one file, let the backup run every night, and restore it when you need it. Then install a new version with the Platform Manager, and see how to go back to the old one.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:15",
+     "text": "Make a backup first"
+    },
+    {
+     "t": "0:37",
+     "text": "Automatic backup every night"
+    },
+    {
+     "t": "0:51",
+     "text": "Restore your data"
+    },
+    {
+     "t": "1:10",
+     "text": "Install an update"
+    },
+    {
+     "t": "1:36",
+     "text": "Go back to the old version"
+    },
+    {
+     "t": "1:46",
+     "text": "Good to know"
+    }
+   ],
+   "length": "2:03",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/operations/upgrade/"
+  },
+  {
+   "n": "8.8",
+   "yt": "QKsKd1E1tJA",
+   "title": "SENTIENT Edge: works on without internet",
+   "summary": "SENTIENT Edge is a small server next to the machines in a far-away station. It has its own dashboards and alarms and works on when the internet is gone. Later it sends the waiting values to the main SENTIENT IIoT server.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:17",
+     "text": "What an edge is"
+    },
+    {
+     "t": "0:30",
+     "text": "Add the edge on the main server"
+    },
+    {
+     "t": "0:41",
+     "text": "Install it at the station"
+    },
+    {
+     "t": "0:57",
+     "text": "Connect it and assign a dashboard"
+    },
+    {
+     "t": "1:16",
+     "text": "The dashboard at the station"
+    },
+    {
+     "t": "1:32",
+     "text": "What happens without internet"
+    },
+    {
+     "t": "1:58",
+     "text": "Security and updates"
+    }
+   ],
+   "length": "2:20",
+   "series": "8",
+   "series_title": "Administration",
+   "page": "/docs/edge/"
+  },
+  {
+   "n": "9.1",
+   "yt": "2abXI4DkxeM",
+   "title": "SENTIENT IIoT mobile app: your plant on your phone",
+   "summary": "See your plant on your Android phone, live. You connect the app to your server, open dashboards, acknowledge an alarm, and watch the values of a machine.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:17",
+     "text": "Get the app from Google Play"
+    },
+    {
+     "t": "0:28",
+     "text": "Connect to your server and sign in"
+    },
+    {
+     "t": "0:47",
+     "text": "Dashboards"
+    },
+    {
+     "t": "1:00",
+     "text": "Alarms"
+    },
+    {
+     "t": "1:15",
+     "text": "Devices and live values"
+    },
+    {
+     "t": "1:29",
+     "text": "Dark mode and fingerprint"
+    },
+    {
+     "t": "1:39",
+     "text": "Good to know"
+    }
+   ],
+   "length": "1:59",
+   "series": "9",
+   "series_title": "Mobile app and AI",
+   "page": "/docs/mobile/"
+  },
+  {
+   "n": "9.2",
+   "yt": "cwO18ssqlm4",
+   "title": "AI assistant: ask your plant and build a dashboard",
+   "summary": "Ask about your plant in your own words, and let the AI assistant build a dashboard. It asks before each change, and it can do only what you may do yourself. You also see how to connect your own AI model.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:16",
+     "text": "What you need"
+    },
+    {
+     "t": "0:26",
+     "text": "Connect an AI model"
+    },
+    {
+     "t": "0:53",
+     "text": "Ask a question about the plant"
+    },
+    {
+     "t": "1:07",
+     "text": "Let it build a dashboard"
+    },
+    {
+     "t": "1:35",
+     "text": "Permissions and your data"
+    }
+   ],
+   "length": "1:56",
+   "series": "9",
+   "series_title": "Mobile app and AI",
+   "page": "/docs/ai/assistant/"
+  },
+  {
+   "n": "9.3",
+   "yt": "qgPhVJwcEAE",
+   "title": "Connect an AI tool to SENTIENT IIoT with MCP",
+   "summary": "Give the AI tool on your PC safe access to your plant. You switch on the MCP server, create a key, connect the tool, and ask it about live values. The example uses Claude Code.",
+   "chapters": [
+    {
+     "t": "0:00",
+     "text": "Introduction"
+    },
+    {
+     "t": "0:18",
+     "text": "What MCP is"
+    },
+    {
+     "t": "0:31",
+     "text": "Switch on the MCP server"
+    },
+    {
+     "t": "0:44",
+     "text": "Create a key"
+    },
+    {
+     "t": "1:04",
+     "text": "Connect the tool and ask"
+    },
+    {
+     "t": "1:22",
+     "text": "Keys, permissions and audit log"
+    }
+   ],
+   "length": "1:41",
+   "series": "9",
+   "series_title": "Mobile app and AI",
+   "page": "/docs/ai/mcp/"
+  }
+ ]
+}

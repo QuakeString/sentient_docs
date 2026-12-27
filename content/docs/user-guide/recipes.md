@@ -7,6 +7,8 @@ weight = 42
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="6.3") }}
+
 A **recipe** describes the set points a machine takes for one product or batch, for example a mixer's speed, temperature and mixing time. Each set of values for it, such as *Product A* or *Product B*, is a **recipe data** record. Operators send a record to the machine in one click instead of typing each value.
 
 Open **Features > Recipe manager** in the left menu. It has two pages: **Recipes** (the definitions) and **Recipe data** (the value sets).

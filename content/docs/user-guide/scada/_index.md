@@ -6,6 +6,8 @@ description = "Build process screens in SENTIENT: the SCADA layout, ready-made s
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="3.5") }}
+
 A **SCADA dashboard** is a process screen: pumps, valves, tanks, motors and pipes drawn as they are in the plant, each showing its live state and, where allowed, taking commands. SENTIENT gathers the data from PLCs and meters, usually through the [SENTIENT Gateway](/docs/iot-gateway/), and adds [alarms](/docs/user-guide/alarms/) and [notifications](/docs/user-guide/notifications/) around it.
 
 A SCADA dashboard is an ordinary [dashboard](/docs/user-guide/dashboards/) with the **SCADA** layout, filled mostly with **SCADA symbols**.

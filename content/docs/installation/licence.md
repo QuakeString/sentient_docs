@@ -7,6 +7,8 @@ weight = 12
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.6") }}
+
 A new SENTIENT installation does nothing useful until a licence is active. The system administrator can always sign in and open the licence page. Every other request is refused with error code 50 (*No active license*) until a licence is active.
 
 ![The License Management page of an installation without a licence](/images/st/sysadmin-licence.webp)

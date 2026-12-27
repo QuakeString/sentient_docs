@@ -8,6 +8,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/integrations/index.md"
 +++
+{{ video(n="5.6") }}
+
 <div class="st-callout info"><p class="st-callout-title">SENTIENT Professional Edition feature</p>
 
 

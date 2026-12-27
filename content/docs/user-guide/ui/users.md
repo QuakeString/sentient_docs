@@ -6,6 +6,8 @@ description = "Add users, activate them, set or reset their password and control
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.1") }}
+
 Every person who signs in to SENTIENT has a **user** account, identified by an email address. There are three levels:
 
 | Level | Created by | Sees |

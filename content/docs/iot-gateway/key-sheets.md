@@ -7,6 +7,8 @@ weight = 225
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="2.2") }}
+
 A connector device can have hundreds of keys: time series, attributes, RPC methods and attribute updates. The **key sheet** shows them as a spreadsheet, so you can type, copy and check many keys at once instead of opening each one.
 
 ## Open the key sheet

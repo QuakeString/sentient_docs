@@ -8,6 +8,8 @@ status = "imported"
 checked = ""
 source = "docs/iot-gateway/config/modbus.md"
 +++
+{{ video(n="2.4") }}
+
 ## Overview
 
 This documentation will help you set up the Modbus connector for the SENTIENT IoT Gateway. We’ll explain the

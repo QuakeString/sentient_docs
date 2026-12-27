@@ -7,6 +7,8 @@ aliases = ["/docs/user-guide/ui/dashboards/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="3.1") }}
+
 A **dashboard** shows live and historical data in **widgets**: charts, gauges, tables, maps, buttons and [SCADA symbols](/docs/user-guide/scada/). Operators use dashboards on control-room screens, managers on their laptops, and maintenance staff in the mobile app.
 
 Open **Dashboards** in the left menu. The list shows each dashboard's title, its owner and its groups.

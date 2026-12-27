@@ -7,6 +7,8 @@ weight = 15
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="8.7") }}
+
 Every SENTIENT release lists its changes in its release notes on the release page. Read them before you upgrade, especially any section about breaking changes.
 
 Database changes run automatically the first time the new version starts. They only go forward: an older SENTIENT cannot run on a database that a newer one has upgraded. That is why every way back below starts from a copy of the database made before the upgrade.

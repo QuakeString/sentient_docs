@@ -6,6 +6,8 @@ description = "Compute new values from device and asset data as it arrives: unit
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="5.1") }}
+
 A **calculated field** computes a new value whenever the data it depends on changes, and stores the result like any other telemetry or attribute. Dashboards, alarm rules and reports then use it without any rule chain. Examples from a plant:
 
 - the flow per ampere of a pump, from its flow and motor current;

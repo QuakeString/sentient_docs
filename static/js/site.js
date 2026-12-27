@@ -216,3 +216,15 @@
     if (e.key === "Enter" && hits[sel]) { location.href = inLang(hits[sel].url); }
   });
 })();
+
+/* Training videos: nothing is loaded from YouTube until the reader presses play. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".st-video-play");
+  if (!b) return;
+  var fig = b.closest(".st-video"), f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + fig.dataset.yt + "?autoplay=1&rel=0";
+  f.title = b.getAttribute("aria-label");
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});

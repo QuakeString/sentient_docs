@@ -7,6 +7,8 @@ weight = 8
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="1.2") }}
+
 **SENTIENT Setup** installs SENTIENT, its database and the **Platform Manager** in one wizard. On Windows, SENTIENT always runs as Windows services, not in containers, because its licence is bound to the Windows hardware identity.
 
 After installation, the same program becomes the Platform Manager. You use it to see the status, start and stop SENTIENT, read logs, update, back up and restore, and change the database type.

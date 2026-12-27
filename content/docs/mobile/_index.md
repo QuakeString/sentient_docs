@@ -8,6 +8,8 @@ status = "imported"
 checked = ""
 source = "docs/mobile/index.md"
 +++
+{{ video(n="9.1") }}
+
 The SENTIENT Mobile Application is an open-source [project](https://github.com/sentient/flutter_sentient_app) based on [Flutter](https://flutter.dev/).
 It allows you to build your own IoT mobile application **with minimum coding efforts**.
 

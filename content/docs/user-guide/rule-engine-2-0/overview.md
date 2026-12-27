@@ -7,6 +7,8 @@ aliases = ["/docs/user-guide/ui/rule-chains/"]
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="5.3") }}
+
 Every value a device sends, every attribute change, every alarm and every device that connects or goes quiet becomes a **message**. The **rule engine** passes each message through a **rule chain**: a flow of **nodes** that decide what to do with it. Out of the box, the rule chain stores telemetry and attributes and passes commands on. You change it to filter bad readings, add context, convert units, call other systems, or forward data to a historian.
 
 For computed values and alarms, prefer [calculated fields](/docs/user-guide/calculated-fields/) and [alarm rules](/docs/user-guide/alarm-rules/): they need no rule chain. Use the rule engine for routing and integration.

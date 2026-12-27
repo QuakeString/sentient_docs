@@ -7,6 +7,8 @@ status = "imported"
 checked = ""
 source = "docs/user-guide/ui/aliases.md"
 +++
+{{ video(n="3.2") }}
+
 Alias is a reference to a single entity or group of entities that are used in the widgets. Alias may be static or dynamic.
 
 They can range from a simple reference to a single device to a complex search query for specific assets from a list.

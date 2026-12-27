@@ -8,6 +8,8 @@ sort_by = "weight"
 status = "checked"
 checked = "4.3.0.57"
 +++
+{{ video(n="1.6") }}
+
 A **solution** is everything one application needs, packed together: device and asset profiles, devices and assets, dashboards, calculated fields, alarm rules, rule chains, analytics pipelines, notification rules, users and roles. The **solution hub** installs a solution in one step and removes it again just as cleanly.
 
 Open **Solution hub** in the left menu. It has three tabs: **Templates**, **Drafts** and **Installed**.

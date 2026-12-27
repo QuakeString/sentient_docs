@@ -1,6 +1,6 @@
 +++
 title = "Activate your licence"
-description = "Activate a SENTIENT licence key, check what it allows and keep it valid."
+description = "Activate a SENTIENT IIoT licence key, check what it allows and keep it valid."
 weight = 12
 
 [extra]
@@ -9,7 +9,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="8.6") }}
 
-A new SENTIENT installation does nothing useful until a licence is active. The system administrator can always sign in and open the licence page. Every other request is refused with error code 50 (*No active license*) until a licence is active.
+A new SENTIENT IIoT installation does nothing useful until a licence is active. The system administrator can always sign in and open the licence page. Every other request is refused with error code 50 (*No active license*) until a licence is active.
 
 ![The License Management page of an installation without a licence](/images/st/sysadmin-licence.webp)
 
@@ -18,7 +18,7 @@ A new SENTIENT installation does nothing useful until a licence is active. The s
 Licence keys look like `INVE-<TYPE>-XXXX-XXXX-…`. You get one in one of these ways:
 
 - **Demo licence:** on the licence page, click **Request demo license**. The licence portal opens, and you receive a free 30-day key by email.
-- **Buy a licence:** click **Buy license**, or contact your SENTIENT supplier.
+- **Buy a licence:** click **Buy license**, or contact your SENTIENT IIoT supplier.
 - **Key file:** your supplier may send a `.key` file instead of the text key.
 
 ## Activate
@@ -31,15 +31,15 @@ When activation succeeds, the page shows the licence type, who it is licensed to
 
 <div class="st-callout info">
 
-**Activation needs internet access once.** SENTIENT confirms the key with the licence server (`https://license.invenia.in`) and binds the key to this machine. After that, SENTIENT runs without internet access. Plants that are always offline can activate from a laptop connection or through a proxy, then disconnect.
+**Activation needs internet access once.** SENTIENT IIoT confirms the key with the licence server (`https://license.invenia.in`) and binds the key to this machine. After that, SENTIENT IIoT runs without internet access. Plants that are always offline can activate from a laptop connection or through a proxy, then disconnect.
 
 </div>
 
 ## What happens after activation
 
 - **Hardware binding.** The key is bound to this machine's hardware fingerprint, which is made of six signals: machine ID, board UUID, board serial, disk serials, network card addresses and CPU. Replacing one part is fine, but moving the installation to other hardware is not. See [Move to a new server](/docs/operations/move-server/).
-- **Heartbeat.** About once an hour, SENTIENT reports to the licence server and picks up any change your supplier made to the licence, such as new limits or a new expiry date. A heartbeat that cannot reach the server is only logged and never stops the system.
-- **Daily check.** Once a day, SENTIENT checks the licence again on this machine.
+- **Heartbeat.** About once an hour, SENTIENT IIoT reports to the licence server and picks up any change your supplier made to the licence, such as new limits or a new expiry date. A heartbeat that cannot reach the server is only logged and never stops the system.
+- **Daily check.** Once a day, SENTIENT IIoT checks the licence again on this machine.
 
 ## Limits and the grace period
 

@@ -19,13 +19,13 @@ The **EtherNet/IP** connector reads and writes Rockwell Automation (Allen-Bradle
 
 ## Add a controller
 
-1. In SENTIENT, open the gateway, then **Connectors**, and add an **EtherNet/IP** connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and add an **EtherNet/IP** connector.
 2. Under **EtherNet/IP Devices**, click **+**. Or click the search button (**Discover EtherNet/IP devices on network**): the gateway lists the controllers that answer, with their **IP Address** and **Product Name**. Click **Add** next to one.
 3. Fill in:
 
    | Setting | Value |
    |---|---|
-   | **Device Name**, **Device profile** | The device in SENTIENT |
+   | **Device Name**, **Device profile** | The device in SENTIENT IIoT |
    | **Host** | The controller's IP address. For a ControlLogix, the address of the Ethernet module in the chassis |
    | **Slot** | The slot of the processor in the chassis (ControlLogix). `0` for a CompactLogix |
    | **PLC Type** | One of the types above |
@@ -38,11 +38,11 @@ The **EtherNet/IP** connector reads and writes Rockwell Automation (Allen-Bradle
 
 ## Keys
 
-Each key has a **Tag** (the key's name in SENTIENT) and a **PLC Tag**.
+Each key has a **Tag** (the key's name in SENTIENT IIoT) and a **PLC Tag**.
 
 **Logix and Micro800**: the controller's tag name, for example `MotorSpeed`, a program tag `Program:MainProgram.Temperature`, an array element `Tags[3]`, or a member `Tags[3].Member`. **Browse Tags** lists the controller's tags with their type, **Access** and **Dimensions**; tick tags and add them as time series or attributes. **Auto-discover Tags** does the same in one step.
 
-A structure (UDT) arrives in SENTIENT as JSON text with its members in order. Reading a UDT needs **Upload tag list from PLC on connect**; without it, the log says so for that key and the other keys keep reading.
+A structure (UDT) arrives in SENTIENT IIoT as JSON text with its members in order. Reading a UDT needs **Upload tag list from PLC on connect**; without it, the log says so for that key and the other keys keep reading.
 
 **SLC 500 and MicroLogix**: a data-file address:
 

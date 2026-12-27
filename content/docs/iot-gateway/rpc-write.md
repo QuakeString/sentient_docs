@@ -14,13 +14,13 @@ A gateway connector reads values from the equipment through its **time series** 
 | Kind | How a write happens |
 |---|---|
 | **RPC write** method | A dashboard button, switch or input, or a rule chain, calls the method with the value to write |
-| **Attribute update** | Changing a shared attribute of the device in SENTIENT writes the new value to the equipment |
+| **Attribute update** | Changing a shared attribute of the device in SENTIENT IIoT writes the new value to the equipment |
 
 You can write these keys by hand, but most of the time the address you want to write is one you already read. **Add to RPC write** copies read keys into write keys with the same address and data type.
 
 ## Add write keys from read keys
 
-1. In SENTIENT, open the gateway, then **Connectors**, and open the device in the connector's configuration.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and open the device in the connector's configuration.
 2. Open its **Time series** or **Attributes** keys.
 3. Tick the keys you want to write. In the [key sheet](/docs/iot-gateway/key-sheets/), select their rows by the row number instead.
 4. Click **Add to RPC write** or **Add to attribute updates**.
@@ -57,7 +57,7 @@ The gateway's [local web page](/docs/iot-gateway/admin-ui/) has the same buttons
 
 Add a control widget, for example a switch, a knob or a value input, to a dashboard. Point it at the connector device, not at the gateway, and set its RPC method to the **Method name** you chose. The widget sends the value, and the gateway writes it with the address and data type of the key.
 
-To test a method without a dashboard, use the gateway's **RPC debug terminal** in SENTIENT.
+To test a method without a dashboard, use the gateway's **RPC debug terminal** in SENTIENT IIoT.
 
 ## Related
 

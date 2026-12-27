@@ -49,11 +49,11 @@ Under **Before changing anything**, choose:
 - **Ask**: the assistant asks before each change. **Approve**, **Approve all** or **Deny**.
 - **Auto**: it makes changes without asking. Deletes still ask, unless you tick **Allow deletes for this conversation**.
 
-**Show changes** lists what it changed. The assistant **runs as you, with your permissions**: it cannot see or do more than you can, and every change is in the audit log. If you are editing a dashboard the assistant changed, SENTIENT asks you to save or discard your edits first.
+**Show changes** lists what it changed. The assistant **runs as you, with your permissions**: it cannot see or do more than you can, and every change is in the audit log. If you are editing a dashboard the assistant changed, SENTIENT IIoT asks you to save or discard your edits first.
 
 ## Model and effort
 
-- **Model** picks one of the **System models** your tenant may use, or **Your models**. Your own model is billed to your provider account; SENTIENT counts its use but does not limit it.
+- **Model** picks one of the **System models** your tenant may use, or **Your models**. Your own model is billed to your provider account; SENTIENT IIoT counts its use but does not limit it.
 - **Effort** trades speed for thoroughness: **Minimal**, **Low**, **Medium** or **High** (thinks longer, uses more tokens).
 
 **Context and usage** shows how full the conversation is (**Context window**), and the tokens used by you and by the tenant this month against the **System model limits** set in the tenant profile.

@@ -1,13 +1,13 @@
 +++
-title = "Dashboards: what is new in SENTIENT"
-description = "Dashboard features that SENTIENT adds to the classic dashboard editor: equipment widgets, split views, kept-open dashboards and crash recovery."
+title = "Dashboards: what is new in SENTIENT IIoT"
+description = "Dashboard features that SENTIENT IIoT adds to the classic dashboard editor: equipment widgets, split views, kept-open dashboards and crash recovery."
 sort_by = "weight"
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT's dashboards work like the classic editor described in [Dashboards](/docs/user-guide/dashboards/), with these additions for plant screens.
+SENTIENT IIoT's dashboards work like the classic editor described in [Dashboards](/docs/user-guide/dashboards/), with these additions for plant screens.
 
 | Feature | What it gives you | Since |
 |---|---|---|

@@ -44,7 +44,7 @@ After sign-in, the browser holds a token instead of the password. These settings
 | **Token expiration time (sec)** | 9000 (2.5 hours) | How long a token is valid before the browser renews it |
 | **Refresh token expiration time (sec)** | 604800 (7 days) | How long a user stays signed in without activity. After this, they sign in again |
 
-**Changing the signing key signs everyone out**, including API clients and the mobile app, once the server restarts: the server reads the key when it starts. Do it after a suspected leak, at a quiet time, and restart SENTIENT afterwards.
+**Changing the signing key signs everyone out**, including API clients and the mobile app, once the server restarts: the server reads the key when it starts. Do it after a suspected leak, at a quiet time, and restart SENTIENT IIoT afterwards.
 
 > Both expiration fields are applied, and a new signing key takes effect when saved, without a restart.
 

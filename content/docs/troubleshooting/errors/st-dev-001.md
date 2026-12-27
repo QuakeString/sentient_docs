@@ -25,7 +25,7 @@ error_id = "ST-DEV-001"
 
 ## Fix it
 
-Open the device in SENTIENT, click **Manage credentials** and copy the credentials again. For an access token over MQTT, send it as the **user name** with no password. Over HTTP and CoAP it goes in the URL.
+Open the device in SENTIENT IIoT, click **Manage credentials** and copy the credentials again. For an access token over MQTT, send it as the **user name** with no password. Over HTTP and CoAP it goes in the URL.
 
 A token that was tried and not found is remembered as invalid for five minutes. Wait that long after correcting it, or restart the server.
 

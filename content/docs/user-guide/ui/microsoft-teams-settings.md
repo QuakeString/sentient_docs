@@ -1,13 +1,13 @@
 +++
 title = "Microsoft Teams"
-description = "Send SENTIENT notifications and rule chain messages to Microsoft Teams channels through a webhook."
+description = "Send SENTIENT IIoT notifications and rule chain messages to Microsoft Teams channels through a webhook."
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
 
-SENTIENT posts to a Teams channel through the channel's **webhook URL**. Nothing needs to be set up in SENTIENT's settings.
+SENTIENT IIoT posts to a Teams channel through the channel's **webhook URL**. Nothing needs to be set up in SENTIENT IIoT's settings.
 
 ## 1. Get the channel's webhook URL
 

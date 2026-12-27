@@ -1,6 +1,6 @@
 +++
 title = "Install the gateway on Linux and Docker"
-description = "Install SENTIENT Gateway from a .deb, .rpm or Arch package, as a bare binary, or with Docker, and connect it to SENTIENT."
+description = "Install SENTIENT Gateway from a .deb, .rpm or Arch package, as a bare binary, or with Docker, and connect it to SENTIENT IIoT."
 weight = 222
 
 [extra]
@@ -9,11 +9,11 @@ checked = "gateway 4.21.0"
 +++
 SENTIENT Gateway runs on Linux as a systemd service or in a Docker container. Both run the same program, so the choice depends only on how you run other software on that machine. This page was checked against gateway 4.21.0.
 
-You need a gateway device in SENTIENT first: open **Entities > Gateways**, click **+**, give it a name and click **Create**. The machine must reach SENTIENT's MQTT port, normally **1883**.
+You need a gateway device in SENTIENT IIoT first: open **Entities > Gateways**, click **+**, give it a name and click **Create**. The machine must reach SENTIENT IIoT's MQTT port, normally **1883**.
 
 ## Docker
 
-1. In SENTIENT, open the gateway and click **Launch command** at the top right.
+1. In SENTIENT IIoT, open the gateway and click **Launch command** at the top right.
 
    ![The Launch command dialog with the Download button for docker-compose.yml](/images/st/gateway-launch-command.webp)
 
@@ -28,8 +28,8 @@ The file starts the image `quakestring/sentient-gateway-rs` as the container `st
 
 | Volume | Holds |
 |---|---|
-| `st-gw-config` | The configuration, mirrored from SENTIENT |
-| `st-gw-data` | The queue of values kept while SENTIENT cannot be reached |
+| `st-gw-config` | The configuration, mirrored from SENTIENT IIoT |
+| `st-gw-data` | The queue of values kept while SENTIENT IIoT cannot be reached |
 | `st-gw-logs` | The logs |
 
 The volumes survive `docker compose down` and image updates. To update, run `docker compose pull` and then `docker compose up -d`.
@@ -40,7 +40,7 @@ A container started without `host` or `accessToken` stays up and logs `NOT COMMI
 
 ## Packages: Debian, Ubuntu, Fedora, Arch
 
-Download the package for your distribution and processor from the gateway release on the [SENTIENT releases page](https://github.com/QuakeString/sentient-release/releases):
+Download the package for your distribution and processor from the gateway release on the [SENTIENT IIoT releases page](https://github.com/QuakeString/sentient-release/releases):
 
 | Distribution | File | Processors |
 |---|---|---|
@@ -49,7 +49,7 @@ Download the package for your distribution and processor from the gateway releas
 | Arch Linux, Arch Linux ARM | `sentient-gateway-<version>-1-<arch>.pkg.tar.zst` | x86_64, aarch64, armv7h |
 | Any other | `sentient-gateway-<version>-linux-<arch>.tar.gz` (the bare program) | x86_64, aarch64, armv7 |
 
-Install it, then connect it to SENTIENT. The token is read from the keyboard, so it does not end up in the shell history:
+Install it, then connect it to SENTIENT IIoT. The token is read from the keyboard, so it does not end up in the shell history:
 
 ```sh
 sudo apt install ./sentient-gateway_<version>-1_amd64.deb      # or: sudo dnf install ./….rpm, sudo pacman -U ./….pkg.tar.zst

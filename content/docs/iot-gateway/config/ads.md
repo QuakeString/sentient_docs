@@ -20,12 +20,12 @@ If you choose another AMS Net Id for the gateway, enter the same value as **Clie
 
 ## Add a PLC
 
-1. In SENTIENT, open the gateway, then **Connectors**, and add an **ADS** connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and add an **ADS** connector.
 2. Under **Beckhoff ADS Devices**, click **+** and fill in:
 
    | Setting | Value |
    |---|---|
-   | **Device Name**, **Device profile** | The device in SENTIENT |
+   | **Device Name**, **Device profile** | The device in SENTIENT IIoT |
    | **Host** | The PLC's IP address |
    | **AMS NetId** | The PLC's AMS Net Id, for example `5.19.44.2.1.1`. TwinCAT shows it in the system tray menu, under **Router > Change AMS NetId** |
    | **AMS Port** | `851` for the first TwinCAT 3 PLC runtime, `852` for the second. TwinCAT 2: `801` |
@@ -37,7 +37,7 @@ If you choose another AMS Net Id for the gateway, enter the same value as **Clie
 
 ## Keys
 
-Each key has a **Tag** (the key's name in SENTIENT) and an **Address**:
+Each key has a **Tag** (the key's name in SENTIENT IIoT) and an **Address**:
 
 - A **symbol name**, as in the TwinCAT project: `MAIN.fTemp`, `GVL.bReady`, `.globalVar`, `MAIN.aValues[3]`, `MAIN.stMotor.nSpeed`. You can leave **Value Type** empty: the gateway asks the PLC for the type. Strings, arrays and structures are read whole.
 - An **index group and offset**, for example `0x4020:0` or `16416:0`. Here **Value Type** is required: `bool`, `int8`, `uint8`, `int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`, `float32`, `float64` or `string`.

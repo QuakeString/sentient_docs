@@ -1,6 +1,6 @@
 +++
 title = "Script language (Rhai)"
-description = "Write scripts in SENTIENT with Rhai: rule node scripts, calculated fields, alarm rule conditions and integration converters. Syntax, the values each script gets, built-in functions and common mistakes."
+description = "Write scripts in SENTIENT IIoT with Rhai: rule node scripts, calculated fields, alarm rule conditions and integration converters. Syntax, the values each script gets, built-in functions and common mistakes."
 aliases = ["/docs/user-guide/rhai/"]
 
 [extra]
@@ -9,7 +9,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="5.4") }}
 
-SENTIENT runs scripts in two languages: **JavaScript** and **Rhai**. Rhai is a small scripting language that runs inside the SENTIENT server itself. It is fast, it cannot reach files or the network, and a script that runs too long is stopped instead of slowing the server down.
+SENTIENT IIoT runs scripts in two languages: **JavaScript** and **Rhai**. Rhai is a small scripting language that runs inside the SENTIENT IIoT server itself. It is fast, it cannot reach files or the network, and a script that runs too long is stopped instead of slowing the server down.
 
 Where both are offered, a language switch above the script editor picks one.
 
@@ -23,7 +23,7 @@ Where both are offered, a language switch above the script editor picks one.
 
 <div class="st-callout info">
 
-Scripts written for Rhai, the expression language of other IoT platforms, work in **calculated fields** without changes: SENTIENT translates them to Rhai when they run. Rule node and converter scripts are **not** translated. An imported Rhai rule node opens with its script in the Rhai editor, and you rewrite it in Rhai syntax using the table in [Coming from Rhai or JavaScript](#coming-from-tbel-or-javascript).
+Scripts written for Rhai, the expression language of other IoT platforms, work in **calculated fields** without changes: SENTIENT IIoT translates them to Rhai when they run. Rule node and converter scripts are **not** translated. An imported Rhai rule node opens with its script in the Rhai editor, and you rewrite it in Rhai syntax using the table in [Coming from Rhai or JavaScript](#coming-from-tbel-or-javascript).
 
 </div>
 
@@ -127,7 +127,7 @@ Also available:
 | `ctx.args.<name>.ts`, `ctx.args.<name>.value` | Timestamp and value of a single-value argument |
 | `previous.<name>` | The argument's value at the previous calculation, `()` the first time |
 | `r_trig.<name>`, `f_trig.<name>` | `true` when a true/false argument has just switched on or off, like the PLC blocks R_TRIG and F_TRIG |
-| `store` | A map the script can read and change. It is kept for each entity between calculations. SENTIENT keeps it only when the script uses `store` or `ctx.prevTs` |
+| `store` | A map the script can read and change. It is kept for each entity between calculations. SENTIENT IIoT keeps it only when the script uses `store` or `ctx.prevTs` |
 | `ctx.ts`, `ctx.prevTs` | This calculation's timestamp and the previous one's, when the script keeps a `store` |
 
 A **time series rolling** argument is a list of values over a time window:
@@ -200,7 +200,7 @@ Every script can use Rhai's own functions, for example:
 | Maps | `m.keys()`, `m.values()`, `"key" in m`, `m.remove("key")` |
 | Other | `type_of(x)`, `timestamp()` |
 
-SENTIENT adds:
+SENTIENT IIoT adds:
 
 | Where | Functions |
 |---|---|

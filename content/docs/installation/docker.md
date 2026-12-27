@@ -1,6 +1,6 @@
 +++
 title = "Install with Docker"
-description = "Run SENTIENT with Docker Compose on PostgreSQL, TimescaleDB or ClickHouse."
+description = "Run SENTIENT IIoT with Docker Compose on PostgreSQL, TimescaleDB or ClickHouse."
 weight = 10
 
 [extra]
@@ -9,7 +9,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="1.3") }}
 
-SENTIENT runs as one container next to its database. You pick the database once, at installation time. Moving to another one later needs a migration.
+SENTIENT IIoT runs as one container next to its database. You pick the database once, at installation time. Moving to another one later needs a migration.
 
 | Compose file | Database | Choose it when |
 |---|---|---|
@@ -23,7 +23,7 @@ Each file is complete on its own. Don't combine them.
 
 - Docker Engine 24 or later with the Compose plugin (`docker compose version` works).
 - The ports in [Ports and firewall](/docs/operations/ports/) are free on the host. Port 8080 is the one you need first.
-- A SENTIENT licence key, or internet access to request a demo licence from the licence page.
+- A SENTIENT IIoT licence key, or internet access to request a demo licence from the licence page.
 - On Windows, use [Platform Manager](/docs/installation/windows/) instead. It sets up WSL2 and pins the hardware identity that the licence needs.
 
 ## Install
@@ -48,14 +48,14 @@ In that case, run the `INSTALL_SENTIENT=true` command above and start again.
 
 <div class="st-callout info">
 
-To try SENTIENT with sample data, add `-e LOAD_DEMO=true` to the install command. This creates a demo tenant (`tenant@sentient.local`, also with password `admin123`) with sample devices, a rule chain and a dashboard. Leave it out on a production system.
+To try SENTIENT IIoT with sample data, add `-e LOAD_DEMO=true` to the install command. This creates a demo tenant (`tenant@sentient.local`, also with password `admin123`) with sample devices, a rule chain and a dashboard. Leave it out on a production system.
 
 </div>
 
-## Open SENTIENT and activate the licence
+## Open SENTIENT IIoT and activate the licence
 
 1. Open `http://<server>:8080` in a browser.
-2. Sign in as the system administrator: `admin@sentient.local` with the default password `admin123`. Change this password right away on your profile's **Security** page. Every SENTIENT installation starts with the same default.
+2. Sign in as the system administrator: `admin@sentient.local` with the default password `admin123`. Change this password right away on your profile's **Security** page. Every SENTIENT IIoT installation starts with the same default.
 3. Open **License** in the menu and activate your key. See [Activate your licence](/docs/installation/licence/).
 
 Until a licence is active, every request except sign-in and the licence page is refused with error code 50 (*No active license*).
@@ -116,7 +116,7 @@ The files include a `translate` service, which is off by default. It translates 
 docker compose -f $F --profile translate up -d
 ```
 
-Then install language packs and add the *SENTIENT offline translator* engine under **Settings › Translations**. See [Translations](/docs/administration/translations/).
+Then install language packs and add the *SENTIENT IIoT offline translator* engine under **Settings › Translations**. See [Translations](/docs/administration/translations/).
 
 ## If something goes wrong
 

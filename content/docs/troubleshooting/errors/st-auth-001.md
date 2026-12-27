@@ -16,7 +16,7 @@ error_id = "ST-AUTH-001"
 
 ## Why it happens
 
-The e-mail address is not a SENTIENT user, or the password is wrong. For security the message does not say which. Every wrong password counts toward the account lockout ([ST-AUTH-003](/docs/troubleshooting/errors/st-auth-003/)).
+The e-mail address is not a SENTIENT IIoT user, or the password is wrong. For security the message does not say which. Every wrong password counts toward the account lockout ([ST-AUTH-003](/docs/troubleshooting/errors/st-auth-003/)).
 
 ## Fix it
 

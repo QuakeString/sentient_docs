@@ -1,16 +1,16 @@
 +++
 title = "Translations"
-description = "Show SENTIENT and your own dashboards in your users' languages: translation engines, the offline translator, the glossary, and changing the UI's own texts."
+description = "Show SENTIENT IIoT and your own dashboards in your users' languages: translation engines, the offline translator, the glossary, and changing the UI's own texts."
 weight = 173
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT translates two kinds of text:
+SENTIENT IIoT translates two kinds of text:
 
 - **The UI's own texts**, such as menu items, buttons and messages. They ship in 63 languages. The system administrator can change any of them and add languages.
-- **Your content**: dashboard titles, widget titles and labels, alarm types, notification and report templates. A tenant chooses its languages, and SENTIENT translates new and changed texts in the background with the translation engines you set up.
+- **Your content**: dashboard titles, widget titles and labels, alarm types, notification and report templates. A tenant chooses its languages, and SENTIENT IIoT translates new and changed texts in the background with the translation engines you set up.
 
 Each user picks a language in their profile: the user menu at the top right, then **Account**, then **Language**. Dashboards, alarms and notifications then show in that language wherever a translation exists, and in the original text where none does.
 
@@ -79,11 +79,11 @@ In a widget's settings and in the alarm rule dialog, a **Translations** section 
 
 Turn on **Match case** for terms where case matters. A changed glossary applies to texts translated from then on; existing translations stay as they are.
 
-## The SENTIENT translator
+## The SENTIENT IIoT translator
 
-The SENTIENT translator is an offline translation service you install yourself, like a gateway. Add it from **Engines > Add engine > SENTIENT translator**:
+The SENTIENT IIoT translator is an offline translation service you install yourself, like a gateway. Add it from **Engines > Add engine > SENTIENT translator**:
 
-1. **Configure**: give it a name and choose how SENTIENT reaches it.
+1. **Configure**: give it a name and choose how SENTIENT IIoT reaches it.
    - **The translator connects to SENTIENT** (recommended): it opens the connection, so no port or firewall change is needed.
    - **SENTIENT connects to the translator**: for the same machine or local network, at an address such as `http://127.0.0.1:5100`.
 2. Choose the **Language packs**. Each shows its download size, memory use and languages. Some packs allow non-commercial use only; you must accept their licence.

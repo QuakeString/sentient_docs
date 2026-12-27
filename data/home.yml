@@ -1,5 +1,5 @@
 headline: How can we help you run your plant?
-lede: Step-by-step guides for SENTIENT, from installing the platform to connecting PLCs, building SCADA screens and fixing common errors.
+lede: Step-by-step guides for the SENTIENT IIoT Platform, from installing the platform to connecting PLCs, building SCADA screens and fixing common errors.
 popular: [Modbus, Backup, Alarm rules, OPC UA, Dashboard]
 tiles:
   - {title: Get started, icon: i-rocket, path: /docs/getting-started-guides/helloworld/, text: "Sign in, add your first device and see live values."}

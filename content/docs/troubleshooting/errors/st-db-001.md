@@ -16,7 +16,7 @@ error_id = "ST-DB-001"
 
 ## Why it happens
 
-Every connection in SENTIENT's pool was busy. Usually the database is too slow for the load: it is at full CPU or disk, or a long query blocks others. Less often, the pool is too small for the load.
+Every connection in SENTIENT IIoT's pool was busy. Usually the database is too slow for the load: it is at full CPU or disk, or a long query blocks others. Less often, the pool is too small for the load.
 
 ## Fix it
 

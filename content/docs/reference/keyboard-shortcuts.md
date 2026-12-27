@@ -1,6 +1,6 @@
 +++
 title = "Keyboard shortcuts"
-description = "Every keyboard shortcut in the SENTIENT web UI: search anywhere, the dashboard editor, SCADA layouts, the rule chain editor and the widget editor."
+description = "Every keyboard shortcut in the SENTIENT IIoT web UI: search anywhere, the dashboard editor, SCADA layouts, the rule chain editor and the widget editor."
 weight = 90
 
 [extra]

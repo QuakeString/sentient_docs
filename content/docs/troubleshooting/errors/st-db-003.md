@@ -1,6 +1,6 @@
 +++
 title = "ST-DB-003 Secrets master key does not match"
-description = "SENTIENT started with a different master key from the one the database was set up with, so stored secrets cannot be opened."
+description = "SENTIENT IIoT started with a different master key from the one the database was set up with, so stored secrets cannot be opened."
 weight = 29
 
 [extra]
@@ -18,13 +18,13 @@ error_id = "ST-DB-003"
 
 ## Why it happens
 
-The database was restored or moved without its key file `secrets.key`, so SENTIENT created a new key. Every secret and every password typed into configuration is encrypted with the old key.
+The database was restored or moved without its key file `secrets.key`, so SENTIENT IIoT created a new key. Every secret and every password typed into configuration is encrypted with the old key.
 
 ## Fix it
 
-1. Stop SENTIENT.
+1. Stop SENTIENT IIoT.
 2. Put the original key file back (in Docker: `/var/lib/sentient/secrets.key`), or set `SENTIENT_SECRETS_KEY` to the original key.
-3. Start SENTIENT.
+3. Start SENTIENT IIoT.
 
 If the original key is lost, the stored values cannot be recovered. Enter each secret and stored password again.
 

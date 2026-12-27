@@ -1,13 +1,13 @@
 +++
 title = "Task manager"
-description = "Follow the background tasks SENTIENT runs for a tenant, such as reprocessing calculated fields and cleaning up the data of deleted entities."
+description = "Follow the background tasks SENTIENT IIoT runs for a tenant, such as reprocessing calculated fields and cleaning up the data of deleted entities."
 weight = 178
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-Some work takes longer than a click: recalculating a calculated field over months of history, or removing all the telemetry, attributes and alarms of a deleted device. SENTIENT runs such work as a **task** in the background. Tasks survive a restart: if the server stops halfway, the task is picked up again and failed steps are retried.
+Some work takes longer than a click: recalculating a calculated field over months of history, or removing all the telemetry, attributes and alarms of a deleted device. SENTIENT IIoT runs such work as a **task** in the background. Tasks survive a restart: if the server stops halfway, the task is picked up again and failed steps are retried.
 
 Open **Features > Task manager** in the left menu as a tenant administrator.
 

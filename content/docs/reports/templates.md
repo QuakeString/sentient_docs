@@ -33,7 +33,7 @@ Each row in the list has these actions:
 - **Open report template** opens the [report builder](/docs/reports/builder/).
 - **Generate report** asks for a time window and makes the report now. Progress is shown as it fetches data, renders the widgets and builds the PDF.
 - **Schedule report** creates a [schedule](/docs/reports/scheduling/) for it.
-- **Export report template** saves it as JSON, to import on another SENTIENT.
+- **Export report template** saves it as JSON, to import on another SENTIENT IIoT.
 - **Copy report template Id**, and delete.
 
 ## Page and report settings

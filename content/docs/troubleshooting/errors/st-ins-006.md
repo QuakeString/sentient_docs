@@ -23,7 +23,7 @@ One step of the upgrade failed, for example a database migration, a download or 
 
 ## Check that it worked
 
-SENTIENT runs on the previous version, and the **Status** page shows all services running.
+SENTIENT IIoT runs on the previous version, and the **Status** page shows all services running.
 
 ## Related
 

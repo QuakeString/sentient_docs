@@ -1,6 +1,6 @@
 +++
 title = "ST-API-005 Internal error"
-description = "Something failed inside SENTIENT, usually in the database; the details are in the server log."
+description = "Something failed inside SENTIENT IIoT, usually in the database; the details are in the server log."
 weight = 20
 
 [extra]
@@ -14,7 +14,7 @@ error_id = "ST-API-005"
 
 ## Why it happens
 
-An unexpected failure inside SENTIENT, most often the database being unreachable, full or overloaded. For security the details are not sent to the browser.
+An unexpected failure inside SENTIENT IIoT, most often the database being unreachable, full or overloaded. For security the details are not sent to the browser.
 
 ## Fix it
 

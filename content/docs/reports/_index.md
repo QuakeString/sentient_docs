@@ -6,7 +6,7 @@ description = "Make PDF and spreadsheet reports from your plant data: design the
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT makes reports from the same data your dashboards show: a daily production report as PDF, a monthly energy table as Excel, a batch record per shift. You design a report once as a **template**, then generate it whenever you need it, or let a **schedule** generate it and send it to people.
+SENTIENT IIoT makes reports from the same data your dashboards show: a daily production report as PDF, a monthly energy table as Excel, a batch record per shift. You design a report once as a **template**, then generate it whenever you need it, or let a **schedule** generate it and send it to people.
 
 Open **Reporting** in the left menu. It has three pages:
 

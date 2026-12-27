@@ -23,12 +23,12 @@ Write the parameters to the PLC and reset it.
 
 ## Add a PLC
 
-1. In SENTIENT, open the gateway, then **Connectors**, and add an **MC Protocol** connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and add an **MC Protocol** connector.
 2. Under **Mitsubishi MELSEC Devices**, click **+** and fill in:
 
    | Setting | Value |
    |---|---|
-   | **Device Name**, **Device profile** | The device in SENTIENT |
+   | **Device Name**, **Device profile** | The device in SENTIENT IIoT |
    | **Host**, **Port** | The PLC's IP address and the port of the open setting |
    | **PLC series** | `Q` (default), `L`, `QnA`, `iQ-L` or `iQ-R`. It sets the device codes and address widths |
    | **MC frame** | `3E` (the usual) or `4E`, only if the module is set up for 4E |

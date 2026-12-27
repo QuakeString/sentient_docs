@@ -66,7 +66,7 @@ The **Root state** is the one that opens first. Add, rename and duplicate states
 
 ## Keep dashboards open in memory
 
-Going back to a dashboard you just left is instant, because SENTIENT keeps recent dashboards running in the browser. Each kept dashboard uses memory (a large one 50–100 MB) and keeps receiving data. Under your initials › **Account** › **Profile**, **Dashboards kept in memory when you navigate away** sets how many: empty uses the server's default, `0` turns it off. The server limit is 10, set with the environment variable `DASHBOARD_KEEP_ALIVE_MAX`.
+Going back to a dashboard you just left is instant, because SENTIENT IIoT keeps recent dashboards running in the browser. Each kept dashboard uses memory (a large one 50–100 MB) and keeps receiving data. Under your initials › **Account** › **Profile**, **Dashboards kept in memory when you navigate away** sets how many: empty uses the server's default, `0` turns it off. The server limit is 10, set with the environment variable `DASHBOARD_KEEP_ALIVE_MAX`.
 
 On an older control-room PC with little memory, set it to `1` or `0`.
 

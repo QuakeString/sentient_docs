@@ -6,7 +6,7 @@ description = "Add, find, edit and delete devices, manage their credentials and 
 status = "checked"
 checked = "4.3.0.57"
 +++
-A **device** is anything that sends data to SENTIENT or receives commands from it: a PLC read through the gateway, a meter, a sensor with its own MQTT client, or the gateway itself. Every device has a name, a [device profile](/docs/user-guide/device-profiles/) and its own credentials.
+A **device** is anything that sends data to SENTIENT IIoT or receives commands from it: a PLC read through the gateway, a meter, a sensor with its own MQTT client, or the gateway itself. Every device has a name, a [device profile](/docs/user-guide/device-profiles/) and its own credentials.
 
 Open **Entities > Devices** in the left menu.
 
@@ -41,12 +41,12 @@ In each row, the shield icon opens the device's credentials and the bin deletes 
 3. Choose a **Device profile**. Use `default` if you have no profile of your own yet.
 4. Switch on **Is gateway** for a gateway. For a gateway, **Overwrite activity time for connected device** lets the gateway's own activity keep its devices marked active.
 5. Under **Owner and groups**, keep yourself (the tenant) as the **Owner** or pick a customer, and optionally add the device to **Groups**.
-6. Optionally click **Next: Credentials** to set your own access token, an X.509 certificate or MQTT Basic credentials. Without it, SENTIENT generates an access token.
+6. Optionally click **Next: Credentials** to set your own access token, an X.509 certificate or MQTT Basic credentials. Without it, SENTIENT IIoT generates an access token.
 7. Click **Add**.
 
 ![The Add new device window](/images/st/add-device-wizard.webp)
 
-SENTIENT then opens **Check connectivity**, which shows ready-to-copy commands for HTTP, MQTT and CoAP with the device's own token. Select **Do not show again** to skip it next time; the same window opens from the **Check connectivity** button in the device's details.
+SENTIENT IIoT then opens **Check connectivity**, which shows ready-to-copy commands for HTTP, MQTT and CoAP with the device's own token. Select **Do not show again** to skip it next time; the same window opens from the **Check connectivity** button in the device's details.
 
 ![Check connectivity, with the command that contains the token hidden](/images/st/check-connectivity.webp)
 
@@ -75,7 +75,7 @@ Click a device to open its details. The tabs are:
 | **Details** | Name, profile, label, gateway settings and description. Click the pencil to edit |
 | **Attributes** | Client, server and shared attributes, see [Attributes](/docs/user-guide/attributes/) |
 | **Latest telemetry** | The newest value of every key the device sends |
-| **Calculated fields** | Values SENTIENT computes from this device's data, see [Calculated fields](/docs/user-guide/calculated-fields/) |
+| **Calculated fields** | Values SENTIENT IIoT computes from this device's data, see [Calculated fields](/docs/user-guide/calculated-fields/) |
 | **Alarm rules** | Rules that raise alarms from this device's data, see [Alarm rules](/docs/user-guide/alarm-rules/) |
 | **Alarms** | This device's alarms |
 | **Events** | Errors, lifecycle events and debug events of the device |

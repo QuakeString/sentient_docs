@@ -11,7 +11,7 @@ The **Serial** connector reads devices that send their own frames on a serial po
 
 ## Add it
 
-SENTIENT's connector list has no **Serial** entry. Add it on the gateway's [local web page](/docs/iot-gateway/admin-ui/): **Services > Connectors**, add a connector of type **Serial**, and paste or edit its JSON configuration. The gateway reports the new connector to SENTIENT, which keeps it from then on.
+SENTIENT IIoT's connector list has no **Serial** entry. Add it on the gateway's [local web page](/docs/iot-gateway/admin-ui/): **Services > Connectors**, add a connector of type **Serial**, and paste or edit its JSON configuration. The gateway reports the new connector to SENTIENT IIoT, which keeps it from then on.
 
 A configuration made for the Python gateway's custom serial example (`custom_serial.json`) works unchanged.
 
@@ -65,7 +65,7 @@ Each entry in `timeseries` (or `telemetry`) and `attributes` cuts one value out 
 
 | Key | Meaning |
 |---|---|
-| `key` | The key's name in SENTIENT |
+| `key` | The key's name in SENTIENT IIoT |
 | `type` | `string`, `int`, `float` (or `double`), `bool` or `json`. Without a type, the bytes arrive as hexadecimal text |
 | `fromByte`, `toByte` | Byte positions, counted from 0. `toByte: -1` means to the end of the frame |
 | `fromDelimiter`, `untilDelimiter` | Text that starts or ends the value, used instead of byte positions. The value starts *at* `fromDelimiter`, so the delimiter itself is part of it; it ends just before `untilDelimiter`. A delimiter that is not in the frame leaves the frame whole |
@@ -74,7 +74,7 @@ A reading of `0`, `false` or empty text is sent like any other value.
 
 ### Commands to the device
 
-- **`attributeUpdates`**: when the shared attribute named in `attributeOnPlatform` changes in SENTIENT, the gateway sends `stringToDevice` with `${attribute}`, `${deviceName}` and `${deviceType}` filled in.
+- **`attributeUpdates`**: when the shared attribute named in `attributeOnPlatform` changes in SENTIENT IIoT, the gateway sends `stringToDevice` with `${attribute}`, `${deviceName}` and `${deviceType}` filled in.
 - **`serverSideRpc`**: an RPC with that `method` sends its parameter, encoded by `type` (`int`, `float` or text). With `withResponse: true`, the gateway waits up to `responseTimeoutSec` for the answer, ends it at `responseUntilDelimiter` (or cuts it with `responseFromByte` and `responseToByte`), and returns it as `responseType`.
 
 ## Access to the port

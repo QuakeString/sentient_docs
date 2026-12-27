@@ -1,6 +1,6 @@
 +++
 title = "Mobile center"
-description = "Register your own builds of the SENTIENT mobile app, group them in bundles, and set the QR code widget."
+description = "Register your own builds of the SENTIENT IIoT mobile app, group them in bundles, and set the QR code widget."
 
 aliases = ["/docs/mobile/device-dashboard/", "/docs/mobile/alarm-dashboard/", "/docs/mobile/oauth2/"]
 
@@ -8,7 +8,7 @@ aliases = ["/docs/mobile/device-dashboard/", "/docs/mobile/alarm-dashboard/", "/
 status = "checked"
 checked = "4.3.0.57"
 +++
-**Mobile center** is for organisations that build their own version of the SENTIENT mobile app, for example with their own name and icon. **The standard SENTIENT app needs nothing here**: install it and sign in, or scan the [QR code](/docs/user-guide/ui/mobile-qr-code/) on the home page.
+**Mobile center** is for organisations that build their own version of the SENTIENT IIoT mobile app, for example with their own name and icon. **The standard SENTIENT app needs nothing here**: install it and sign in, or scan the [QR code](/docs/user-guide/ui/mobile-qr-code/) on the home page.
 
 The system administrator opens **Mobile center** in the left menu. It has three parts:
 

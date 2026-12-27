@@ -46,16 +46,16 @@ The system administrator opens **Security > Two-factor authentication** in the l
 2. Under **Two-factor authentication**, switch on a method:
    - **Authenticator app:** scan the QR code with the app, then type the 6-digit code the app shows.
    - **Email, SMS, Telegram or WhatsApp:** enter or confirm where the code goes, click **Send code**, and type the code you receive.
-   - **Backup code:** SENTIENT shows the codes once. Download or print them and keep them safe; each works once.
-3. With several methods on, choose **Use as main two-factor authentication method** on the one SENTIENT should ask for first. At sign-in you can switch to another.
+   - **Backup code:** SENTIENT IIoT shows the codes once. Download or print them and keep them safe; each works once.
+3. With several methods on, choose **Use as main two-factor authentication method** on the one SENTIENT IIoT should ask for first. At sign-in you can switch to another.
 
-From the next sign-in, SENTIENT asks for a code after the password.
+From the next sign-in, SENTIENT IIoT asks for a code after the password.
 
 ## When a user loses their phone
 
 - The user signs in with a **backup code**, then turns off the old authenticator on the **Security** tab and sets up the new phone.
 - **Without backup codes or another method, the user cannot sign in.** An administrator can then open the user and use **Reset two-factor authentication**. Still, give every user backup codes, or a second method such as email, when you turn 2FA on.
-- From the next SENTIENT release, the user's details have **Reset two-factor authentication** for administrators: it removes all of the user's methods, so they sign in with their password and set 2FA up again.
+- From the next SENTIENT IIoT release, the user's details have **Reset two-factor authentication** for administrators: it removes all of the user's methods, so they sign in with their password and set 2FA up again.
 
 ## Related
 

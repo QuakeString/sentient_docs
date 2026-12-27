@@ -1,15 +1,15 @@
 +++
 title = "Gateway local web page"
-description = "Commission and inspect SENTIENT Gateway at the machine: sign in, connect it to SENTIENT, and see its connectors, devices, queue and logs."
+description = "Commission and inspect SENTIENT Gateway at the machine: sign in, connect it to SENTIENT IIoT, and see its connectors, devices, queue and logs."
 weight = 223
 
 [extra]
 status = "checked"
 checked = "gateway 4.14.0"
 +++
-Every SENTIENT Gateway installed on Windows or Linux has its own web page at **http://127.0.0.1:8642/**. Use it to connect a new gateway to SENTIENT at the machine, and to see why a gateway is not sending data: the link to SENTIENT, the connectors, the devices with their last values, the queue and the log. This page was checked against gateway 4.14.0.
+Every SENTIENT Gateway installed on Windows or Linux has its own web page at **http://127.0.0.1:8642/**. Use it to connect a new gateway to SENTIENT IIoT at the machine, and to see why a gateway is not sending data: the link to SENTIENT IIoT, the connectors, the devices with their last values, the queue and the log. This page was checked against gateway 4.14.0.
 
-SENTIENT stays in charge of the gateway's configuration. Changes you make on the local page are sent to SENTIENT, and a later save in SENTIENT wins.
+SENTIENT IIoT stays in charge of the gateway's configuration. Changes you make on the local page are sent to SENTIENT IIoT, and a later save in SENTIENT IIoT wins.
 
 ## Open it and sign in
 
@@ -34,26 +34,26 @@ A new password signs every browser out.
 
 | Menu | Pages |
 |---|---|
-| **Status** | **Overview**: the link to SENTIENT with the reason when it is down, the connectors and their states. **Devices**: each device with its last values. Devices that the gateway reads but does not send to SENTIENT are marked. **Data buffer**: values waiting to be sent |
+| **Status** | **Overview**: the link to SENTIENT IIoT with the reason when it is down, the connectors and their states. **Devices**: each device with its last values. Devices that the gateway reads but does not send to SENTIENT IIoT are marked. **Data buffer**: values waiting to be sent |
 | **Network** | **Interfaces**: the machine's network interfaces, read only. Change them in the operating system |
 | **Services** | **Platform connection**: host, port and access token. **Connectors**: add, edit, switch on or off and delete connectors. A connector's **Devices** tab edits its devices and keys as a table |
 | **System** | **Backup and restore**: download the connectors and settings as one JSON file, or restore such a file. **Restart**: restarts the gateway after you confirm with the password |
 | **Logs** | **Events**: warnings, errors and changes as a timeline, repeats folded into one row. **System log**: the full log |
 | **Settings** | **General**, **Storage**, **Logging**, **Statistics**, **Advanced**, **Security** (user name and password) and **Certificates** (the page's HTTPS certificate) |
 
-A backup never holds the connection to SENTIENT or its access token, and a restore never changes them.
+A backup never holds the connection to SENTIENT IIoT or its access token, and a restore never changes them.
 
-## Connect a gateway to SENTIENT
+## Connect a gateway to SENTIENT IIoT
 
-Open **Services > Platform connection**, type SENTIENT's MQTT host and port (normally 1883) and the gateway's access token, and save. The token is under **Manage credentials** on the gateway device in SENTIENT. A gateway that was not commissioned connects within seconds, without a restart.
+Open **Services > Platform connection**, type SENTIENT IIoT's MQTT host and port (normally 1883) and the gateway's access token, and save. The token is under **Manage credentials** on the gateway device in SENTIENT IIoT. A gateway that was not commissioned connects within seconds, without a restart.
 
-You can change the connection only while the gateway is **not** connected. While it is connected, SENTIENT's gateway configuration sets it, and the page shows it read only. The same goes for a gateway in Docker, whose connection comes from the container's environment, and for a gateway that was provisioned.
+You can change the connection only while the gateway is **not** connected. While it is connected, SENTIENT IIoT's gateway configuration sets it, and the page shows it read only. The same goes for a gateway in Docker, whose connection comes from the container's environment, and for a gateway that was provisioned.
 
-**Test reachability** checks that SENTIENT answers, without signing in as this gateway. **Test the token** signs in with a token you type, and refuses the token the gateway is running with, so a test cannot knock the running gateway offline.
+**Test reachability** checks that SENTIENT IIoT answers, without signing in as this gateway. **Test the token** signs in with a token you type, and refuses the token the gateway is running with, so a test cannot knock the running gateway offline.
 
-## Edits made here and in SENTIENT
+## Edits made here and in SENTIENT IIoT
 
-When you edit a connector or a setting on the local page, the gateway applies it at once, saves it, and reports it to SENTIENT. SENTIENT copies the edit into the gateway's configuration, so the gateway management pages show it, and the local page then shows **In sync**. If someone saves the same thing in SENTIENT later, SENTIENT's version wins.
+When you edit a connector or a setting on the local page, the gateway applies it at once, saves it, and reports it to SENTIENT IIoT. SENTIENT IIoT copies the edit into the gateway's configuration, so the gateway management pages show it, and the local page then shows **In sync**. If someone saves the same thing in SENTIENT IIoT later, SENTIENT IIoT's version wins.
 
 ## Reach it from another computer
 

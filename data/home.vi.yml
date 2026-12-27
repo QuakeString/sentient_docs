@@ -1,5 +1,5 @@
 headline: Chúng tôi có thể giúp gì cho việc vận hành nhà máy của bạn?
-lede: Hướng dẫn từng bước cho SENTIENT, từ cài đặt nền tảng đến kết nối PLC, xây dựng màn hình SCADA và khắc phục các lỗi thường gặp.
+lede: Hướng dẫn từng bước cho SENTIENT IIoT Platform, từ cài đặt nền tảng đến kết nối PLC, xây dựng màn hình SCADA và khắc phục các lỗi thường gặp.
 popular: [Modbus, Sao lưu, Quy tắc cảnh báo, OPC UA, Bảng điều khiển]
 tiles:
   - {title: Bắt đầu, icon: i-rocket, path: /docs/getting-started-guides/helloworld/, text: "Đăng nhập, thêm thiết bị đầu tiên và xem giá trị trực tiếp."}
@@ -24,5 +24,5 @@ changes:
   items:
     - {title: Tài liệu theo phiên bản, path: /docs/, text: "chọn phiên bản của bạn từ menu phiên bản ở trên cùng"}
     - {title: Tìm kiếm ngoại tuyến, path: /docs/, text: "tìm kiếm hoạt động không cần internet"}
-    - {title: Đang rà soát, path: /docs/, text: "các trang chuyển từ tài liệu cũ đang được kiểm tra với SENTIENT"}
+    - {title: Video, path: /docs/videos/, text: "54 video hướng dẫn ngắn, mỗi video nằm ở trang liên quan"}
     - {title: Sắp có, path: /docs/troubleshooting/, text: "các trang đánh dấu SẮP CÓ hiển thị dàn ý của trang đang được viết"}

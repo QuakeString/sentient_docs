@@ -1,6 +1,6 @@
 +++
 title = "Rule engine overview"
-description = "How SENTIENT processes every incoming message: rule chains, nodes, connections, the Root Rule Chain, scripts in JavaScript or Rhai, and debugging."
+description = "How SENTIENT IIoT processes every incoming message: rule chains, nodes, connections, the Root Rule Chain, scripts in JavaScript or Rhai, and debugging."
 aliases = ["/docs/user-guide/ui/rule-chains/", "/docs/user-guide/rule-engine-2-0/tutorials/check-relation-tutorial/", "/docs/user-guide/rule-engine-2-0/tutorials/add-devices-to-group/"]
 
 [extra]

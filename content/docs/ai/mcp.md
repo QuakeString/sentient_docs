@@ -1,6 +1,6 @@
 +++
 title = "MCP server"
-description = "Let AI tools such as Claude Code work on SENTIENT through the Model Context Protocol, with the permissions of the user whose API key they use."
+description = "Let AI tools such as Claude Code work on SENTIENT IIoT through the Model Context Protocol, with the permissions of the user whose API key they use."
 weight = 158
 aliases = ["/docs/edge/reference/mcp-server/"]
 
@@ -10,7 +10,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="9.3") }}
 
-SENTIENT has a **Model Context Protocol (MCP) server**. With it, an AI tool on an engineer's computer, such as Claude Code or Cursor, can read and change SENTIENT the way the [AI assistant](/docs/ai/assistant/) does: build dashboards, rule chains, calculated fields, or check a setup.
+SENTIENT IIoT has a **Model Context Protocol (MCP) server**. With it, an AI tool on an engineer's computer, such as Claude Code or Cursor, can read and change SENTIENT IIoT the way the [AI assistant](/docs/ai/assistant/) does: build dashboards, rule chains, calculated fields, or check a setup.
 
 Every request runs as the owner of the API key, with exactly that user's permissions, and is recorded in the audit log. MCP cannot do anything the user could not do in the browser.
 

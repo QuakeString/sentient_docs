@@ -1,6 +1,6 @@
 +++
 title = "Widgets library"
-description = "The widgets and widget bundles that come with SENTIENT, how to find the right one, and how to add, import or build your own."
+description = "The widgets and widget bundles that come with SENTIENT IIoT, how to find the right one, and how to add, import or build your own."
 
 [extra]
 status = "checked"
@@ -23,7 +23,7 @@ Open **Resources > Widgets library** in the left menu. It has two lists:
 | **Alarm** | Lists and counts alarms | Alarms table, alarm count |
 | **Static** | Fixed content | Text, HTML, images, navigation |
 
-## Bundles that come with SENTIENT
+## Bundles that come with SENTIENT IIoT
 
 | For | Bundles |
 |---|---|
@@ -49,7 +49,7 @@ On a dashboard in edit mode, click **Add widget**, then type in the search box a
 A tenant administrator can:
 
 - **Create new widgets bundle** under **Widgets bundles** (**+**), to collect the widgets your plant uses, for example `Plant A standard`. On a dashboard, that bundle then appears with the system ones.
-- **Import widget** or **Import widgets bundle** from a JSON file exported from another SENTIENT. Export works from the widget's or bundle's row.
+- **Import widget** or **Import widgets bundle** from a JSON file exported from another SENTIENT IIoT. Export works from the widget's or bundle's row.
 - Make a changed copy of a widget: open it, change it, and choose **Save as**. The copy is yours; the system widget stays as it is and keeps getting updates.
 - Build a widget from scratch with **+** › **Create new widget**: choose its kind, then write its HTML, CSS and JavaScript in the widget editor and try it on the right. See [Widget development](/docs/user-guide/contribution/widgets-development/).
 

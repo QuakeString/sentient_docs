@@ -1,6 +1,6 @@
 +++
 title = "ST-GW-002 Gateway not commissioned"
-description = "The gateway was installed without a SENTIENT host and token."
+description = "The gateway was installed without a SENTIENT IIoT host and token."
 weight = 40
 
 [extra]

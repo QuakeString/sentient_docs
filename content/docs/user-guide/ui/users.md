@@ -8,7 +8,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="8.1") }}
 
-Every person who signs in to SENTIENT has a **user** account, identified by an email address. There are three levels:
+Every person who signs in to SENTIENT IIoT has a **user** account, identified by an email address. There are three levels:
 
 | Level | Created by | Sees |
 |---|---|---|
@@ -30,8 +30,8 @@ The list shows each user's **Created time**, **First name**, **Last name**, **Em
 2. Type the **Email**, and optionally the first and last name, phone and description.
 3. Choose the **groups** the user belongs to.
 4. Choose an **Activation method**:
-   - **Send activation mail**: SENTIENT emails a link. Needs working [mail settings](/docs/user-guide/ui/mail-settings/).
-   - **Display activation link**: SENTIENT shows the link for you to copy and send yourself. Use this on an offline server or when mail is not set up.
+   - **Send activation mail**: SENTIENT IIoT emails a link. Needs working [mail settings](/docs/user-guide/ui/mail-settings/).
+   - **Display activation link**: SENTIENT IIoT shows the link for you to copy and send yourself. Use this on an offline server or when mail is not set up.
 5. Click **Add**.
 
 The user opens the link, chooses a password and signs in. Until then the account is not active. The link is valid for 24 hours by default (see [Security settings](/docs/user-guide/ui/security-settings/)); **Resend activation** in the user's details sends or shows a new one.
@@ -57,7 +57,7 @@ A customer's own **Home dashboard** applies to all its users who have no default
 
 ## Sign in as another user
 
-The system administrator can click **Login as Tenant Admin** on a tenant administrator, and a tenant administrator can click **Login as Customer User** on a customer user. You then see SENTIENT exactly as that user does, which helps when a user reports something missing. To return, sign out and sign in again with your own account.
+The system administrator can click **Login as Tenant Admin** on a tenant administrator, and a tenant administrator can click **Login as Customer User** on a customer user. You then see SENTIENT IIoT exactly as that user does, which helps when a user reports something missing. To return, sign out and sign in again with your own account.
 
 ## Delete a user
 

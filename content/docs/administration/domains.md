@@ -1,6 +1,6 @@
 +++
 title = "Domains"
-description = "Tell SENTIENT which host names users reach it on, so the right OAuth 2.0 sign-in buttons appear."
+description = "Tell SENTIENT IIoT which host names users reach it on, so the right OAuth 2.0 sign-in buttons appear."
 aliases = ["/docs/domains/"]
 weight = 169
 
@@ -8,7 +8,7 @@ weight = 169
 status = "checked"
 checked = "4.3.0.57"
 +++
-A **domain** is a host name users type to reach SENTIENT, for example `sentient.example.com`. Domains decide which [OAuth 2.0](/docs/user-guide/oauth-2-support/) sign-in buttons the sign-in page shows: a provider's button appears only on the domains it is linked to.
+A **domain** is a host name users type to reach SENTIENT IIoT, for example `sentient.example.com`. Domains decide which [OAuth 2.0](/docs/user-guide/oauth-2-support/) sign-in buttons the sign-in page shows: a provider's button appears only on the domains it is linked to.
 
 The system administrator manages them under **Security > OAuth 2.0 > Domains**.
 
@@ -19,7 +19,7 @@ The system administrator manages them under **Security > OAuth 2.0 > Domains**.
 3. Choose the **OAuth 2.0 clients** whose buttons should appear there.
 4. Click **Add**.
 
-A user who opens SENTIENT on an address that is not a domain, for example `http://192.168.10.20:8080`, sees no OAuth buttons and signs in with a password.
+A user who opens SENTIENT IIoT on an address that is not a domain, for example `http://192.168.10.20:8080`, sees no OAuth buttons and signs in with a password.
 
 ## Several addresses
 

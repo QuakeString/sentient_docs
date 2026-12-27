@@ -15,7 +15,7 @@ The set-up has two parts: **channels** (the connections) on the **General** tab,
 
 A channel is one connection. Over TCP or TLS it usually carries one outstation; one serial RS-485 line can carry several.
 
-1. In SENTIENT, open the gateway, then **Connectors**, and add a **DNP3** connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and add a **DNP3** connector.
 2. On **General**, under **Channels**, click **Add channel**, give it a **Channel name**, and choose its **Type**:
 
 | Type | Settings |
@@ -33,7 +33,7 @@ On **Devices**, under **DNP3 Outstations**, click **+**:
 
 | Setting | Value |
 |---|---|
-| **Device Name**, **Device profile** | The device in SENTIENT |
+| **Device Name**, **Device profile** | The device in SENTIENT IIoT |
 | **Channel** | The channel it is reached over |
 | **Master address** | The gateway's link address, as configured in the outstation (often `1`) |
 | **Outstation address** | The outstation's link address, 0 to 65519. Each outstation on a channel needs its own |
@@ -48,7 +48,7 @@ On a shared **RS-485** line, outstations are polled in turn. Turn their unsolici
 
 ## Points
 
-A point is a **Point type** and an **Index** in the outstation's point list. Its static and event values update the same key in SENTIENT; an event keeps the outstation's time.
+A point is a **Point type** and an **Index** in the outstation's point list. Its static and event values update the same key in SENTIENT IIoT; an event keeps the outstation's time.
 
 Point types: **Binary input**, **Double-bit binary**, **Binary output status**, **Counter**, **Frozen counter**, **Analog input**, **Analog output status**, **Octet string** and **Security statistic**.
 
@@ -60,7 +60,7 @@ Point types: **Binary input**, **Double-bit binary**, **Binary output status**, 
 
 ## Controls
 
-A command acts on one output point and is called from SENTIENT as an RPC (or from an attribute update):
+A command acts on one output point and is called from SENTIENT IIoT as an RPC (or from an attribute update):
 
 - **Binary output (CROB)**: choose **Operation** (**Pulse on**, **Pulse off**, **Latch on**, **Latch off**), **Trip / close**, **Count**, **On time (ms)** and **Off time (ms)**. For an attribute, choose the command sent **When true** and **When false**.
 - **Analog output**: the set point, with its **Encoding**: g41 variation 1 (int32), 2 (int16), 3 (float32) or 4 (float64).
@@ -72,7 +72,7 @@ These RPC names are built in and answered by the gateway: `read`, `integrityPoll
 
 ## Secure authentication
 
-To use IEEE 1815-2012 Secure Authentication v5, turn on **Authenticate with the outstation (SAv5)** and add users. **User 1** is required. For each user, **Update key file** is the path of a file on the gateway holding the update key (32 or 64 hex digits, or 16 or 32 raw bytes, for AES-128 or AES-256); the key itself is never stored in SENTIENT. **Session key change (ms)** must be shorter than the outstation's own session key lifetime (15 minutes by default).
+To use IEEE 1815-2012 Secure Authentication v5, turn on **Authenticate with the outstation (SAv5)** and add users. **User 1** is required. For each user, **Update key file** is the path of a file on the gateway holding the update key (32 or 64 hex digits, or 16 or 32 raw bytes, for AES-128 or AES-256); the key itself is never stored in SENTIENT IIoT. **Session key change (ms)** must be shorter than the outstation's own session key lifetime (15 minutes by default).
 
 ## When something is wrong
 

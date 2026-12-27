@@ -1,13 +1,13 @@
 +++
 title = "AI features"
-description = "Where SENTIENT uses AI models: the AI assistant, script help, the AI request rule node, asset health questions and MCP for AI tools, and how to keep data on site."
+description = "Where SENTIENT IIoT uses AI models: the AI assistant, script help, the AI request rule node, asset health questions and MCP for AI tools, and how to keep data on site."
 sort_by = "weight"
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT can use a large language model to help you build and understand your plant's setup. Nothing AI is switched on until an administrator connects a model.
+SENTIENT IIoT can use a large language model to help you build and understand your plant's setup. Nothing AI is switched on until an administrator connects a model.
 
 | Feature | What it does |
 |---|---|
@@ -15,7 +15,7 @@ SENTIENT can use a large language model to help you build and understand your pl
 | Script help | The ✨ button in script editors writes a script from a description, fixes errors, explains or simplifies it, and can suggest while you type |
 | **AI request** rule node | Sends a message's data to a model from a rule chain, for example to summarise an alarm or classify a fault text |
 | [Asset health](/docs/asset-health/#ask-the-ai-assistant) | Explains why a machine's health dropped, what changed this week, and drafts work orders |
-| [MCP server](/docs/ai/mcp/) | Lets AI tools on an engineer's computer, such as Claude Code, work on SENTIENT with that engineer's permissions |
+| [MCP server](/docs/ai/mcp/) | Lets AI tools on an engineer's computer, such as Claude Code, work on SENTIENT IIoT with that engineer's permissions |
 
 ## Set it up
 

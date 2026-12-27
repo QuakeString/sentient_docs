@@ -1,6 +1,6 @@
 +++
 title = "ST-LIC-001 No active licence"
-description = "SENTIENT has no licence installed, so nothing can be created or changed."
+description = "SENTIENT IIoT has no licence installed, so nothing can be created or changed."
 weight = 1
 
 [extra]

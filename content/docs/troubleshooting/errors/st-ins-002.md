@@ -19,7 +19,7 @@ PostgreSQL 18 needs the Microsoft Visual C++ runtime 14.44 or newer. On a comput
 ## Fix it
 
 - Use Setup 0.8.0-rc9 or later, which installs the runtime itself.
-- With an older Setup, run `vc_redist.x64.exe` from the SENTIENT release page, then click **Retry**.
+- With an older Setup, run `vc_redist.x64.exe` from the SENTIENT IIoT release page, then click **Retry**.
 
 ## Check that it worked
 

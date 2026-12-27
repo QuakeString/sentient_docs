@@ -6,7 +6,7 @@ toc:
   section:
   - title: Introduction
     path: /docs/
-  - title: What is SENTIENT?
+  - title: What is SENTIENT IIoT?
     path: /docs/getting-started-guides/what-is-sentient/
   - title: Sign in for the first time
     path: /docs/getting-started-guides/first-login/
@@ -19,7 +19,7 @@ toc:
 
 - title: Installation and operations
   section:
-  - title: Install SENTIENT
+  - title: Install SENTIENT IIoT
     section:
     - title: Choose an installation
       path: /docs/installation/
@@ -122,7 +122,7 @@ toc:
   section:
   - title: Dashboards
     path: /docs/user-guide/dashboards/
-  - title: What is new in SENTIENT
+  - title: What is new in SENTIENT IIoT
     section:
     - title: Overview
       path: /docs/dashboards/
@@ -345,7 +345,7 @@ toc:
 
 - title: Mobile app
   section:
-  - title: SENTIENT mobile app
+  - title: SENTIENT IIoT mobile app
     path: /docs/mobile/
 
 - title: Edge

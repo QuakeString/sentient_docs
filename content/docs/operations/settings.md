@@ -7,7 +7,7 @@ weight = 17
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT reads its server settings from environment variables. With Docker, they are set in the `environment:` section of the `sentient` service in your compose file. After a change, run `docker compose -f <file> up -d` to recreate the container.
+SENTIENT IIoT reads its server settings from environment variables. With Docker, they are set in the `environment:` section of the `sentient` service in your compose file. After a change, run `docker compose -f <file> up -d` to recreate the container.
 
 Settings you change in the web UI, such as mail, security, translations and tenant profiles, are stored in the database and are not listed here.
 
@@ -25,7 +25,7 @@ Settings you change in the web UI, such as mail, security, translations and tena
 | `DATABASE_URL` | `postgresql://sentient:sentient@postgres:5432/sentient` | PostgreSQL connection. |
 | `TS_TYPE` | `sql`, `timescale` or `clickhouse`, depending on the file | Where telemetry history is stored. Chosen at installation. Don't change it on an existing system without a migration. |
 | `TS_LATEST_TYPE` | as above | Where latest values are stored. |
-| `CLICKHOUSE_URL` | `http://clickhouse:8123` | ClickHouse address. If this is set during installation, SENTIENT installs the ClickHouse schema too. |
+| `CLICKHOUSE_URL` | `http://clickhouse:8123` | ClickHouse address. If this is set during installation, SENTIENT IIoT installs the ClickHouse schema too. |
 | `CLICKHOUSE_DATABASE`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` | `sentient` | ClickHouse login. |
 | `DB_POOL_PRIMARY_MIN` / `DB_POOL_PRIMARY_MAX` | 16 / 48 | Connections for the main pool. |
 | `DATABASE_POOL_MIN` / `DATABASE_POOL_MAX` | 8 / 24 | Connections for the second pool. |
@@ -48,7 +48,7 @@ The two pools together must stay below PostgreSQL's `max_connections`, which is 
 
 ## Writing telemetry
 
-SENTIENT collects writes into batches before it saves them. The defaults suit most plants.
+SENTIENT IIoT collects writes into batches before it saves them. The defaults suit most plants.
 
 | Variable | Default | Meaning |
 |---|---|---|

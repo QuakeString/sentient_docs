@@ -1,6 +1,6 @@
 +++
-title = "ST-GW-001 Gateway cannot reach SENTIENT"
-description = "The gateway shows offline because it cannot connect to the SENTIENT server."
+title = "ST-GW-001 Gateway cannot reach SENTIENT IIoT"
+description = "The gateway shows offline because it cannot connect to the SENTIENT IIoT server."
 weight = 39
 
 [extra]
@@ -20,8 +20,8 @@ The host or port in `st_gateway.json` is wrong, the gateway's access token is wr
 
 ## Fix it
 
-1. In `st_gateway.json`, check `host` (the SENTIENT server) and `port` (1883, or 8883 with TLS).
-2. Check the access token: it is the token of the gateway device in SENTIENT.
+1. In `st_gateway.json`, check `host` (the SENTIENT IIoT server) and `port` (1883, or 8883 with TLS).
+2. Check the access token: it is the token of the gateway device in SENTIENT IIoT.
 3. From the gateway machine, test the port: `nc -vz <server> 1883`.
 
 Readings are kept in the gateway's storage queue meanwhile and sent when the connection returns.

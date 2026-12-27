@@ -1,6 +1,6 @@
 +++
 title = "Uninstall"
-description = "Remove SENTIENT cleanly, with or without its data."
+description = "Remove SENTIENT IIoT cleanly, with or without its data."
 weight = 20
 
 [extra]
@@ -13,8 +13,8 @@ Before you uninstall, decide whether you still need the data. If you might, make
 
 Run Setup again, or use **Uninstall** in Windows **Apps & features**, then choose one of these:
 
-- **Uninstall:** removes SENTIENT and the Platform Manager. **The database is kept**, and a new installation can use it again.
-- **Uninstall and delete the data:** removes SENTIENT, the Platform Manager, PostgreSQL and every database. This can't be undone.
+- **Uninstall:** removes SENTIENT IIoT and the Platform Manager. **The database is kept**, and a new installation can use it again.
+- **Uninstall and delete the data:** removes SENTIENT IIoT, the Platform Manager, PostgreSQL and every database. This can't be undone.
 
 If a step gets stuck, the uninstaller gives up on it after a while (services after 1 minute, the ClickHouse WSL distribution after 3 minutes) and says what was left behind.
 

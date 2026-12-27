@@ -1,6 +1,6 @@
 +++
 title = "Working with alarms"
-description = "See, acknowledge, assign, comment on and clear alarms in SENTIENT, and understand severity, status and propagation."
+description = "See, acknowledge, assign, comment on and clear alarms in SENTIENT IIoT, and understand severity, status and propagation."
 aliases = ["/docs/samples/alarms/basic-rules/"]
 
 [extra]
@@ -11,7 +11,7 @@ checked = "4.3.0.57"
 
 An **alarm** tells operators that something on a device or asset needs attention, for example a high bearing temperature or a tank running low. [Alarm rules](/docs/user-guide/alarm-rules/) raise and clear alarms by themselves from the incoming data. Rule chains and the API can raise them too.
 
-New alarms and changes reach every open SENTIENT page at once, without reloading: the alarm list, alarm widgets on dashboards, and the bell at the top right.
+New alarms and changes reach every open SENTIENT IIoT page at once, without reloading: the alarm list, alarm widgets on dashboards, and the bell at the top right.
 
 ## The alarm list
 
@@ -43,7 +43,7 @@ Click **⋯** in the **Details** column to open **Alarm details**: the originato
 
 - **Details** shows the text that the alarm rule's **Alarm details** template filled in, for example the reading and the limit. **JSON** shows the raw data.
 - **Open dashboard** opens the dashboard that the alarm names, when it names one.
-- **Activity** holds the comments, newest or oldest first. Type in **Add a comment...** to leave a note for the next shift. SENTIENT adds its own entries when the alarm is acknowledged, assigned, cleared or changes severity. You can edit and delete your own comments. **Export to CSV** saves the activity.
+- **Activity** holds the comments, newest or oldest first. Type in **Add a comment...** to leave a note for the next shift. SENTIENT IIoT adds its own entries when the alarm is acknowledged, assigned, cleared or changes severity. You can edit and delete your own comments. **Export to CSV** saves the activity.
 
 ## Severity
 
@@ -66,7 +66,7 @@ For example, with a rule that raises "High temperature" above 80 °C and clears 
 | 13:00 | 88 °C | Same alarm, updated |
 | 13:30 | 76 °C | Cleared, end time 13:30 |
 
-**Start time** is the time of the reading that crossed the limit. **Created time** is when SENTIENT processed it. They differ when a device sends stored readings late, for example after a network outage.
+**Start time** is the time of the reading that crossed the limit. **Created time** is when SENTIENT IIoT processed it. They differ when a device sends stored readings late, for example after a network outage.
 
 ## Propagation
 

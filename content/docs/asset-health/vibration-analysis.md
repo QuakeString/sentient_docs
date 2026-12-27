@@ -24,7 +24,7 @@ Raw waveforms are kept `WAVEFORM_TTL_DAYS` days (default 90), spectra `SPECTRUM_
 
 ## Standard tri-axial sensors
 
-Most MEMS vibration sensors measure X, Y and Z and report summary values. SENTIENT takes them in under the sensor's own key names, over MQTT or Modbus, and saves the asset health keys next to them:
+Most MEMS vibration sensors measure X, Y and Z and report summary values. SENTIENT IIoT takes them in under the sensor's own key names, over MQTT or Modbus, and saves the asset health keys next to them:
 
 | Sensor sends | Saved as |
 |---|---|
@@ -36,7 +36,7 @@ Most MEMS vibration sensors measure X, Y and Z and report summary values. SENTIE
 
 Which machine axis X, Y and Z face comes from the device attribute `axisOrientation` (three letters, for example `VAH`: X vertical, Y axial, Z horizontal); otherwise X horizontal, Y vertical, Z axial.
 
-For wired RS-485 sensors, each sensor device of the solution carries its Modbus register map in the `modbusRegisterMap` attribute. Copy it into the [Modbus connector](/docs/iot-gateway/config/modbus/) of the SENTIENT gateway and set the port and unit id.
+For wired RS-485 sensors, each sensor device of the solution carries its Modbus register map in the `modbusRegisterMap` attribute. Copy it into the [Modbus connector](/docs/iot-gateway/config/modbus/) of the SENTIENT IIoT gateway and set the port and unit id.
 
 ## Read the diagnosis
 
@@ -70,7 +70,7 @@ The diagnosis reads the phase at running speed from channels captured at the sam
 ## Capture now and the settings check
 
 - **Capture now**, in the time waveform widget, asks the sensor for a new capture. It is queued while the sensor is offline. The widget shows **Sent**, **Received**, **Partly received** or **Timed out** (after `SENSOR_CAPTURE_TIMEOUT_SECS`, default 600 seconds).
-- The **settings check** compares the settings SENTIENT sent, the settings the sensor reports and its last waveform. **Mismatch** lists every setting that differs, so a wrong sample rate or range is found before it spoils a diagnosis.
+- The **settings check** compares the settings SENTIENT IIoT sent, the settings the sensor reports and its last waveform. **Mismatch** lists every setting that differs, so a wrong sample rate or range is found before it spoils a diagnosis.
 
 ## Sensor health
 

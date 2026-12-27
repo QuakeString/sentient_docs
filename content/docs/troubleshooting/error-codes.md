@@ -1,6 +1,6 @@
 +++
 title = "API error codes"
-description = "The error codes the SENTIENT REST API returns, what causes them and how to fix them."
+description = "The error codes the SENTIENT IIoT REST API returns, what causes them and how to fix them."
 weight = 185
 
 [extra]
@@ -35,8 +35,8 @@ The web UI shows the `message` in a red notice. Integrations, scripts and the mo
 | HTTP | Meaning | What to do |
 |---|---|---|
 | **429** | **Too many requests.** A rate limit was hit. The answer has `retryAfter` and a `Retry-After` header that say how many seconds to wait. | Wait and try again. Send fewer requests, for example by reading many values in one call. See [Rate limits](/docs/user-guide/api-limits/). |
-| **500** | **Internal error.** Something failed inside SENTIENT, usually the database. For security, the details are not sent to the caller. | Try again. If it keeps happening, the server log has the details. See [Collect logs for support](/docs/troubleshooting/logs/). |
-| **501** | **Not implemented.** The call exists in the API description but SENTIENT does not support it. | Use another call, or ask support. |
+| **500** | **Internal error.** Something failed inside SENTIENT IIoT, usually the database. For security, the details are not sent to the caller. | Try again. If it keeps happening, the server log has the details. See [Collect logs for support](/docs/troubleshooting/logs/). |
+| **501** | **Not implemented.** The call exists in the API description but SENTIENT IIoT does not support it. | Use another call, or ask support. |
 
 ## Device connections
 

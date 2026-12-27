@@ -1,6 +1,6 @@
 +++
 title = "Ports and firewall"
-description = "Network ports SENTIENT, its databases and SENTIENT Gateway use, and which ones to open."
+description = "Network ports SENTIENT IIoT, its databases and SENTIENT Gateway use, and which ones to open."
 weight = 18
 
 [extra]
@@ -9,7 +9,7 @@ checked = "4.3.0.57"
 +++
 Open only the ports that people and devices actually need. The database ports must never be reachable from the plant network or the internet.
 
-## SENTIENT server
+## SENTIENT IIoT server
 
 | Port | Protocol | Used for | Open to |
 |---|---|---|---|
@@ -30,7 +30,7 @@ The installation also makes **outgoing** HTTPS connections to `license.invenia.i
 
 <div class="st-callout warn">
 
-The Docker Compose files publish 5432, and also 8123 and 9000 in the ClickHouse file, on the host so that you can run maintenance tools. They use the default password `sentient`. On a server that others can reach, either block these ports in the host firewall, or delete their `ports:` lines from the compose file. The SENTIENT container reaches its databases over Docker's internal network and doesn't need them published.
+The Docker Compose files publish 5432, and also 8123 and 9000 in the ClickHouse file, on the host so that you can run maintenance tools. They use the default password `sentient`. On a server that others can reach, either block these ports in the host firewall, or delete their `ports:` lines from the compose file. The SENTIENT IIoT container reaches its databases over Docker's internal network and doesn't need them published.
 
 </div>
 
@@ -40,7 +40,7 @@ The Docker Compose files publish 5432, and also 8123 and 9000 in the ClickHouse 
 |---|---|---|
 | 8642 | Gateway admin UI (when it is turned on) | Engineers who configure the gateway |
 
-The gateway connects **out** to SENTIENT on MQTT (1883 or 8883), so the SENTIENT server never needs to reach the gateway. The gateway also needs network access to your PLCs and field devices on their own ports, for example 502 for Modbus TCP, 102 for Siemens S7 and 4840 for OPC UA.
+The gateway connects **out** to SENTIENT IIoT on MQTT (1883 or 8883), so the SENTIENT IIoT server never needs to reach the gateway. The gateway also needs network access to your PLCs and field devices on their own ports, for example 502 for Modbus TCP, 102 for Siemens S7 and 4840 for OPC UA.
 
 ## Change a port
 

@@ -1,6 +1,6 @@
 +++
 title = "ST-DEV-003 Payload is not valid JSON"
-description = "The device sent a message SENTIENT could not read, so its values were not stored."
+description = "The device sent a message SENTIENT IIoT could not read, so its values were not stored."
 weight = 33
 
 [extra]

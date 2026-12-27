@@ -1,6 +1,6 @@
 +++
 title = "Troubleshooting and error codes"
-description = "Find the fix for common errors in SENTIENT, the gateway, Platform Manager and devices."
+description = "Find the fix for common errors in SENTIENT IIoT, the gateway, Platform Manager and devices."
 sort_by = "weight"
 
 aliases = ["/docs/user-guide/troubleshooting/"]
@@ -23,4 +23,4 @@ Or start from what you see:
 | A gateway is offline, a PLC is not read, or a write fails | [Gateway errors](/docs/troubleshooting/gateway-errors/) |
 | None of these, or you need help from support | [Collect logs for support](/docs/troubleshooting/logs/) |
 
-When you contact support, send the error ID or the exact message (a screenshot is fine), the SENTIENT version you run, and the log from the minutes around the error.
+When you contact support, send the error ID or the exact message (a screenshot is fine), the SENTIENT IIoT version you run, and the log from the minutes around the error.

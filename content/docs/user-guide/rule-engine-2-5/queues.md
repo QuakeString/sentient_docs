@@ -13,7 +13,7 @@ A single-plant installation works with the queues it starts with. Change them on
 
 ## The queues
 
-The system administrator sees them under **Settings > Queues**. SENTIENT starts with three:
+The system administrator sees them under **Settings > Queues**. SENTIENT IIoT starts with three:
 
 | Queue | Use |
 |---|---|

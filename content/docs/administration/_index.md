@@ -9,12 +9,12 @@ sort_by = "weight"
 status = "checked"
 checked = "4.3.0.57"
 +++
-Administration covers who can use SENTIENT and what they may do, how it is secured, and the settings that apply to everyone. Most of it is done by two kinds of administrator:
+Administration covers who can use SENTIENT IIoT and what they may do, how it is secured, and the settings that apply to everyone. Most of it is done by two kinds of administrator:
 
 - The **system administrator** runs the installation: tenants and their limits, mail and SMS servers, security policy, the UI's own texts, and the master key for secrets.
 - A **tenant administrator** runs one plant or organisation: its customers, users, roles, entity groups, secrets, translations and home page.
 
-A single-plant installation usually has one tenant. Use several tenants when one SENTIENT serves separate plants or companies whose data must stay apart.
+A single-plant installation usually has one tenant. Use several tenants when one SENTIENT IIoT serves separate plants or companies whose data must stay apart.
 
 ## People and access
 
@@ -40,4 +40,4 @@ A single-plant installation usually has one tenant. Use several tenants when one
 | [Version control](/docs/user-guide/version-control/) | Keep configuration in a Git repository |
 | [Task manager](/docs/administration/task-manager/) | Background tasks |
 | [Home page settings](/docs/administration/home-page/) | What users see after signing in |
-| [Mobile app QR code](/docs/user-guide/ui/mobile-qr-code/) | Connect the SENTIENT mobile app |
+| [Mobile app QR code](/docs/user-guide/ui/mobile-qr-code/) | Connect the SENTIENT IIoT mobile app |

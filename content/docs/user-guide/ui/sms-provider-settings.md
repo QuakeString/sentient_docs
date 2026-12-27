@@ -1,16 +1,16 @@
 +++
 title = "SMS provider"
-description = "Connect SENTIENT to an SMS service so it can text alarm notifications and two-factor codes."
+description = "Connect SENTIENT IIoT to an SMS service so it can text alarm notifications and two-factor codes."
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT sends text messages for [notifications](/docs/user-guide/notifications/), such as alarms, and for [two-factor authentication](/docs/user-guide/two-factor-authentication/) codes. It does not send SMS itself: it hands each message to an SMS service you have an account with.
+SENTIENT IIoT sends text messages for [notifications](/docs/user-guide/notifications/), such as alarms, and for [two-factor authentication](/docs/user-guide/two-factor-authentication/) codes. It does not send SMS itself: it hands each message to an SMS service you have an account with.
 
 The system administrator sets the service under **Settings > Notifications**, in the **SMS provider settings** card. One provider serves the whole platform.
 
-**On an offline plant network**, the SENTIENT server must still reach the provider over the internet. Without that, use a provider with a server on your network that offers an HTTP interface, through **Custom HTTP**.
+**On an offline plant network**, the SENTIENT IIoT server must still reach the provider over the internet. Without that, use a provider with a server on your network that offers an HTTP interface, through **Custom HTTP**.
 
 ## Providers
 
@@ -27,7 +27,7 @@ Secrets are stored encrypted and shown masked after you save.
 
 ## Custom HTTP
 
-Describe the request your service's documentation shows. In the URL, headers and body you can use these placeholders, which SENTIENT fills in for each message:
+Describe the request your service's documentation shows. In the URL, headers and body you can use these placeholders, which SENTIENT IIoT fills in for each message:
 
 | Placeholder | Becomes |
 |---|---|
@@ -45,7 +45,7 @@ Describe the request your service's documentation shows. In the URL, headers and
 | **Body template (POST)** | The request body. Placeholders are escaped to suit the content type |
 | **Headers (JSON)** | Optional headers, for example `{"Authorization":"Bearer ${apiKey}"}` |
 | **Extra params (JSON)** | Optional values that are not secret, for example `{"senderId":"PLANTA"}` |
-| **Success marker (optional)** | Text that a successful response always contains, for example `"return":true`. Many services answer HTTP 200 even when the message was refused; with a marker, SENTIENT treats such answers as failures |
+| **Success marker (optional)** | Text that a successful response always contains, for example `"return":true`. Many services answer HTTP 200 even when the message was refused; with a marker, SENTIENT IIoT treats such answers as failures |
 
 An example for a service that takes JSON:
 
@@ -66,7 +66,7 @@ Click **Send test SMS**, type a phone number in E.164 format and a message, and 
 
 ## Phone numbers
 
-SENTIENT sends to the phone number in each user's profile. It must be in **E.164 format**: a `+`, the country code and the number, without spaces, for example `+919123456789`. Numbers in other formats are skipped with "Phone number must be in E.164 format".
+SENTIENT IIoT sends to the phone number in each user's profile. It must be in **E.164 format**: a `+`, the country code and the number, without spaces, for example `+919123456789`. Numbers in other formats are skipped with "Phone number must be in E.164 format".
 
 A message longer than 1,600 characters is cut. The [API usage](/docs/administration/api-usage/) page counts every 70 characters as one SMS.
 
@@ -78,7 +78,7 @@ A message longer than 1,600 characters is cut. The [API usage](/docs/administrat
 | SMS rate-limited | The service answered 429 | Wait, or ask the provider for a higher limit |
 | SMS provider error *code*: *text* | The service refused the message; the text is its reason | Often an unregistered sender ID, a template not approved by the operator (DLT in India), or no credit |
 | response missing success marker | The answer did not contain the **Success marker** | The service refused the message; the error shows its answer |
-| SMS transport error | SENTIENT could not reach the service | Check that the server can reach the internet or the provider's host |
+| SMS transport error | SENTIENT IIoT could not reach the service | Check that the server can reach the internet or the provider's host |
 
 ## Related
 

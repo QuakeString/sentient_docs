@@ -11,12 +11,12 @@ The **FINS** connector reads and writes Omron PLCs over FINS on UDP (port **9600
 
 ## Add a PLC
 
-1. In SENTIENT, open the gateway, then **Connectors**, and add a **FINS** connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and add a **FINS** connector.
 2. Under **Omron FINS Devices**, click **+** and fill in:
 
    | Setting | Value |
    |---|---|
-   | **Device Name**, **Device profile** | The device in SENTIENT |
+   | **Device Name**, **Device profile** | The device in SENTIENT IIoT |
    | **Host**, **Port** | The PLC's IP address and port, `9600` by default |
    | **FINS network (DNA)** | `0` for the local network |
    | **Destination node (DA1)** | The PLC's FINS node. Leave empty to use the last number of its IP address, the usual Omron setting |

@@ -1,12 +1,12 @@
 +++
 title = "Tenants"
-description = "Create separate, isolated workspaces on one SENTIENT server and give each its administrators and limits."
+description = "Create separate, isolated workspaces on one SENTIENT IIoT server and give each its administrators and limits."
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-A **tenant** is a separate workspace on a SENTIENT server, with its own devices, dashboards, rule chains, users and data. Tenants cannot see each other. Most plants need only one tenant; use several when one server hosts different companies or must keep business units fully apart.
+A **tenant** is a separate workspace on a SENTIENT IIoT server, with its own devices, dashboards, rule chains, users and data. Tenants cannot see each other. Most plants need only one tenant; use several when one server hosts different companies or must keep business units fully apart.
 
 Only the **system administrator** manages tenants. Sign in as the system administrator and open **Tenants** in the left menu.
 

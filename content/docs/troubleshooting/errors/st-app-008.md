@@ -1,6 +1,6 @@
 +++
 title = "ST-APP-008 Mail server test fails"
-description = "Sending a test e-mail from the mail server settings fails, so SENTIENT cannot send e-mail."
+description = "Sending a test e-mail from the mail server settings fails, so SENTIENT IIoT cannot send e-mail."
 weight = 57
 
 [extra]

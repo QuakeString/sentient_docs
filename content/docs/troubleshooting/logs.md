@@ -1,6 +1,6 @@
 +++
 title = "Collect logs for support"
-description = "Where SENTIENT, Platform Manager and gateway logs are, and what to send to support."
+description = "Where SENTIENT IIoT, Platform Manager and gateway logs are, and what to send to support."
 weight = 190
 
 [extra]
@@ -12,9 +12,9 @@ Logs show what really happened. Collect them **soon after the problem**, before 
 ## What to send
 
 1. What you did, what you expected and what happened instead, with the exact error text or a screenshot.
-2. The SENTIENT version: it's shown at the bottom of the sign-in page.
+2. The SENTIENT IIoT version: it's shown at the bottom of the sign-in page.
 3. The time of the problem, with the time zone.
-4. The SENTIENT log covering that time. Add the gateway log if devices or PLCs are involved.
+4. The SENTIENT IIoT log covering that time. Add the gateway log if devices or PLCs are involved.
 
 <div class="st-callout warn">
 
@@ -22,9 +22,9 @@ Logs can contain device names, IP addresses and user email addresses. They don't
 
 </div>
 
-## SENTIENT server
+## SENTIENT IIoT server
 
-**Platform Manager (Windows and Linux):** open **Logs**. It shows the most recent lines of the SENTIENT log. Turn on **Follow** to watch new lines arrive, and click **Export…** to save the log to a file.
+**Platform Manager (Windows and Linux):** open **Logs**. It shows the most recent lines of the SENTIENT IIoT log. Turn on **Follow** to watch new lines arrive, and click **Export…** to save the log to a file.
 
 **Docker:**
 
@@ -50,7 +50,7 @@ Raise the log level with the `RUST_LOG` setting, for example `RUST_LOG=debug`. R
 | Docker | `docker logs --since 2h <gateway container>` |
 | Windows | The gateway's admin UI shows its log. |
 
-Gateways can also send their log to SENTIENT. See [General configuration](/docs/iot-gateway/configuration/#logs).
+Gateways can also send their log to SENTIENT IIoT. See [General configuration](/docs/iot-gateway/configuration/#logs).
 
 ## Web browser
 

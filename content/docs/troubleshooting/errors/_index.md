@@ -55,7 +55,7 @@ Each page shows the message as you see it, where it appears, why it happens, how
 |---|---|
 | [ST-INS-001](/docs/troubleshooting/errors/st-ins-001/) | [Port already in use](/docs/troubleshooting/errors/st-ins-001/) |
 | [ST-INS-002](/docs/troubleshooting/errors/st-ins-002/) | [PostgreSQL does not initialise on Windows](/docs/troubleshooting/errors/st-ins-002/) |
-| [ST-INS-003](/docs/troubleshooting/errors/st-ins-003/) | [SENTIENT is not installed in this database](/docs/troubleshooting/errors/st-ins-003/) |
+| [ST-INS-003](/docs/troubleshooting/errors/st-ins-003/) | [SENTIENT IIoT is not installed in this database](/docs/troubleshooting/errors/st-ins-003/) |
 | [ST-INS-004](/docs/troubleshooting/errors/st-ins-004/) | [CPU virtualization or WSL2 missing](/docs/troubleshooting/errors/st-ins-004/) |
 | [ST-INS-005](/docs/troubleshooting/errors/st-ins-005/) | [Not enough disk space](/docs/troubleshooting/errors/st-ins-005/) |
 | [ST-INS-006](/docs/troubleshooting/errors/st-ins-006/) | [Upgrade stopped halfway](/docs/troubleshooting/errors/st-ins-006/) |
@@ -90,7 +90,7 @@ The gateway writes these lines to its own log: `journalctl -u sentient-gateway -
 
 | ID | Error |
 |---|---|
-| [ST-GW-001](/docs/troubleshooting/errors/st-gw-001/) | [Gateway cannot reach SENTIENT](/docs/troubleshooting/errors/st-gw-001/) |
+| [ST-GW-001](/docs/troubleshooting/errors/st-gw-001/) | [Gateway cannot reach SENTIENT IIoT](/docs/troubleshooting/errors/st-gw-001/) |
 | [ST-GW-002](/docs/troubleshooting/errors/st-gw-002/) | [Gateway not commissioned](/docs/troubleshooting/errors/st-gw-002/) |
 | [ST-GW-003](/docs/troubleshooting/errors/st-gw-003/) | [Modbus read failed](/docs/troubleshooting/errors/st-gw-003/) |
 | [ST-GW-004](/docs/troubleshooting/errors/st-gw-004/) | [Modbus exception from the PLC](/docs/troubleshooting/errors/st-gw-004/) |

@@ -14,11 +14,11 @@ error_id = "ST-DEV-004"
 
 ## Why it happens
 
-SENTIENT timestamps are milliseconds since 1 January 1970 UTC. A timestamp in seconds, such as `1730880000`, is read as a moment in January 1970, so charts of the last day show nothing.
+SENTIENT IIoT timestamps are milliseconds since 1 January 1970 UTC. A timestamp in seconds, such as `1730880000`, is read as a moment in January 1970, so charts of the last day show nothing.
 
 ## Fix it
 
-Multiply the device's `ts` by 1000, or leave `ts` out and let SENTIENT use the time the message arrives.
+Multiply the device's `ts` by 1000, or leave `ts` out and let SENTIENT IIoT use the time the message arrives.
 
 ## Check that it worked
 

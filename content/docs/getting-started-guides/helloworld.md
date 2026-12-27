@@ -9,11 +9,11 @@ checked = "4.3.0.57"
 +++
 {{ video(n="1.5") }}
 
-In this guide you add one device to SENTIENT, send it readings from your computer as if it were a real pump, and show the readings on a dashboard. It takes about 15 minutes and needs nothing but a browser and a command prompt.
+In this guide you add one device to SENTIENT IIoT, send it readings from your computer as if it were a real pump, and show the readings on a dashboard. It takes about 15 minutes and needs nothing but a browser and a command prompt.
 
 You need:
 
-- A SENTIENT installation and a **tenant administrator** account. If you have just installed SENTIENT, see [Sign in for the first time](/docs/getting-started-guides/first-login/).
+- A SENTIENT IIoT installation and a **tenant administrator** account. If you have just installed SENTIENT IIoT, see [Sign in for the first time](/docs/getting-started-guides/first-login/).
 - The address of the server, for example `http://192.168.1.20:8080`. Below it is written as `SERVER`.
 - `curl`. Windows 10 and 11 include it; on Linux it is usually installed.
 
@@ -26,7 +26,7 @@ You need:
 
 ![The Add new device window: name, label, device profile, gateway switch, owner and groups](/images/st/add-device-wizard.webp)
 
-SENTIENT creates the device and opens the **Check connectivity** window. It shows ready-made commands for HTTP, MQTT and CoAP, for Windows, macOS and Linux, with this device's token already filled in. Copy the command, run it, and the values appear at the bottom of the window. You can close it and open it again from the device's details.
+SENTIENT IIoT creates the device and opens the **Check connectivity** window. It shows ready-made commands for HTTP, MQTT and CoAP, for Windows, macOS and Linux, with this device's token already filled in. Copy the command, run it, and the values appear at the bottom of the window. You can close it and open it again from the device's details.
 
 ![Check connectivity: install curl, then run the command shown (hidden here, it contains the token)](/images/st/check-connectivity.webp)
 
@@ -76,7 +76,7 @@ Open the device and select the **Latest telemetry** tab. Each key you sent appea
 
 ![Latest telemetry of Feed pump P-101: flow, motorCurrent, pressure and vibration](/images/st/device-details-telemetry.webp)
 
-Values appear here within a second of arriving. If nothing appears, the reading did not reach SENTIENT: check the command's output.
+Values appear here within a second of arriving. If nothing appears, the reading did not reach SENTIENT IIoT: check the command's output.
 
 ## Step 5. Show the values on a dashboard
 

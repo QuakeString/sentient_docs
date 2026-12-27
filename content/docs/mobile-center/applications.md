@@ -1,12 +1,12 @@
 +++
 title = "Mobile applications"
-description = "Register a custom build of the SENTIENT mobile app in Mobile center: package name, secret, store links and versions."
+description = "Register a custom build of the SENTIENT IIoT mobile app in Mobile center: package name, secret, store links and versions."
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-Register each build of your own mobile app under **Mobile center > Applications**, one entry per platform. The standard SENTIENT app needs no entry.
+Register each build of your own mobile app under **Mobile center > Applications**, one entry per platform. The standard SENTIENT IIoT app needs no entry.
 
 Click **+** and fill in:
 

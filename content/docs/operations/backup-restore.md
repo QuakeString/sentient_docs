@@ -9,7 +9,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="8.7") }}
 
-A complete SENTIENT backup has three parts. A backup that misses one of them cannot be fully restored.
+A complete SENTIENT IIoT backup has three parts. A backup that misses one of them cannot be fully restored.
 
 | Part | Holds |
 |---|---|
@@ -19,7 +19,7 @@ A complete SENTIENT backup has three parts. A backup that misses one of them can
 
 <div class="st-callout warn">
 
-**Always back up `secrets.key` with the database.** Every password and API key that SENTIENT stores is encrypted with it, including mail server, integration and AI model credentials. A database restored without its key can't read them, and you must enter them all again.
+**Always back up `secrets.key` with the database.** Every password and API key that SENTIENT IIoT stores is encrypted with it, including mail server, integration and AI model credentials. A database restored without its key can't read them, and you must enter them all again.
 
 </div>
 
@@ -37,7 +37,7 @@ Open the Platform Manager and go to **Backup and restore**. A backup is one file
 **Restore**
 
 1. Click **Choose backup…** and pick the file. Enter its password if it is encrypted.
-2. Give a **New database name**. The backup is restored next to the data SENTIENT uses now, so nothing is overwritten yet. You can restore into another database type, for example a PostgreSQL backup into a ClickHouse installation.
+2. Give a **New database name**. The backup is restored next to the data SENTIENT IIoT uses now, so nothing is overwritten yet. You can restore into another database type, for example a PostgreSQL backup into a ClickHouse installation.
 3. Check the restored data, then click **Put the restored data into service**.
 
 Copy backup files to another machine or storage. A backup on the same disk does not protect you from a disk failure.

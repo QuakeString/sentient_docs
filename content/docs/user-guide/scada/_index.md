@@ -1,6 +1,6 @@
 +++
 title = "SCADA"
-description = "Build process screens in SENTIENT: the SCADA layout, ready-made symbols to ISA-5.1 and IEC standards, connecting them to data, and your own symbols."
+description = "Build process screens in SENTIENT IIoT: the SCADA layout, ready-made symbols to ISA-5.1 and IEC standards, connecting them to data, and your own symbols."
 
 [extra]
 status = "checked"
@@ -8,7 +8,7 @@ checked = "4.3.0.57"
 +++
 {{ video(n="3.5") }}
 
-A **SCADA dashboard** is a process screen: pumps, valves, tanks, motors and pipes drawn as they are in the plant, each showing its live state and, where allowed, taking commands. SENTIENT gathers the data from PLCs and meters, usually through the [SENTIENT Gateway](/docs/iot-gateway/), and adds [alarms](/docs/user-guide/alarms/) and [notifications](/docs/user-guide/notifications/) around it.
+A **SCADA dashboard** is a process screen: pumps, valves, tanks, motors and pipes drawn as they are in the plant, each showing its live state and, where allowed, taking commands. SENTIENT IIoT gathers the data from PLCs and meters, usually through the [SENTIENT Gateway](/docs/iot-gateway/), and adds [alarms](/docs/user-guide/alarms/) and [notifications](/docs/user-guide/notifications/) around it.
 
 A SCADA dashboard is an ordinary [dashboard](/docs/user-guide/dashboards/) with the **SCADA** layout, filled mostly with **SCADA symbols**.
 
@@ -26,7 +26,7 @@ To use it:
 2. Click **Layouts**, change the layout from **Default** to **SCADA**, and click **Save**.
 3. Add symbols with **Add widget**: search for the equipment, for example `centrifugal pump` or `gate valve`, or open one of the SCADA bundles.
 
-## Symbols that come with SENTIENT
+## Symbols that come with SENTIENT IIoT
 
 | Bundle | Contains |
 |---|---|

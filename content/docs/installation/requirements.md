@@ -1,13 +1,13 @@
 +++
 title = "System requirements"
-description = "Operating systems, processor, memory, disk and browsers for SENTIENT, with measured throughput to size a server from."
+description = "Operating systems, processor, memory, disk and browsers for SENTIENT IIoT, with measured throughput to size a server from."
 weight = 7
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT runs on one 64-bit x86 server (x86-64) together with its database. The same machine can serve a single plant with a few devices or hundreds of thousands of values per second; what changes is the CPU, memory and disk you give it.
+SENTIENT IIoT runs on one 64-bit x86 server (x86-64) together with its database. The same machine can serve a single plant with a few devices or hundreds of thousands of values per second; what changes is the CPU, memory and disk you give it.
 
 ## Operating systems
 
@@ -34,7 +34,7 @@ Keep room for backups too. A backup holds the whole database, so plan for at lea
 
 ## Processor and memory
 
-The table is a starting point for one server running SENTIENT and its database together. Watch CPU, memory and the [queue statistics](/docs/operations/tuning/) under real load, and grow from there.
+The table is a starting point for one server running SENTIENT IIoT and its database together. Watch CPU, memory and the [queue statistics](/docs/operations/tuning/) under real load, and grow from there.
 
 | Plant | Values per second | CPU cores | Memory | Database |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Add memory for the [offline translator](/docs/administration/translations/#the-s
 
 ### Measured throughput
 
-Measured on one 20-core machine with 7 GB of memory, with SENTIENT, PostgreSQL and ClickHouse on the same machine, 100 devices sending over MQTT, history and latest values in ClickHouse:
+Measured on one 20-core machine with 7 GB of memory, with SENTIENT IIoT, PostgreSQL and ClickHouse on the same machine, 100 devices sending over MQTT, history and latest values in ClickHouse:
 
 | Values per second | CPU used, all three together |
 |---|---|
@@ -63,7 +63,7 @@ For control-room screens that show large SCADA dashboards all day, use Chrome or
 
 ## Network
 
-See [Ports and firewall](/docs/operations/ports/) for the ports SENTIENT, its databases and the gateway use. The licence is checked against the licence server over HTTPS; see [Licence](/docs/installation/licence/) for offline servers.
+See [Ports and firewall](/docs/operations/ports/) for the ports SENTIENT IIoT, its databases and the gateway use. The licence is checked against the licence server over HTTPS; see [Licence](/docs/installation/licence/) for offline servers.
 
 ## Related
 

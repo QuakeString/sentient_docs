@@ -1,6 +1,6 @@
 +++
 title = "Upgrade and roll back"
-description = "Upgrade SENTIENT to a new release and go back if something goes wrong."
+description = "Upgrade SENTIENT IIoT to a new release and go back if something goes wrong."
 weight = 15
 
 [extra]
@@ -9,14 +9,14 @@ checked = "4.3.0.57"
 +++
 {{ video(n="8.7") }}
 
-Every SENTIENT release lists its changes in its release notes on the release page. Read them before you upgrade, especially any section about breaking changes.
+Every SENTIENT IIoT release lists its changes in its release notes on the release page. Read them before you upgrade, especially any section about breaking changes.
 
-Database changes run automatically the first time the new version starts. They only go forward: an older SENTIENT cannot run on a database that a newer one has upgraded. That is why every way back below starts from a copy of the database made before the upgrade.
+Database changes run automatically the first time the new version starts. They only go forward: an older SENTIENT IIoT cannot run on a database that a newer one has upgraded. That is why every way back below starts from a copy of the database made before the upgrade.
 
 ## With Platform Manager
 
-1. Open the Platform Manager and go to **Update**. It shows the **Installed version** and looks for a newer SENTIENT on your update channel (**Stable**, **Release candidate** or **Nightly**).
-2. Click **Update to …**. For a plant without internet access, click **Choose package…** and pick the folder of an offline SENTIENT package.
+1. Open the Platform Manager and go to **Update**. It shows the **Installed version** and looks for a newer SENTIENT IIoT on your update channel (**Stable**, **Release candidate** or **Nightly**).
+2. Click **Update to …**. For a plant without internet access, click **Choose package…** and pick the folder of an offline SENTIENT IIoT package.
 3. If the update reports breaking changes, read them. Then tick **Accept breaking changes**.
 4. Click **Update SENTIENT**.
 

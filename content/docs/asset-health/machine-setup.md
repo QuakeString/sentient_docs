@@ -1,6 +1,6 @@
 +++
 title = "Set up a machine"
-description = "Describe a machine, its train, bearings, gears and sensors so SENTIENT can diagnose it; set its limits with the threshold assistant; commission sensors from a phone."
+description = "Describe a machine, its train, bearings, gears and sensors so SENTIENT IIoT can diagnose it; set its limits with the threshold assistant; commission sensors from a phone."
 weight = 151
 
 [extra]

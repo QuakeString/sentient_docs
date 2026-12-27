@@ -1,13 +1,13 @@
 +++
 title = "Operations"
-description = "Keep a SENTIENT installation healthy: backups, upgrades, moving servers and settings."
+description = "Keep a SENTIENT IIoT installation healthy: backups, upgrades, moving servers and settings."
 sort_by = "weight"
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-These pages are for whoever looks after the SENTIENT server: the plant's IT or automation engineer.
+These pages are for whoever looks after the SENTIENT IIoT server: the plant's IT or automation engineer.
 
 ## Regular checks
 
@@ -29,6 +29,6 @@ A few minutes a week prevent most outages.
 - [Move to a new server](/docs/operations/move-server/): new hardware, same data and licence.
 - [Environment settings](/docs/operations/settings/): every setting you can change, with its default.
 - [Ports and firewall](/docs/operations/ports/): what to open, and what to keep closed.
-- [Uninstall](/docs/operations/uninstall/): remove SENTIENT with or without its data.
+- [Uninstall](/docs/operations/uninstall/): remove SENTIENT IIoT with or without its data.
 
 When something goes wrong, start at [Troubleshooting](/docs/troubleshooting/).

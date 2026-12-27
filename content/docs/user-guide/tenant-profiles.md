@@ -7,13 +7,13 @@ aliases = ["/docs/user-guide/ui/tenant-profiles", "/docs/user-guide/ui/tenant-pr
 status = "checked"
 checked = "4.3.0.57"
 +++
-A **tenant profile** sets the limits for the [tenants](/docs/user-guide/ui/tenants/) that use it: how many devices they may add, how long their data is kept, how fast their devices may send. A single-plant installation can keep the `Default` profile, which is unlimited. Use profiles when one SENTIENT serves several plants or customers that must not slow each other down.
+A **tenant profile** sets the limits for the [tenants](/docs/user-guide/ui/tenants/) that use it: how many devices they may add, how long their data is kept, how fast their devices may send. A single-plant installation can keep the `Default` profile, which is unlimited. Use profiles when one SENTIENT IIoT serves several plants or customers that must not slow each other down.
 
 The system administrator manages them under **Tenant profiles** in the left menu. Each tenant has one profile, chosen in the tenant's details. A change to a profile applies to all its tenants at once.
 
 ## The licence comes first
 
-Your SENTIENT [licence](/docs/installation/licence/) can also set limits, for example the number of devices. Where it does, the licence value replaces the profile's value for every tenant: you cannot raise a limit above the licence in a profile.
+Your SENTIENT IIoT [licence](/docs/installation/licence/) can also set limits, for example the number of devices. Where it does, the licence value replaces the profile's value for every tenant: you cannot raise a limit above the licence in a profile.
 
 ## Values
 
@@ -26,7 +26,7 @@ In every number field, **0 means unlimited**. Monthly quotas count from the firs
 | **Entities** | The maximum number of devices, dashboards, assets, users, customers, rule chains and edges. At the limit, adding one more fails with, for example, "Devices limit reached" |
 | **Rule Engine** | Monthly quotas for rule engine executions, transport messages, transport data points, JavaScript and Rhai script executions, and how many rule nodes one message may pass through |
 | **Calculated fields** | Calculated fields per entity, arguments per field, data points in a rolling argument, and the size of a field's state |
-| **Time-to-live** | How many days SENTIENT keeps time-series data (**Storage TTL days by default**), alarms, RPC commands, queue statistics and rule engine errors. Older data is deleted. **Data points storage days maximum number** is a monthly quota of stored data point-days |
+| **Time-to-live** | How many days SENTIENT IIoT keeps time-series data (**Storage TTL days by default**), alarms, RPC commands, queue statistics and rule engine errors. Older data is deleted. **Data points storage days maximum number** is a monthly quota of stored data point-days |
 | **Alarms and notifications** | Whether the tenant may send SMS, and monthly quotas for SMS, emails and created alarms |
 | **Debug** | How long debug mode stays on for a rule node or calculated field before it switches off by itself |
 | **Files** | Total size of resource files (images, JavaScript modules, SCADA symbols) and of [OTA packages](/docs/user-guide/ota-updates/), and the size of one resource file, in bytes |

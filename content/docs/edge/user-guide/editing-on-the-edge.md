@@ -12,7 +12,7 @@ On the edge, an item you cannot change shows why:
 
 | Message | Meaning | What to do |
 |---|---|---|
-| Managed by the SENTIENT server | Users, roles, customers, groups, recipes, report templates and schedules | Change it on the server |
+| Managed by the SENTIENT IIoT server | Users, roles, customers, groups, recipes, report templates and schedules | Change it on the server |
 | Also assigned to other edges | A dashboard, rule chain, device or asset that two or more edges hold | Change it on the server for all edges, or fork it |
 | Shared by every edge of the tenant | Device and asset profiles | Change it on the server, or fork it |
 

@@ -7,7 +7,7 @@ weight = 9
 status = "checked"
 checked = "4.3.0.57"
 +++
-With the **ClickHouse** database option, SENTIENT keeps telemetry history in ClickHouse and everything else in PostgreSQL. ClickHouse has no native Windows build, so Platform Manager runs it in Docker inside WSL2 and sets all of it up for you. You do not need to install WSL, Linux or Docker yourself.
+With the **ClickHouse** database option, SENTIENT IIoT keeps telemetry history in ClickHouse and everything else in PostgreSQL. ClickHouse has no native Windows build, so Platform Manager runs it in Docker inside WSL2 and sets all of it up for you. You do not need to install WSL, Linux or Docker yourself.
 
 ## When to choose ClickHouse
 
@@ -31,7 +31,7 @@ For a small or medium site, **PostgreSQL** alone is simpler: one database to bac
 2. At **Database**, choose **ClickHouse**.
 3. At **System check**, the items **WSL2** and **SENTIENT WSL distro** may show that setup will install them. That is expected. Fix anything marked **Blocker**, usually CPU virtualization.
 4. At **Network ports**, keep or change the ClickHouse ports.
-5. Finish the wizard. Setup installs PostgreSQL and SENTIENT, then ClickHouse.
+5. Finish the wizard. Setup installs PostgreSQL and SENTIENT IIoT, then ClickHouse.
 
 **If Windows must restart:** when WSL was not enabled before, Windows needs a restart before WSL works. Setup says so and restarts Windows. After you sign in again, setup continues on its own where it stopped. You do not need to enter anything again.
 
@@ -52,7 +52,7 @@ ClickHouse starts about half a minute after Windows boots, before anyone signs i
 
 ## Check that ClickHouse is healthy
 
-Platform Manager's **Status** screen shows whether SENTIENT is running and which database option it uses. If SENTIENT runs but charts of history stay empty or show errors, check ClickHouse:
+Platform Manager's **Status** screen shows whether SENTIENT IIoT is running and which database option it uses. If SENTIENT IIoT runs but charts of history stay empty or show errors, check ClickHouse:
 
 1. In **Task Scheduler**, find **SENTIENT ClickHouse**. It must show **Running**. If it does not, run it once by hand.
 2. Check that CPU virtualization is still switched on. A BIOS update can switch it off.

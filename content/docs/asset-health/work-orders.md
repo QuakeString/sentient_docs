@@ -30,7 +30,7 @@ The [AI assistant](/docs/ai/assistant/) can also draft a work order (*Draft a wo
 
 ## Routing: who gets a work order
 
-The server attribute `maintenanceRouting` decides who gets a work order. SENTIENT looks on the machine first, then on each asset above it (line, area, plant), then on the tenant, and uses the first rule that matches:
+The server attribute `maintenanceRouting` decides who gets a work order. SENTIENT IIoT looks on the machine first, then on each asset above it (line, area, plant), then on the tenant, and uses the first rule that matches:
 
 ```json
 {
@@ -54,7 +54,7 @@ The Asset Health Monitoring solution sets up a routing to your maintenance team 
 
 ## Notifications
 
-The solution adds a [notification rule](/docs/user-guide/notifications/#rules) that tells the tenant administrators, in SENTIENT and by email, when a major or critical finding is raised. Its alarm type is `Asset health: *`: a type ending in `*` matches every alarm type that starts with the text before it. Change the recipients or severities under **Notification center > Rules**.
+The solution adds a [notification rule](/docs/user-guide/notifications/#rules) that tells the tenant administrators, in SENTIENT IIoT and by email, when a major or critical finding is raised. Its alarm type is `Asset health: *`: a type ending in `*` matches every alarm type that starts with the text before it. Change the recipients or severities under **Notification center > Rules**.
 
 ## Equipment history
 

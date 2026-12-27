@@ -1,6 +1,6 @@
 +++
 title = "AI models"
-description = "Connect SENTIENT to AI models from cloud providers or a local Ollama server, for the AI assistant, the AI rule node and script help."
+description = "Connect SENTIENT IIoT to AI models from cloud providers or a local Ollama server, for the AI assistant, the AI rule node and script help."
 aliases = ["/docs/ai-models/"]
 weight = 156
 
@@ -8,7 +8,7 @@ weight = 156
 status = "checked"
 checked = "4.3.0.57"
 +++
-An **AI model** entry tells SENTIENT how to reach a large language model: the provider, the model and the key. SENTIENT then uses it for the [AI assistant](/docs/ai/assistant/), the **AI request** rule node, and help with writing scripts.
+An **AI model** entry tells SENTIENT IIoT how to reach a large language model: the provider, the model and the key. SENTIENT IIoT then uses it for the [AI assistant](/docs/ai/assistant/), the **AI request** rule node, and help with writing scripts.
 
 Open **Settings > AI models** and click **+**.
 

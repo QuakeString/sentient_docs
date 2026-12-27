@@ -7,7 +7,7 @@ weight = 186
 status = "checked"
 checked = "4.3.0.57"
 +++
-## SENTIENT is not installed (Docker)
+## SENTIENT IIoT is not installed (Docker)
 
 Error ID: [ST-INS-003](/docs/troubleshooting/errors/st-ins-003/)
 
@@ -34,7 +34,7 @@ Platform Manager stops while it creates the PostgreSQL database, and `initdb` cr
 
 **Cause:** PostgreSQL 18 needs Visual C++ runtime 14.44 or newer, and the computer has an older one.
 
-**Fix:** Setup 0.8.0-rc9 and later install the runtime themselves. With an older Setup, run `vc_redist.x64.exe` from the SENTIENT release page, then click **Retry**.
+**Fix:** Setup 0.8.0-rc9 and later install the runtime themselves. With an older Setup, run `vc_redist.x64.exe` from the SENTIENT IIoT release page, then click **Retry**.
 
 ## Port already in use
 
@@ -44,7 +44,7 @@ Error ID: [ST-INS-001](/docs/troubleshooting/errors/st-ins-001/)
 Already in use: 8080. Choose another port, or stop what is listening on it.
 ```
 
-Another program, or an earlier SENTIENT, already listens on that port.
+Another program, or an earlier SENTIENT IIoT, already listens on that port.
 
 **Fix:** in the Platform Manager wizard, choose another port on the **Network ports** page. With Docker, change the left-hand number of the port mapping, for example `"8090:8080"`. To see what holds the port, run `netstat -ano | findstr :8080` on Windows or `ss -tlnp | grep 8080` on Linux.
 
@@ -68,7 +68,7 @@ Error ID: [ST-DB-004](/docs/troubleshooting/errors/st-db-004/)
 
 **Cause:** a custom ClickHouse configuration was mounted as the whole `config.d` folder. That hides the file that makes ClickHouse listen on the network, so it listens only inside its own container.
 
-**Fix:** mount your settings as a single file inside `config.d`, as the SENTIENT compose files do, and never as the whole folder.
+**Fix:** mount your settings as a single file inside `config.d`, as the SENTIENT IIoT compose files do, and never as the whole folder.
 
 ## The upgrade stopped halfway
 

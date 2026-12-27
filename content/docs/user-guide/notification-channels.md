@@ -1,19 +1,19 @@
 +++
 title = "Notification channels"
-description = "Deliver notifications in SENTIENT, by email, SMS, Telegram, WhatsApp and mobile push: what each channel needs and how users link their accounts."
+description = "Deliver notifications in SENTIENT IIoT, by email, SMS, Telegram, WhatsApp and mobile push: what each channel needs and how users link their accounts."
 weight = 82
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-A **notification** always appears in the bell at the top of SENTIENT. Notification rules can also send it out through other **channels**, so that the right people hear about an alarm when they are not looking at a screen. See [Notification center](/docs/user-guide/notifications/) for the rules themselves.
+A **notification** always appears in the bell at the top of SENTIENT IIoT. Notification rules can also send it out through other **channels**, so that the right people hear about an alarm when they are not looking at a screen. See [Notification center](/docs/user-guide/notifications/) for the rules themselves.
 
 ## Channels
 
 | Channel | Who sets it up | Where the user receives it | Works without internet |
 |---|---|---|---|
-| **Web** | Always on | The bell in SENTIENT, at once, without reloading the page | Yes |
+| **Web** | Always on | The bell in SENTIENT IIoT, at once, without reloading the page | Yes |
 | **Email** | System administrator, or a tenant with its own server: [Mail server](/docs/user-guide/ui/mail-settings/) | The email address of the user | With a mail server on the plant network |
 | **SMS** | System administrator: [SMS provider](/docs/user-guide/ui/sms-provider-settings/) | The phone number in the user's profile | No, unless the SMS service has a server on your network |
 | **Telegram** | System administrator, below | The user's linked Telegram account | No |
@@ -33,7 +33,7 @@ You need a Telegram bot. In Telegram, talk to **@BotFather**, send `/newbot`, an
 
 1. In the **Telegram settings** card, switch on **Enable Telegram channel**.
 2. Paste the **Bot token**. **Bot username** fills itself in when you save.
-3. Under **Receive bot updates via**, keep **Long-polling**. It works behind a firewall, since SENTIENT asks Telegram for new messages. Choose **Webhook** only if Telegram can reach SENTIENT at a public HTTPS address, and enter that **Webhook URL**.
+3. Under **Receive bot updates via**, keep **Long-polling**. It works behind a firewall, since SENTIENT IIoT asks Telegram for new messages. Choose **Webhook** only if Telegram can reach SENTIENT IIoT at a public HTTPS address, and enter that **Webhook URL**.
 4. Click **Save**, link your own Telegram account (below), then click **Send test message** to receive one.
 
 ## WhatsApp
@@ -52,11 +52,11 @@ Switching provider keeps the credentials of the others; only the selected one is
 
 ## Mobile app push
 
-Push messages to the SENTIENT mobile app go through Google Firebase. In the **Mobile settings** part of the page, upload the **Firebase service account file** (a JSON file from the Firebase console of the app's project) and click **Save**.
+Push messages to the SENTIENT IIoT mobile app go through Google Firebase. In the **Mobile settings** part of the page, upload the **Firebase service account file** (a JSON file from the Firebase console of the app's project) and click **Save**.
 
 ## Link a Telegram or WhatsApp account (each user)
 
-SENTIENT can only message users who have linked their account:
+SENTIENT IIoT can only message users who have linked their account:
 
 ![Linked notification accounts on the user's account page, with Link Telegram and Link WhatsApp](/images/st/account-linked-accounts.webp)
 

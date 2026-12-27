@@ -1,6 +1,6 @@
 +++
 title = "ST-DB-002 Too many database clients"
-description = "SENTIENT and other tools ask for more connections than PostgreSQL allows."
+description = "SENTIENT IIoT and other tools ask for more connections than PostgreSQL allows."
 weight = 28
 
 [extra]
@@ -16,7 +16,7 @@ error_id = "ST-DB-002"
 
 ## Why it happens
 
-The connection pools of SENTIENT, plus backups and other tools, want more connections than PostgreSQL's `max_connections`. PostgreSQL's own default of 25 is smaller than SENTIENT's pools, so a database started without SENTIENT's settings hits this at once.
+The connection pools of SENTIENT IIoT, plus backups and other tools, want more connections than PostgreSQL's `max_connections`. PostgreSQL's own default of 25 is smaller than SENTIENT IIoT's pools, so a database started without SENTIENT IIoT's settings hits this at once.
 
 ## Fix it
 

@@ -7,7 +7,7 @@ weight = 246
 status = "checked"
 checked = "gateway 4.14.0"
 +++
-With the **PROFINET** connector, the gateway itself is the **PROFINET IO controller** (RT class 1) for its devices. It finds and names stations by DCP, connects them with the modules from their GSDML file, exchanges their cyclic IO, and sends their values, alarms and diagnoses to SENTIENT. No PLC or vendor tool is needed.
+With the **PROFINET** connector, the gateway itself is the **PROFINET IO controller** (RT class 1) for its devices. It finds and names stations by DCP, connects them with the modules from their GSDML file, exchanges their cyclic IO, and sends their values, alarms and diagnoses to SENTIENT IIoT. No PLC or vendor tool is needed.
 
 > **Status.** The controller has been tested against software IO devices and matches TIA Portal's frames for the same device. It has not yet run against field hardware. Try it on a test bench first, never on a running production line.
 
@@ -23,7 +23,7 @@ See [Install on Linux and Docker](/docs/iot-gateway/install-linux/#which-connect
 
 ## Set up the controller
 
-In SENTIENT, open the gateway, then **Connectors**, and add a **PROFINET** connector. In its **General** tab, under **IO controller**:
+In SENTIENT IIoT, open the gateway, then **Connectors**, and add a **PROFINET** connector. In its **General** tab, under **IO controller**:
 
 | Setting | Value |
 |---|---|
@@ -36,7 +36,7 @@ In SENTIENT, open the gateway, then **Connectors**, and add a **PROFINET** conne
 
 1. Under **PROFINET devices**, add a device. Click **Find on network** to scan the interface and pick the station: its name, address and identity fill the form.
 2. Check **On the network**: **Name of station** (lower-case letters, digits, `-` and `.`), **IP address**, **Subnet mask**, **Default gateway**. Tick **Assign this address to the device** to have the gateway set the address when it connects.
-3. Check **Identity and cycle**: **Vendor ID**, **Device ID**, **Cycle**, **Data hold factor** (how many missed cycles end the connection) and **Publish every** (how often values go to SENTIENT). **Read I&M0 when the device comes online** reads the device's name plate.
+3. Check **Identity and cycle**: **Vendor ID**, **Device ID**, **Cycle**, **Data hold factor** (how many missed cycles end the connection) and **Publish every** (how often values go to SENTIENT IIoT). **Read I&M0 when the device comes online** reads the device's name plate.
 4. Under **Modules**, click **Import GSDML** and choose the device's GSDML file. Pick the **Device access point** and the module in each **Slot** and **Subslot**, keep **Add keys for the modules' inputs and outputs** ticked, and click **Apply**. The import replaces the device's modules.
 5. Save the connector.
 
@@ -52,7 +52,7 @@ The gateway also sends, for each device, its alarms (telemetry `alarm`), its act
 
 Under **Outputs and records**, **Drive outputs** is **off** by default. While it is off, the outputs are sent as BAD, so the device keeps its substitute values (normally off), and writes to outputs are refused.
 
-> **Turn on Drive outputs only for a device you are allowed to control.** The gateway then drives its outputs every cycle, from attribute updates and RPCs, and whatever they are wired to will move. If the link to SENTIENT is lost, the outputs go BAD again.
+> **Turn on Drive outputs only for a device you are allowed to control.** The gateway then drives its outputs every cycle, from attribute updates and RPCs, and whatever they are wired to will move. If the link to SENTIENT IIoT is lost, the outputs go BAD again.
 
 RPC methods use **Write an output** or **Read a value**. **Allow record writes by RPC** lets the gateway's own `writeRecord` method change device records. `readRecord`, `writeRecord`, `readIm0` and `status` are reserved for the gateway, so your methods cannot use these names.
 

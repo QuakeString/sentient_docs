@@ -1,6 +1,6 @@
 +++
 title = "Schedule and send reports"
-description = "Generate reports by themselves at set times or when a value crosses a limit, and send them to people by email and in SENTIENT."
+description = "Generate reports by themselves at set times or when a value crosses a limit, and send them to people by email and in SENTIENT IIoT."
 weight = 90
 
 [extra]

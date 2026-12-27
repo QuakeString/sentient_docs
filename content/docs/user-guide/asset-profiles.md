@@ -13,7 +13,7 @@ The tenant administrator manages them under **Profiles > Asset profiles** in the
 
 ## Add a profile
 
-Click **+**, then **Create new asset profile**, fill in the settings below and click **Add**. **Import asset profile** loads a profile exported from another SENTIENT as a JSON file.
+Click **+**, then **Create new asset profile**, fill in the settings below and click **Add**. **Import asset profile** loads a profile exported from another SENTIENT IIoT as a JSON file.
 
 | Setting | What it does |
 |---|---|
@@ -31,7 +31,7 @@ Click a profile to open it. Besides **Details**, it has **Calculated fields** an
 
 ## Default and delete
 
-**Make asset profile default** in a profile's row makes it the one new assets get. To delete a profile, click the bin in its row. SENTIENT refuses with "The asset profile referenced by the assets cannot be deleted!" while assets still use it; move them to another profile first.
+**Make asset profile default** in a profile's row makes it the one new assets get. To delete a profile, click the bin in its row. SENTIENT IIoT refuses with "The asset profile referenced by the assets cannot be deleted!" while assets still use it; move them to another profile first.
 
 ## Related
 

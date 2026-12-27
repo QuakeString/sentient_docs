@@ -13,7 +13,7 @@ A device that sends nothing shows **Inactive** in the device list and has no rec
 
 Error ID: [ST-DEV-007](/docs/troubleshooting/errors/st-dev-007/)
 
-SENTIENT listens for devices on these ports by default:
+SENTIENT IIoT listens for devices on these ports by default:
 
 | Protocol | Port | Notes |
 |---|---|---|
@@ -75,7 +75,7 @@ The device connects but no values arrive.
 
 **MQTT:** a bad message is dropped and the connection stays open, so the device does not notice. Check the log for `Invalid JSON payload`.
 
-Payloads SENTIENT accepts on the telemetry topic `v1/devices/me/telemetry`:
+Payloads SENTIENT IIoT accepts on the telemetry topic `v1/devices/me/telemetry`:
 
 ```json
 {"temperature": 21.5, "pressure": 6.1}
@@ -112,7 +112,7 @@ Messages are refused when a limit is reached. Nothing is wrong with the device i
 
 ## 6. Still no data
 
-- Open the device's **Latest telemetry** tab while the device sends. Values appear within a second when data reaches SENTIENT.
+- Open the device's **Latest telemetry** tab while the device sends. Values appear within a second when data reaches SENTIENT IIoT.
 - If values arrive but a dashboard shows nothing, the problem is in the dashboard: check the widget's data source and time window.
 - If values arrive but alarms or rules do nothing, check the device profile's rule chain and [the rule engine debug](/docs/user-guide/rule-engine-2-0/overview/).
 - Devices behind a SENTIENT Gateway: see [Gateway errors](/docs/troubleshooting/gateway-errors/).

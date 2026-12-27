@@ -1,9 +1,9 @@
 +++
-title = "Manage SENTIENT on other computers"
-description = "Connect the Platform Manager to SENTIENT on other Linux and Windows servers over SSH, and prepare a server for it."
+title = "Manage SENTIENT IIoT on other computers"
+description = "Connect the Platform Manager to SENTIENT IIoT on other Linux and Windows servers over SSH, and prepare a server for it."
 weight = 14
 +++
-The Platform Manager looks after SENTIENT on the computer it runs on, and on other computers you add as **remote instances**. A remote instance gets its own card on the **Instances** page. Open it, and every page of the Platform Manager (Status, Control, Logs, Update, Backup and restore, Platform settings, Migration, Repair, Gateway) works on that server.
+The Platform Manager looks after SENTIENT IIoT on the computer it runs on, and on other computers you add as **remote instances**. A remote instance gets its own card on the **Instances** page. Open it, and every page of the Platform Manager (Status, Control, Logs, Update, Backup and restore, Platform settings, Migration, Repair, Gateway) works on that server.
 
 The Platform Manager reaches the server over **SSH**, with the SSH client that comes with Windows 10 and later and with every Linux. Nothing else needs to be open on the server.
 
@@ -64,7 +64,7 @@ The Platform Manager reaches the server over **SSH**, with the SSH client that c
    - Windows: `ssh-keygen -lf C:\ProgramData\ssh\ssh_host_ed25519_key.pub`
 
    After you accept it, the Platform Manager refuses a server that shows a different key.
-6. The Platform Manager finds out the system and how SENTIENT runs there, and saves the instance. The key passphrase or password is kept in this computer's secret store, never in the instance list.
+6. The Platform Manager finds out the system and how SENTIENT IIoT runs there, and saves the instance. The key passphrase or password is kept in this computer's secret store, never in the instance list.
 
 The first time you work on the server, the Platform Manager copies its own matching build there and checks it by its SHA-256. It does this again only after it is updated.
 

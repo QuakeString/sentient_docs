@@ -16,11 +16,11 @@ error_id = "ST-GW-010"
 
 ## Why it happens
 
-The gateway stores readings while SENTIENT is unreachable: by default up to 10 files of 10,000 records, 1 GB at most, kept for 7 days. Once full, new readings are dropped; stored ones are kept and sent first.
+The gateway stores readings while SENTIENT IIoT is unreachable: by default up to 10 files of 10,000 records, 1 GB at most, kept for 7 days. Once full, new readings are dropped; stored ones are kept and sent first.
 
 ## Fix it
 
-- Restore the connection to SENTIENT; the queue drains by itself.
+- Restore the connection to SENTIENT IIoT; the queue drains by itself.
 - For longer outages, raise the storage limits in the gateway's **General** configuration and make sure the disk has room.
 - Poll slower where fast values are not needed.
 

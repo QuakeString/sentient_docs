@@ -1,13 +1,13 @@
 +++
 title = "Slack"
-description = "Send SENTIENT notifications and rule chain messages to Slack channels and users."
+description = "Send SENTIENT IIoT notifications and rule chain messages to Slack channels and users."
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
 
-SENTIENT posts to Slack through a Slack app (a bot) in your workspace.
+SENTIENT IIoT posts to Slack through a Slack app (a bot) in your workspace.
 
 ## 1. Make a Slack app
 
@@ -16,7 +16,7 @@ SENTIENT posts to Slack through a Slack app (a bot) in your workspace.
 3. Copy the **Bot User OAuth Token** (it starts with `xoxb-`).
 4. In each private channel that should receive messages, invite the app: `/invite @<app name>`.
 
-## 2. Save the token in SENTIENT
+## 2. Save the token in SENTIENT IIoT
 
 As the system administrator (for every tenant) or a tenant administrator (for your tenant), open **Settings > Notifications**, paste the token into **Slack settings** › **Slack API token**, and save. The token is shown masked afterwards. Saving again without touching it keeps it.
 

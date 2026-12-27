@@ -1,6 +1,6 @@
 +++
 title = "Notification center"
-description = "Tell people about alarms, device activity and changes, in SENTIENT and by email, SMS, Telegram or WhatsApp; send messages yourself; set up escalation."
+description = "Tell people about alarms, device activity and changes, in SENTIENT IIoT and by email, SMS, Telegram or WhatsApp; send messages yourself; set up escalation."
 
 [extra]
 status = "checked"
@@ -17,7 +17,7 @@ Open it from **Notification center** in the left menu. It has five tabs: **Inbox
 
 ## Inbox
 
-Every notification for you appears in the bell at the top right of SENTIENT as soon as it is sent, without reloading the page, and in the **Inbox** tab. Click one to open its link, for example the alarm's dashboard. **Mark all as read** clears the count. **Unread** and **All** switch the list.
+Every notification for you appears in the bell at the top right of SENTIENT IIoT as soon as it is sent, without reloading the page, and in the **Inbox** tab. Click one to open its link, for example the alarm's dashboard. **Mark all as read** clears the count. **Unread** and **All** switch the list.
 
 ## Delivery methods
 

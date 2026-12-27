@@ -1,5 +1,5 @@
 +++
-title = "ST-INS-003 SENTIENT is not installed in this database"
+title = "ST-INS-003 SENTIENT IIoT is not installed in this database"
 description = "The server started on an empty database, so the container keeps restarting."
 weight = 23
 

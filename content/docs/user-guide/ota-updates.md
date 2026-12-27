@@ -1,12 +1,12 @@
 +++
 title = "OTA updates"
-description = "Store firmware and software packages in SENTIENT, assign them to devices or device profiles, and let devices download them over MQTT, HTTP or CoAP."
+description = "Store firmware and software packages in SENTIENT IIoT, assign them to devices or device profiles, and let devices download them over MQTT, HTTP or CoAP."
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-**OTA** (over-the-air) updates let you keep firmware and software packages in SENTIENT, say which device or device profile should run which version, and let the devices fetch their package.
+**OTA** (over-the-air) updates let you keep firmware and software packages in SENTIENT IIoT, say which device or device profile should run which version, and let the devices fetch their package.
 
 ## Upload a package
 
@@ -19,7 +19,7 @@ Open **Advanced features > OTA updates** in the left menu and click **+**.
 | **Device profile** | The package is offered only for devices of this profile |
 | **Package type** | **Firmware** or **Software** |
 | **Upload binary file** or **Use external URL** | The file itself, or a link to where it is kept |
-| **Checksum algorithm** and **Checksum** | Leave the checksum empty to let SENTIENT compute it |
+| **Checksum algorithm** and **Checksum** | Leave the checksum empty to let SENTIENT IIoT compute it |
 | **Description** | Free text, for example what changed |
 
 **Title** and **Version** together must be unique in the tenant. You can search the list and download a package again. A package that a device or device profile uses cannot be deleted; remove the assignment first.
@@ -36,7 +36,7 @@ A device's own assignment wins over its profile's. The lists offer only packages
 
 ## What the device receives
 
-When a package is assigned, SENTIENT sets these **shared attributes** on the device:
+When a package is assigned, SENTIENT IIoT sets these **shared attributes** on the device:
 
 | Attribute | Holds |
 |---|---|
@@ -87,7 +87,7 @@ The device asks for its assigned package with its access token:
 GET coap://sentient.example.com/fw/ACCESS_TOKEN?title=pump-controller&version=2.4.1&size=512&chunk=0
 ```
 
-Use `sw` instead of `fw` for software. `size` is the chunk size in bytes and `chunk` the chunk number from `0`; a device can resume at the chunk it had reached after losing power. Without `size`, SENTIENT sends the whole package, split by CoAP block transfer.
+Use `sw` instead of `fw` for software. `size` is the chunk size in bytes and `chunk` the chunk number from `0`; a device can resume at the chunk it had reached after losing power. Without `size`, SENTIENT IIoT sends the whole package, split by CoAP block transfer.
 
 | Answer | Means |
 |---|---|

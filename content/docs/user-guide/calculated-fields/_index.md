@@ -70,7 +70,7 @@ A **Simple** expression uses the argument names, `+ - * / % ^`, brackets, the fu
 (temperatureF - 32) / 1.8
 ```
 
-A **Script** returns an object with one entry per output key. SENTIENT runs scripts in **Rhai**. Scripts written in Rhai are translated when they run, so this works as it is:
+A **Script** returns an object with one entry per output key. SENTIENT IIoT runs scripts in **Rhai**. Scripts written in Rhai are translated when they run, so this works as it is:
 
 ```text
 return {
@@ -82,7 +82,7 @@ return {
 
 ## Reprocess old data
 
-A new field only computes from data that arrives after you save it. To fill in its history, click **Reprocess** in the field's row, choose the **Time window** and start. SENTIENT shows the progress and can be cancelled.
+A new field only computes from data that arrives after you save it. To fill in its history, click **Reprocess** in the field's row, choose the **Time window** and start. SENTIENT IIoT shows the progress and can be cancelled.
 
 ## Find out why a field gives no value
 

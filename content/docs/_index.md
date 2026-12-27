@@ -1,5 +1,5 @@
 +++
-title = "SENTIENT"
+title = "SENTIENT IIoT"
 template = "home.html"
 description = "Documentation of the SENTIENT IIoT Platform, SENTIENT Gateway and SENTIENT Asset Monitoring and Reporting system."
 

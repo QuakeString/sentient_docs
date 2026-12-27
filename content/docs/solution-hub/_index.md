@@ -20,7 +20,7 @@ Open **Solution hub** in the left menu. It has three tabs: **Templates**, **Draf
 
 **Templates** lists what you can install. The tabs along the top switch between whole **Solutions** and single items: **Dashboards**, **Widgets**, **Calculated fields**, **Alarm rules**, **Rule chains**, **Device profiles** and **Analytics pipelines**. The chips filter solutions by category; the magnifier searches.
 
-SENTIENT ships with these solutions, marked **Official**:
+SENTIENT IIoT ships with these solutions, marked **Official**:
 
 | Category | Solutions |
 |---|---|
@@ -54,7 +54,7 @@ Many solutions include an **Emulator**. **Start emulator**, on the solution's ro
 - **Open dashboard** opens the solution's main dashboard.
 - **View as user** signs you in as one of the solution's users to see it the way they do. Log out to come back.
 - **Edit** opens the solution as a draft, **Rename** renames it, **Copy as a new solution** starts a copy next to it, and **Save as template** turns it into a template.
-- **Update to the newer template** appears when SENTIENT brings a newer version of the template. Changes you made to installed items are listed first, and **Apply anyway** overwrites them.
+- **Update to the newer template** appears when SENTIENT IIoT brings a newer version of the template. Changes you made to installed items are listed first, and **Apply anyway** overwrites them.
 - **Uninstall** removes everything the solution created. **Keep its devices and assets (with their telemetry)** keeps your plant data. Items that another installed solution still uses are kept.
 
 ## Drafts: build or change a solution
@@ -74,10 +74,10 @@ The draft lists its items by section: devices, dashboards, rule chains and so on
 
 ## Share solutions and single items
 
-- On many SENTIENT pages, such as a dashboard, an alarm rule or a rule chain, **Save to Solution hub** keeps a copy in the hub, and **Add from Solution hub** adds one from the hub to that page.
-- **Export as file** saves a solution as a `.sentient-solution` package for another SENTIENT. **Import package** reads one.
+- On many SENTIENT IIoT pages, such as a dashboard, an alarm rule or a rule chain, **Save to Solution hub** keeps a copy in the hub, and **Add from Solution hub** adds one from the hub to that page.
+- **Export as file** saves a solution as a `.sentient-solution` package for another SENTIENT IIoT. **Import package** reads one.
 
-A package shows where it came from: **Official** (ships with SENTIENT), **Verified** (signed by a trusted key), **Unsigned**, or **Yours**. For an unsigned package, tick **I trust where this package came from** before installing. **What it needs** lists the widgets and images the package brings, with those that differ here. **Replace widgets and images that differ here** overwrites yours.
+A package shows where it came from: **Official** (ships with SENTIENT IIoT), **Verified** (signed by a trusted key), **Unsigned**, or **Yours**. For an unsigned package, tick **I trust where this package came from** before installing. **What it needs** lists the widgets and images the package brings, with those that differ here. **Replace widgets and images that differ here** overwrites yours.
 
 ## Related
 

@@ -13,7 +13,7 @@ areas:
   errors:
   - id: ST-LIC-001
     title: No active licence
-    summary: SENTIENT has no licence installed, so nothing can be created or changed.
+    summary: SENTIENT IIoT has no licence installed, so nothing can be created or changed.
     where: A dialog in the web UI; REST API error
     http: 402
     code: 50
@@ -142,7 +142,7 @@ areas:
     messages:
     - Invalid credentials
     cause: |
-      The e-mail address is not a SENTIENT user, or the password is wrong. For security the message does not say which. Every wrong password counts toward the account lockout ([ST-AUTH-003](/docs/troubleshooting/errors/st-auth-003/)).
+      The e-mail address is not a SENTIENT IIoT user, or the password is wrong. For security the message does not say which. Every wrong password counts toward the account lockout ([ST-AUTH-003](/docs/troubleshooting/errors/st-auth-003/)).
     fix: |
       - Check the e-mail address, and that Caps Lock is off.
       - Use **Forgot password?** on the login page to get a reset link by e-mail. This needs a working [mail server](/docs/user-guide/ui/mail-settings/).
@@ -331,11 +331,11 @@ areas:
 
   - id: ST-API-005
     title: Internal error
-    summary: Something failed inside SENTIENT, usually in the database; the details are in the server log.
+    summary: Something failed inside SENTIENT IIoT, usually in the database; the details are in the server log.
     where: Red notice in the web UI; REST API
     http: 500
     cause: |
-      An unexpected failure inside SENTIENT, most often the database being unreachable, full or overloaded. For security the details are not sent to the browser.
+      An unexpected failure inside SENTIENT IIoT, most often the database being unreachable, full or overloaded. For security the details are not sent to the browser.
     fix: |
       1. Try again. A short database hiccup clears by itself.
       2. If it repeats, look at the server log at the same time for the real error, for example [ST-DB-001](/docs/troubleshooting/errors/st-db-001/).
@@ -346,12 +346,12 @@ areas:
   errors:
   - id: ST-INS-001
     title: Port already in use
-    summary: Another program already listens on a port SENTIENT needs.
+    summary: Another program already listens on a port SENTIENT IIoT needs.
     where: Platform Manager **Network ports** page; Docker start-up
     messages:
     - "Already in use: 8080. Choose another port, or stop what is listening on it."
     cause: |
-      Another program, or an earlier SENTIENT, already listens on the port. Common holders are another web server on 8080 and an earlier PostgreSQL on 5432.
+      Another program, or an earlier SENTIENT IIoT, already listens on the port. Common holders are another web server on 8080 and an earlier PostgreSQL on 5432.
     fix: |
       - Platform Manager: choose another port on the **Network ports** page.
       - Docker: change the left-hand number of the port mapping in the compose file, for example `"8090:8080"`.
@@ -369,13 +369,13 @@ areas:
       PostgreSQL 18 needs the Microsoft Visual C++ runtime 14.44 or newer. On a computer with an older runtime, `initdb` crashes.
     fix: |
       - Use Setup 0.8.0-rc9 or later, which installs the runtime itself.
-      - With an older Setup, run `vc_redist.x64.exe` from the SENTIENT release page, then click **Retry**.
+      - With an older Setup, run `vc_redist.x64.exe` from the SENTIENT IIoT release page, then click **Retry**.
     check: Setup continues past the database step.
     related:
     - "Install on Windows|/docs/installation/windows/"
 
   - id: ST-INS-003
-    title: SENTIENT is not installed in this database
+    title: SENTIENT IIoT is not installed in this database
     summary: The server started on an empty database, so the container keeps restarting.
     where: Server log (Docker)
     messages:
@@ -435,7 +435,7 @@ areas:
     fix: |
       - **Platform Manager** has already put the previous version and its database copy back. Open **Logs** to see which step failed and send the log to support.
       - **Docker**: read `docker compose -f <compose file> logs sentient` for the failed step. Go back to the previous image tag and restore the backup you made before the upgrade.
-    check: SENTIENT runs on the previous version, and the **Status** page shows all services running.
+    check: SENTIENT IIoT runs on the previous version, and the **Status** page shows all services running.
     related:
     - "Upgrade and roll back|/docs/operations/upgrade/"
 
@@ -448,7 +448,7 @@ areas:
     messages:
     - Pool timed out
     cause: |
-      Every connection in SENTIENT's pool was busy. Usually the database is too slow for the load: it is at full CPU or disk, or a long query blocks others. Less often, the pool is too small for the load.
+      Every connection in SENTIENT IIoT's pool was busy. Usually the database is too slow for the load: it is at full CPU or disk, or a long query blocks others. Less often, the pool is too small for the load.
     fix: |
       1. Check the database's CPU and disk at the time of the error.
       2. If the database is overloaded, give it more resources, shorten retention, or move history to ClickHouse.
@@ -459,12 +459,12 @@ areas:
 
   - id: ST-DB-002
     title: Too many database clients
-    summary: SENTIENT and other tools ask for more connections than PostgreSQL allows.
+    summary: SENTIENT IIoT and other tools ask for more connections than PostgreSQL allows.
     where: Server log; PostgreSQL log
     messages:
     - "sorry, too many clients already"
     cause: |
-      The connection pools of SENTIENT, plus backups and other tools, want more connections than PostgreSQL's `max_connections`. PostgreSQL's own default of 25 is smaller than SENTIENT's pools, so a database started without SENTIENT's settings hits this at once.
+      The connection pools of SENTIENT IIoT, plus backups and other tools, want more connections than PostgreSQL's `max_connections`. PostgreSQL's own default of 25 is smaller than SENTIENT IIoT's pools, so a database started without SENTIENT IIoT's settings hits this at once.
     fix: |
       Set `max_connections` to at least 100 (the compose files do), or lower `DB_POOL_PRIMARY_MAX` and `DATABASE_POOL_MAX` so that together they stay below it. Restart PostgreSQL after changing `max_connections`.
     check: The error no longer appears after a restart.
@@ -473,17 +473,17 @@ areas:
 
   - id: ST-DB-003
     title: Secrets master key does not match
-    summary: SENTIENT started with a different master key from the one the database was set up with, so stored secrets cannot be opened.
+    summary: SENTIENT IIoT started with a different master key from the one the database was set up with, so stored secrets cannot be opened.
     where: Server log at start-up; then errors wherever a secret or stored password is used
     messages:
     - "The secrets master key does not match the one this database was set up with: stored secrets cannot be decrypted. Restore the original key (SENTIENT_SECRETS_KEY or the key file …)."
     - "secret 'NAME': …"
     cause: |
-      The database was restored or moved without its key file `secrets.key`, so SENTIENT created a new key. Every secret and every password typed into configuration is encrypted with the old key.
+      The database was restored or moved without its key file `secrets.key`, so SENTIENT IIoT created a new key. Every secret and every password typed into configuration is encrypted with the old key.
     fix: |
-      1. Stop SENTIENT.
+      1. Stop SENTIENT IIoT.
       2. Put the original key file back (in Docker: `/var/lib/sentient/secrets.key`), or set `SENTIENT_SECRETS_KEY` to the original key.
-      3. Start SENTIENT.
+      3. Start SENTIENT IIoT.
 
       If the original key is lost, the stored values cannot be recovered. Enter each secret and stored password again.
     check: The start-up log no longer shows the message, and integrations and rule nodes that use secrets work.
@@ -502,7 +502,7 @@ areas:
       - A custom ClickHouse configuration was mounted as the whole `config.d` folder, which hides the file that makes ClickHouse listen on the network. ClickHouse reports healthy but listens only inside its own container.
       - During a hybrid install or `--backfill-clickhouse`, `DATABASE_URL` uses `localhost`. ClickHouse opens that connection itself, so `localhost` points at ClickHouse's own container, not at PostgreSQL.
     fix: |
-      - Mount your ClickHouse settings as one file inside `config.d`, as SENTIENT's compose files do, never as the whole folder.
+      - Mount your ClickHouse settings as one file inside `config.d`, as SENTIENT IIoT's compose files do, never as the whole folder.
       - Use an address ClickHouse can reach: in Docker Compose, the service name `postgres:5432`.
     check: The installer finishes, or the server log shows no ClickHouse connection errors.
 
@@ -524,7 +524,7 @@ areas:
       - The device was deleted and created again, which gives it a new token.
       - An MQTT Basic device's client ID differs from the one in its credentials.
     fix: |
-      Open the device in SENTIENT, click **Manage credentials** and copy the credentials again. For an access token over MQTT, send it as the **user name** with no password. Over HTTP and CoAP it goes in the URL.
+      Open the device in SENTIENT IIoT, click **Manage credentials** and copy the credentials again. For an access token over MQTT, send it as the **user name** with no password. Over HTTP and CoAP it goes in the URL.
 
       A token that was tried and not found is remembered as invalid for five minutes. Wait that long after correcting it, or restart the server.
     check: The device shows **Active** and values appear on its **Latest telemetry** tab.
@@ -545,7 +545,7 @@ areas:
 
   - id: ST-DEV-003
     title: Payload is not valid JSON
-    summary: The device sent a message SENTIENT could not read, so its values were not stored.
+    summary: The device sent a message SENTIENT IIoT could not read, so its values were not stored.
     where: HTTP 400 to the device; server log for MQTT
     http: 400
     messages:
@@ -574,9 +574,9 @@ areas:
     summary: The device sends timestamps in seconds instead of milliseconds, so its values land in January 1970.
     where: Charts look empty; **Latest telemetry** shows a 1970 date
     cause: |
-      SENTIENT timestamps are milliseconds since 1 January 1970 UTC. A timestamp in seconds, such as `1730880000`, is read as a moment in January 1970, so charts of the last day show nothing.
+      SENTIENT IIoT timestamps are milliseconds since 1 January 1970 UTC. A timestamp in seconds, such as `1730880000`, is read as a moment in January 1970, so charts of the last day show nothing.
     fix: |
-      Multiply the device's `ts` by 1000, or leave `ts` out and let SENTIENT use the time the message arrives.
+      Multiply the device's `ts` by 1000, or leave `ts` out and let SENTIENT IIoT use the time the message arrives.
     check: New values show today's date on the **Latest telemetry** tab.
 
   - id: ST-DEV-005
@@ -636,8 +636,8 @@ areas:
     The gateway writes these lines to its own log: `journalctl -u sentient-gateway -f` on Linux, `docker logs -f st-gateway` with Docker, or the log on its local web page at port 8642. See [Gateway errors](/docs/troubleshooting/gateway-errors/) for where its files are.
   errors:
   - id: ST-GW-001
-    title: Gateway cannot reach SENTIENT
-    summary: The gateway shows offline because it cannot connect to the SENTIENT server.
+    title: Gateway cannot reach SENTIENT IIoT
+    summary: The gateway shows offline because it cannot connect to the SENTIENT IIoT server.
     checked: "gateway 4.14.0"
     where: Gateway log; **Gateways** page shows it offline
     messages:
@@ -645,8 +645,8 @@ areas:
     cause: |
       The host or port in `st_gateway.json` is wrong, the gateway's access token is wrong, or a firewall blocks the MQTT port.
     fix: |
-      1. In `st_gateway.json`, check `host` (the SENTIENT server) and `port` (1883, or 8883 with TLS).
-      2. Check the access token: it is the token of the gateway device in SENTIENT.
+      1. In `st_gateway.json`, check `host` (the SENTIENT IIoT server) and `port` (1883, or 8883 with TLS).
+      2. Check the access token: it is the token of the gateway device in SENTIENT IIoT.
       3. From the gateway machine, test the port: `nc -vz <server> 1883`.
 
       Readings are kept in the gateway's storage queue meanwhile and sent when the connection returns.
@@ -656,7 +656,7 @@ areas:
 
   - id: ST-GW-002
     title: Gateway not commissioned
-    summary: The gateway was installed without a SENTIENT host and token.
+    summary: The gateway was installed without a SENTIENT IIoT host and token.
     checked: "gateway 4.14.0"
     where: Gateway log
     messages:
@@ -782,9 +782,9 @@ areas:
     messages:
     - "storage full — dropping new events until the backlog drains"
     cause: |
-      The gateway stores readings while SENTIENT is unreachable: by default up to 10 files of 10,000 records, 1 GB at most, kept for 7 days. Once full, new readings are dropped; stored ones are kept and sent first.
+      The gateway stores readings while SENTIENT IIoT is unreachable: by default up to 10 files of 10,000 records, 1 GB at most, kept for 7 days. Once full, new readings are dropped; stored ones are kept and sent first.
     fix: |
-      - Restore the connection to SENTIENT; the queue drains by itself.
+      - Restore the connection to SENTIENT IIoT; the queue drains by itself.
       - For longer outages, raise the storage limits in the gateway's **General** configuration and make sure the disk has room.
       - Poll slower where fast values are not needed.
     check: The log no longer shows the message, and the backlog shrinks.
@@ -923,7 +923,7 @@ areas:
 
   - id: ST-APP-008
     title: Mail server test fails
-    summary: Sending a test e-mail from the mail server settings fails, so SENTIENT cannot send e-mail.
+    summary: Sending a test e-mail from the mail server settings fails, so SENTIENT IIoT cannot send e-mail.
     where: "**Settings > Mail server** (**Send test mail**)"
     messages:
     - "SMTP error: …"

@@ -19,7 +19,7 @@ The **EtherCAT** connector makes the gateway the **EtherCAT master** (MainDevice
 
 ## Set up the master
 
-1. In SENTIENT, open the gateway, then **Connectors**, and add an **EtherCAT** connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and add an **EtherCAT** connector.
 2. Under **EtherCAT Master Settings**:
 
    | Setting | Value |

@@ -30,7 +30,7 @@ Click **+** and choose **Add alarm rule**. **Import alarm rule** reads a rule ex
 
 ## 1. General
 
-- **Alarm type**: a short, unique name such as `High temperature`. Operators see it in the alarm list, and it decides which alarm the rule updates (see [One alarm per problem](/docs/user-guide/alarms/#one-alarm-per-problem)). When other languages are switched on, the **Translations** panel under it shows the alarm type in each language. SENTIENT translates it in the background when you save. See [Translations](/docs/administration/translations/).
+- **Alarm type**: a short, unique name such as `High temperature`. Operators see it in the alarm list, and it decides which alarm the rule updates (see [One alarm per problem](/docs/user-guide/alarms/#one-alarm-per-problem)). When other languages are switched on, the **Translations** panel under it shows the alarm type in each language. SENTIENT IIoT translates it in the background when you save. See [Translations](/docs/administration/translations/).
 - **Entity type** and the entity: what the rule is on. Not shown when you add the rule from an entity's own tab.
 - The bug button sets **debugging**. While it is on, every evaluation is stored as an event, which helps when a rule does not fire. All events are kept only for the first 15 minutes, then only errors, because events fill the database quickly.
 
@@ -49,7 +49,7 @@ Keep limits in attributes, such as a server attribute `maxTemperature` on the pr
 
 ## 3. Trigger conditions
 
-Click **Add trigger condition**, **Select alarm severity**, and set the condition. Add a condition per severity, for example **Major** above 80 °C and **Critical** above 95 °C. SENTIENT checks the most severe first and raises or moves the alarm to the highest severity whose condition holds.
+Click **Add trigger condition**, **Select alarm severity**, and set the condition. Add a condition per severity, for example **Major** above 80 °C and **Critical** above 95 °C. SENTIENT IIoT checks the most severe first and raises or moves the alarm to the highest severity whose condition holds.
 
 ### The condition
 
@@ -104,7 +104,7 @@ Click a rule to open its details.
 Each row in the list shows the alarm type, the entity, the severities and whether there is a clear condition. Its buttons:
 
 - **Copy alarm rule** starts a new rule from this one.
-- **Export** saves the rule as a JSON file, to import on another SENTIENT installation.
+- **Export** saves the rule as a JSON file, to import on another SENTIENT IIoT installation.
 - **Save to solution hub** shares it through the [solution hub](/docs/solution-hub/).
 - **Events** shows the debug events and errors.
 - **Edit** and **Delete**.

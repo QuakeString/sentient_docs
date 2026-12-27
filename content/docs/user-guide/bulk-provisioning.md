@@ -13,7 +13,7 @@ checked = "4.3.0.57"
 | Way | Best for |
 |---|---|
 | **CSV import** | A list in a spreadsheet, below |
-| **Through the gateway** | PLCs, Modbus and OPC UA equipment. The [SENTIENT Gateway](/docs/iot-gateway/) creates a device in SENTIENT for each device in its connector settings the first time it sends data. Nothing to add by hand |
+| **Through the gateway** | PLCs, Modbus and OPC UA equipment. The [SENTIENT Gateway](/docs/iot-gateway/) creates a device in SENTIENT IIoT for each device in its connector settings the first time it sends data. Nothing to add by hand |
 | **Device provisioning** | Devices with their own MQTT, HTTP or CoAP client. Each device adds itself on first start with the profile's key and secret. See [Device profiles](/docs/user-guide/device-profiles/#device-provisioning) |
 | **REST API script** | A list that another program produces. A short script calls the API for each row, below |
 
@@ -27,7 +27,7 @@ checked = "4.3.0.57"
 
 ## Add devices from a list with the REST API
 
-Save the list as `devices.csv` with the columns `name,profile,label`, then run this script with Python 3 on any PC that reaches SENTIENT. It signs in as a tenant administrator, creates each device and prints its access token.
+Save the list as `devices.csv` with the columns `name,profile,label`, then run this script with Python 3 on any PC that reaches SENTIENT IIoT. It signs in as a tenant administrator, creates each device and prints its access token.
 
 ```python
 import csv, getpass, requests

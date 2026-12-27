@@ -23,7 +23,7 @@ error_id = "ST-DB-004"
 
 ## Fix it
 
-- Mount your ClickHouse settings as one file inside `config.d`, as SENTIENT's compose files do, never as the whole folder.
+- Mount your ClickHouse settings as one file inside `config.d`, as SENTIENT IIoT's compose files do, never as the whole folder.
 - Use an address ClickHouse can reach: in Docker Compose, the service name `postgres:5432`.
 
 ## Check that it worked

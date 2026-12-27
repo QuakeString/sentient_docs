@@ -1,6 +1,6 @@
 +++
 title = "Drafts and crash recovery"
-description = "SENTIENT keeps your unsaved dashboard edits in the browser, so a crash or a closed tab does not lose them, and offers them back when you open the dashboard again."
+description = "SENTIENT IIoT keeps your unsaved dashboard edits in the browser, so a crash or a closed tab does not lose them, and offers them back when you open the dashboard again."
 weight = 72
 
 [extra]
@@ -8,7 +8,7 @@ status = "checked"
 checked = "4.3.0.57"
 +++
 
-While you edit a dashboard, SENTIENT keeps a copy of your unsaved changes in the browser. If the browser crashes, the computer restarts or the tab is closed without saving, the changes are not lost: the next time you open the dashboard, SENTIENT offers them back.
+While you edit a dashboard, SENTIENT IIoT keeps a copy of your unsaved changes in the browser. If the browser crashes, the computer restarts or the tab is closed without saving, the changes are not lost: the next time you open the dashboard, SENTIENT IIoT offers them back.
 
 ## Get your changes back
 
@@ -40,4 +40,4 @@ Undo (**Ctrl+Z**) and redo (**Ctrl+Y**) keep up to 50 steps. Each step stores on
 ## Related
 
 - [Dashboards](/docs/user-guide/dashboards/)
-- [What is new in SENTIENT dashboards](/docs/dashboards/)
+- [What is new in SENTIENT IIoT dashboards](/docs/dashboards/)

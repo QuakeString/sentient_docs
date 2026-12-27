@@ -13,7 +13,7 @@ A connector device can have hundreds of keys: time series, attributes, RPC metho
 
 ## Open the key sheet
 
-1. In SENTIENT, open the gateway, then **Connectors**, and open the connector.
+1. In SENTIENT IIoT, open the gateway, then **Connectors**, and open the connector.
 2. Open the device in the connector's configuration and click the keys you want to edit, for example **Time series**.
 3. In the keys panel, click the full-screen button at the top right. The panel opens as a sheet that fills the screen.
 

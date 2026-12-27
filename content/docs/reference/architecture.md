@@ -1,6 +1,6 @@
 +++
 title = "Architecture"
-description = "How SENTIENT is built: one server program with its database, the optional services around it, and the path a value takes from a device to a dashboard."
+description = "How SENTIENT IIoT is built: one server program with its database, the optional services around it, and the path a value takes from a device to a dashboard."
 
 
 aliases = ["/docs/reference/iot-platform-deployment-scenarios/", "/docs/reference/mcp-server/", "/docs/reference/monolithic/", "/docs/reference/msa/", "/docs/reference/performance/", "/docs/reference/performance/tools/java-jmx-monitoring/", "/docs/reference/performance/tools/postgres-pgadmin-monitoring/", "/docs/reference/performance/tools/sentient-performance-charts/", "/docs/reference/performance-aws-instances/", "/docs/reference/1m-devices-test/", "/docs/reference/20k-devices-test/", "/docs/reference/performance-tests/", "/docs/reference/performance-tools/"]
@@ -8,7 +8,7 @@ aliases = ["/docs/reference/iot-platform-deployment-scenarios/", "/docs/referenc
 status = "checked"
 checked = "4.3.0.57"
 +++
-SENTIENT is one server program, written in Rust, with its database next to it. The web UI, the REST API, the device connections, the rule engine and every background job run inside that program, so a plant runs SENTIENT on one machine without a cluster to look after.
+SENTIENT IIoT is one server program, written in Rust, with its database next to it. The web UI, the REST API, the device connections, the rule engine and every background job run inside that program, so a plant runs SENTIENT IIoT on one machine without a cluster to look after.
 
 {{ diagram(name="architecture") }}
 
@@ -16,7 +16,7 @@ SENTIENT is one server program, written in Rust, with its database next to it. T
 
 | Part | What it does | Runs as |
 |---|---|---|
-| **SENTIENT server** | Web UI, REST and WebSocket API, device transports, rule engine, alarms, notifications, reports, scheduler, analytics | One program: `sentient` container, or the SENTIENT service on Windows and Linux |
+| **SENTIENT server** | Web UI, REST and WebSocket API, device transports, rule engine, alarms, notifications, reports, scheduler, analytics | One program: `sentient` container, or the SENTIENT IIoT service on Windows and Linux |
 | **PostgreSQL** | Devices, assets, dashboards, users, alarms, attributes and all other configuration. Also telemetry, unless ClickHouse holds it | Its own container or service |
 | **TimescaleDB** (optional) | PostgreSQL extension that compresses telemetry history | Inside PostgreSQL |
 | **ClickHouse** (optional) | Column store for telemetry history and latest values at high rates | Its own container; on Windows inside WSL2 |
@@ -43,7 +43,7 @@ All data belongs to a [tenant](/docs/user-guide/ui/tenants/). Each tenant has it
 
 ## Compatibility
 
-SENTIENT uses widely supported open device protocols and a documented REST API, so existing devices, gateways and client libraries for that API work with it unchanged. See the [device APIs](/docs/reference/protocols/) and the [REST API](/docs/reference/rest-api/).
+SENTIENT IIoT uses widely supported open device protocols and a documented REST API, so existing devices, gateways and client libraries for that API work with it unchanged. See the [device APIs](/docs/reference/protocols/) and the [REST API](/docs/reference/rest-api/).
 
 ## Related
 

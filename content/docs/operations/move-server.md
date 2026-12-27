@@ -1,21 +1,21 @@
 +++
 title = "Move to a new server"
-description = "Move a SENTIENT installation, its data and its licence to new hardware."
+description = "Move a SENTIENT IIoT installation, its data and its licence to new hardware."
 weight = 16
 
 [extra]
 status = "checked"
 checked = "4.3.0.57"
 +++
-Moving SENTIENT means four things: release the licence on the old machine, copy the data, install the same SENTIENT version on the new machine, and point devices and gateways to the new address.
+Moving SENTIENT IIoT means four things: release the licence on the old machine, copy the data, install the same SENTIENT IIoT version on the new machine, and point devices and gateways to the new address.
 
 ## 1. Plan the downtime
 
-Devices and gateways cannot deliver data while you move, unless they buffer it. SENTIENT Gateway buffers data while SENTIENT is unreachable, and sends it later. Pick a quiet time and tell users.
+Devices and gateways cannot deliver data while you move, unless they buffer it. SENTIENT Gateway buffers data while SENTIENT IIoT is unreachable, and sends it later. Pick a quiet time and tell users.
 
 ## 2. Back up the old server
 
-Make a complete backup: the database, ClickHouse if you use it, and the data folder with `secrets.key`. See [Back up and restore](/docs/operations/backup-restore/). Stop SENTIENT after the backup so that no new data is written that the backup doesn't have.
+Make a complete backup: the database, ClickHouse if you use it, and the data folder with `secrets.key`. See [Back up and restore](/docs/operations/backup-restore/). Stop SENTIENT IIoT after the backup so that no new data is written that the backup doesn't have.
 
 ## 3. Release the licence
 

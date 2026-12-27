@@ -49,11 +49,11 @@ A **finding** names a fault (unbalance, misalignment, looseness, a bearing defec
 
 ## Alarms
 
-SENTIENT diagnoses each machine when a new spectrum or new readings arrive, at most every `MACHINE_HEALTH_INTERVAL_SECS` seconds (default 300). Findings at or above `MACHINE_HEALTH_ALARM_MIN_RISK` (default medium) raise [alarms](/docs/user-guide/alarms/) named `Asset health: <finding>`, which clear by themselves when the finding goes away. The solution adds a notification rule for major and critical findings.
+SENTIENT IIoT diagnoses each machine when a new spectrum or new readings arrive, at most every `MACHINE_HEALTH_INTERVAL_SECS` seconds (default 300). Findings at or above `MACHINE_HEALTH_ALARM_MIN_RISK` (default medium) raise [alarms](/docs/user-guide/alarms/) named `Asset health: <finding>`, which clear by themselves when the finding goes away. The solution adds a notification rule for major and critical findings.
 
 ## Remaining life
 
-Remaining life estimates when a reading will reach its warning and critical limits if it keeps the trend of the last 30 days. SENTIENT fits a straight line and an exponential curve and keeps the better one; readings while the machine stands are left out.
+Remaining life estimates when a reading will reach its warning and critical limits if it keeps the trend of the last 30 days. SENTIENT IIoT fits a straight line and an exponential curve and keeps the better one; readings while the machine stands are left out.
 
 - **Confidence** falls with scatter, few readings, a short history and a long look-ahead. Treat a low-confidence estimate as a hint, not a date.
 - **Insufficient data**: fewer than 10 readings or less than a day of history.
@@ -75,11 +75,11 @@ The **sound player** lists the clips with their level and spectrogram. **Mark as
 
 ## Pumps
 
-For pumps, SENTIENT also works out the energy figures from flow, head (or suction and discharge pressure) and electrical power: hydraulic power, wire-to-water efficiency against the datasheet curve, kWh per m³, flow as a share of the best efficiency point, and the daily cost of the efficiency lost. It raises findings for running far from the best efficiency point, low efficiency, more energy than the baseline, and running below the curve (worn impeller, low speed, air in the pump). Set the keys and the datasheet on the machine's **Pump** tab.
+For pumps, SENTIENT IIoT also works out the energy figures from flow, head (or suction and discharge pressure) and electrical power: hydraulic power, wire-to-water efficiency against the datasheet curve, kWh per m³, flow as a share of the best efficiency point, and the daily cost of the efficiency lost. It raises findings for running far from the best efficiency point, low efficiency, more energy than the baseline, and running below the curve (worn impeller, low speed, air in the pump). Set the keys and the datasheet on the machine's **Pump** tab.
 
 ## Ask the AI assistant
 
-The [AI assistant](/docs/ai/assistant/) answers questions about machine health with your data, for example *Which machines got worse this week?*, *Why is Cooling water pump 2 orange?* or *Draft a work order for Pump 3*. It shows a work order draft first and creates it only after you agree. It sees exactly what you can see in SENTIENT.
+The [AI assistant](/docs/ai/assistant/) answers questions about machine health with your data, for example *Which machines got worse this week?*, *Why is Cooling water pump 2 orange?* or *Draft a work order for Pump 3*. It shows a work order draft first and creates it only after you agree. It sees exactly what you can see in SENTIENT IIoT.
 
 ## In this section
 

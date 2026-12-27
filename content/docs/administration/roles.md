@@ -37,7 +37,7 @@ Click **+** › **Add role** and set:
 - **Permissions**: click **Add**, pick a **Resource** (or **All**) and its **Operations**: **All**, **Create**, **Read**, **Write**, **Delete**, **Read Attributes**, **Write Attributes**, **Read Telemetry**, **Write Telemetry**, **Read Credentials**, **Write Credentials**, **RPC Call**, **Add to Group**, **Remove from Group**, **Change owner**, **Claim devices**, **Share Group**, **Assign to Customer**, **Unassign from Customer**, **Execute** and **Impersonate**.
 - **Restrictions (Deny Rules)**: operations the role must never allow, even where a permission grants them. For example, permissions **All** › **All** with the restriction **Device** › **Delete** gives full rights except deleting devices.
 
-Resources include the usual entities, and SENTIENT's own: **Calculated Fields**, **Notifications**, **Notification Rules**, **Scheduler Events**, **Report Templates**, **Recipes** and **Recipe Data**.
+Resources include the usual entities, and SENTIENT IIoT's own: **Calculated Fields**, **Notifications**, **Notification Rules**, **Scheduler Events**, **Report Templates**, **Recipes** and **Recipe Data**.
 
 ## Give a role to users
 

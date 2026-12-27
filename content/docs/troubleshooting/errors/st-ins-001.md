@@ -1,6 +1,6 @@
 +++
 title = "ST-INS-001 Port already in use"
-description = "Another program already listens on a port SENTIENT needs."
+description = "Another program already listens on a port SENTIENT IIoT needs."
 weight = 21
 
 [extra]
@@ -16,7 +16,7 @@ error_id = "ST-INS-001"
 
 ## Why it happens
 
-Another program, or an earlier SENTIENT, already listens on the port. Common holders are another web server on 8080 and an earlier PostgreSQL on 5432.
+Another program, or an earlier SENTIENT IIoT, already listens on the port. Common holders are another web server on 8080 and an earlier PostgreSQL on 5432.
 
 ## Fix it
 

@@ -25,12 +25,6 @@ toc:
     path: /docs/iot-gateway/key-sheets/
   - title: Write values to devices
     path: /docs/iot-gateway/rpc-write/
-  - title: Remote configuration
-    path: /docs/iot-gateway/guides/how-to-enable-remote-configuration/
-  - title: Remote logging
-    path: /docs/iot-gateway/guides/how-to-enable-remote-logging/
-  - title: Remote shell
-    path: /docs/iot-gateway/guides/how-to-enable-remote-shell/
 - title: Connectors
   section:
   - title: BACnet
@@ -85,30 +79,15 @@ toc:
     path: /docs/iot-gateway/config/xmpp/
 - title: Features
   section:
-  - title: Features overview
-    path: /docs/iot-gateway/features/
   - title: Report strategies
     path: /docs/iot-gateway/features-overview/report-strategy/
   - title: Provisioning
     path: /docs/iot-gateway/features-overview/provisioning/
-  - title: Service RPC methods
+  - title: Service methods
     path: /docs/iot-gateway/guides/how-to-use-gateway-rpc-methods/
-  - title: GET/SET RPC methods
-    path: /docs/iot-gateway/guides/how-to-use-get-set-rpc-methods/
-  - title: Device renaming and removal
+  - title: Renamed and removed devices
     path: /docs/iot-gateway/how-device-removing-renaming-works/
-- title: Guides
+- title: Help
   section:
-  - title: Connect a Modbus device
-    path: /docs/iot-gateway/guides/how-to-connect-modbus-device/
-  - title: RPC with the Modbus connector
-    path: /docs/iot-gateway/guides/how-to-use-rpc-modbus-connector/
-  - title: Connect an OPC UA device
-    path: /docs/iot-gateway/guides/how-to-connect-opc-ua-device-to-sentient-ce/
-  - title: Connect an OPC UA server
-    path: /docs/iot-gateway/guides/how-to-connect-opcua-server/
-  - title: Gateway errors
-    path: /docs/troubleshooting/gateway-errors/
-    planned: true
   - title: Get support
     path: /docs/iot-gateway/help/

@@ -1,45 +1,27 @@
 +++
-title = "Device Renaming/Removing Handling"
-description = "Device Renaming/Removing Handling"
+title = "Renamed and removed devices"
+description = "What happens when you rename or delete a device that a gateway reports."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/iot-gateway/how-device-removing-renaming-works.md"
+status = "checked"
+checked = "gateway 4.21.0"
 +++
-If devices were provisioned using gateway API and later on the user with admin permissions renames or removes the device entity on SENTIENT, the gateway will receive a notification about the change.  
+A connector creates its devices in SENTIENT IIoT under the name from its configuration. Later you may want another name, or you may delete a device.
 
-This is mission critical for the gateway to keep up with actual device entity state.  
+## Rename a device
 
-Before certain improvements, there might be cases when the gateway knew nothing about deleting or renaming of the device entity, so the physical device would sent data to non-existing endpoint.  
+Rename it in SENTIENT IIoT, on the device's page. The gateway is told and remembers the new name. From then on:
 
-The platform resolves the issue using Persistent RPC to avoid above data loss scenarios. Below you may find more info on implementation of the solution.
+- the values keep coming to the same device, under its new name;
+- its history, alarms and dashboards stay as they are;
+- methods called on the device still reach the right machine.
 
-1. Device renaming scenario    
-    Gateway uses a device entity name to report telemetry from connected devices. If the entity name was changed on SENTIENT UI, end-user could encounter the re-provisioning of the device entity (by the gateway) with an old name. With to-gateway notification about renaming this is no more the case.  
+The name in the connector configuration does not have to be changed. The gateway keeps the link between the two names, also across a restart.
 
+## Delete a device
 
-2. Device removing scenario  
-    Deleting of the device entity on SENTIENT UI caused a data loss as the gateway itself could not and cannot resolve the erasure properly. With "removed" notification sent to the gateway the latter initiates a new connect message on behalf of physical device, so the one is safe from data loss.  
+When you delete a device in SENTIENT IIoT, the gateway is told and forgets it. If the connector still reads the machine, the device is created again with the next values, empty. So to remove a machine for good, first take it out of the connector, then delete the device.
 
-RPC data examples to the gateway device:  
+## A device that is silent
 
-- Device renaming RPC:  
-
-    ```json
-    {
-      "method": "gateway_device_renamed",
-      "params": {"Old device name": "New device name"}
-    }
-    ```
-
-- Device removal RPC:  
-
-    ```json
-    {
-      "method": "gateway_device_deleted",
-      "params": "Removed device name"
-    }
-    ```
-
-**SENTIENT sets 1 day as a timeout for RPC.**
+A machine that is switched off is not deleted. With **Checking device activity** in the [general configuration](/docs/iot-gateway/configuration/), a device that sends nothing for the set time is shown as disconnected, and as connected again with its next value.

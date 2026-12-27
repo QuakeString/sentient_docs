@@ -50,7 +50,7 @@ Raise the log level with the `RUST_LOG` setting, for example `RUST_LOG=debug`. R
 | Docker | `docker logs --since 2h <gateway container>` |
 | Windows | The gateway's admin UI shows its log. |
 
-Gateways can also send their log to SENTIENT. See [Remote logging](/docs/iot-gateway/guides/how-to-enable-remote-logging/).
+Gateways can also send their log to SENTIENT. See [General configuration](/docs/iot-gateway/configuration/#logs).
 
 ## Web browser
 

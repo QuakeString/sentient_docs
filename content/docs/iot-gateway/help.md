@@ -1,32 +1,22 @@
 +++
-title = "Get Support"
-description = "Gateway help links"
+title = "Get support"
+description = "Where to get help with SENTIENT Gateway and what to send along."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/iot-gateway/help.md"
+status = "checked"
+checked = "gateway 4.21.0"
 +++
-If you have any questions or run into issues, the Gateway team is here to help. You can reach out through our community
-channels — including Discord and GitHub.
+## Look first
 
-<div class="doc-features row mt-4">
-    <div class="col-12 col-sm-6 col-lg col-xxl-6 col-4xl mb-4">
-        <a class="feature-card" target="_blank" href="https://discord.com/invite/mJxDjAM3PF">
-            <img class="feature-logo" style="filter: unset" src="/images/gateway/discord-logo.svg" alt="Discord logo">
-            <div class="feature-title">Discord Community</div>
-            <div class="feature-text">
-                Ask questions and get quick tips from other users and contributors.
-            </div>
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg col-xxl-6 col-4xl mb-4">
-        <a class="feature-card" target="_blank" href="https://github.com/sentient/sentient-gateway/issues">
-            <img class="feature-logo" style="filter: unset" src="/images/mqtt-broker/github-logo.svg" alt="Github logo">
-            <div class="feature-title">Github Issues</div>
-            <div class="feature-text">
-                Found a bug or have a question? Open an issue on our GitHub repo.
-            </div>
-        </a>
-    </div>
-</div>
+- The **logs** on the gateway's page in SENTIENT IIoT. Set the **Logging level** of the connector to DEBUG, try again, and read the lines of that connector.
+- The "When something is wrong" table on the page of your [connector](/docs/iot-gateway/#connectors).
+- The [local web page](/docs/iot-gateway/admin-ui/) of a gateway that does not reach the server.
+
+## Ask us
+
+Write to [support@invenia.in](mailto:support@invenia.in). Please send:
+
+- the version of the gateway and of SENTIENT IIoT;
+- the type of connector and the make and model of the machine;
+- the log lines from the time of the fault;
+- the configuration of the connector, without passwords and tokens.

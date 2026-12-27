@@ -1,545 +1,83 @@
 +++
-title = "SNMP Connector Configuration"
-description = "SNMP monitoring support for SENTIENT IoT Gateway"
+title = "SNMP connector"
+description = "Poll network devices, UPS units and other SNMP agents with SENTIENT Gateway, and receive their traps and informs."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/iot-gateway/config/snmp.md"
+status = "checked"
+checked = "gateway 4.21.0"
 +++
-This guide will help you to get familiar with SNMP Connector configuration for SENTIENT IoT Gateway.  
-Use [general configuration guide](/docs/iot-gateway/configuration/) to enable this Connector.  
-The purpose of this Connector is to get data from SNMP manager objects and write some data to them.  
+The **SNMP** connector reads devices that have an SNMP agent: switches, routers, UPS units, printers, power distribution units and many sensors. It polls values by their OID, writes values, and receives the traps and informs the devices send by themselves. SNMP v1, v2c and v3 are supported.
 
-This connector is useful when you have SNMP manager in your network and you would like to push the data to the SENTIENT.    
+## Add the connector
 
-We will describe connector configuration file below.  
+1. In SENTIENT IIoT, open the gateway and click **Connectors configuration**.
+2. Add a connector, choose **SNMP** as type and give it a name, then click **Add**.
 
-## Connector configuration: snmp.json
+## Add a device
 
-Connector configuration is a JSON file that contains information about SNMP managers and how to process the data.  
-Let's review the format of the configuration file using the example below.    
+Under **SNMP Devices**, click **Add device**.
 
-<b>Example of SNMP Connector config file.</b>
+| Setting | Meaning |
+|---|---|
+| **Device Name**, **Device profile** | Name and device profile in SENTIENT IIoT |
+| **IP address / host**, **Port** | Address of the agent. The port is 161 by default |
+| **SNMP version** | v2c by default. v3 uses a user instead of a community string |
+| **Community** | For v1 and v2c, `public` by default. A key can use its own |
 
-Example listed below will connect to a manager on **snmp.live.gambitcommunications.com**.  
-Then, connector will try to read the data from objects using configuration from attributes, and telemetry section. See more info in a description below.  
+For v3, under **SNMPv3 security (USM)**:
 
+| Setting | Meaning |
+|---|---|
+| **Security name** | The user set up on the agent |
+| **Security level** | noAuthNoPriv: no authentication. authNoPriv: authenticated. authPriv: authenticated and encrypted |
+| **Authentication protocol**, **Authentication key** | As set on the agent |
+| **Privacy protocol**, **Privacy key** | As set on the agent, for authPriv |
+| **Context name**, **Engine ID** | Leave empty for the default context and to read the engine ID from the agent |
 
-<table class="includecode"><tr><td>
-```conf
-{
-  "devices": [
-    {
-      "deviceName": "SNMP router",
-      "deviceType": "snmp",
-      "ip": "snmp.live.gambitcommunications.com",
-      "port": 161,
-      "pollPeriod": 5000,
-      "community": "public",
-      "attributes": [
-        {
-          "key": "ReceivedFromGet",
-          "method": "get",
-          "oid": "1.3.6.1.2.1.1.1.0",
-          "timeout": 6
-        },
-        {
-          "key": "ReceivedFromMultiGet",
-          "method": "multiget",
-          "oid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.1.2.1.1.2.0"
-          ],
-          "timeout": 6
-        },
-        {
-          "key": "ReceivedFromGetNext",
-          "method": "getnext",
-          "oid": "1.3.6.1.2.1.1.1.0",
-          "timeout": 6
-        },
-        {
-          "key": "ReceivedFromMultiWalk",
-          "method": "multiwalk",
-          "oid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.0.1.2.1"
-          ]
-        },
-        {
-          "key": "ReceivedFromBulkWalk",
-          "method": "bulkwalk",
-          "oid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.1.2.1.1.2.0"
-          ]
-        },
-        {
-          "key": "ReceivedFromBulkGet",
-          "method": "bulkget",
-          "scalarOid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.1.2.1.1.2.0"
-          ],
-          "repeatingOid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.1.2.1.1.2.0"
-          ],
-          "maxListSize": 10
-        }
-      ],
-      "telemetry": [
-        {
-          "key": "ReceivedFromWalk",
-          "community": "private",
-          "method": "walk",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "key": "ReceivedFromTable",
-          "method": "table",
-          "oid": "1.3.6.1.2.1.1"
-        }
-      ],
-      "attributeUpdateRequests": [
-        {
-          "attributeFilter": "dataToSet",
-          "method": "set",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "attributeFilter": "dataToMultiSet",
-          "method": "multiset",
-          "mappings": {
-            "1.2.3": "10",
-            "2.3.4": "${attribute}"
-          }
-        }
-      ],
-      "serverSideRpcRequests": [
-        {
-          "requestFilter": "setData",
-          "method": "set",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "requestFilter": "multiSetData",
-          "method": "multiset"
-        },
-        {
-          "requestFilter": "getData",
-          "method": "get",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "requestFilter": "runBulkWalk",
-          "method": "bulkwalk",
-          "oid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.1.2.1.1.2.0"
-          ]
-        }
-      ]
-    },
-    {
-      "deviceName": "SNMP router",
-      "deviceType": "snmp",
-      "ip": "127.0.0.1",
-      "pollPeriod": 5000,
-      "community": "public",
-      "converter": "CustomSNMPConverter",
-      "attributes": [
-        {
-          "key": "ReceivedFromGetWithCustomConverter",
-          "method": "get",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        }
-      ],
-      "telemetry": [
-        {
-          "key": "ReceivedFromTableWithCustomConverter",
-          "method": "table",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        }
-      ]
-    }
-  ]
-}
-```
+Under **Advanced connection settings**: **Timeout (s)** (6 by default), **Poll Period (ms)**, **Connect Attempts** and **Wait After Failed (ms)**.
 
+## Values
 
-</td></tr></table>
+A device has lists for time series, attributes, attribute updates, RPC requests and notifications. Each key has a name, a **Method** and what the method addresses.
 
+| Method | Reads or writes |
+|---|---|
+| `get`, `getnext` | One **OID**, for example `1.3.6.1.2.1.1.1.0` |
+| `walk`, `table` | Everything under one OID |
+| `multiget`, `multiwalk`, `bulkwalk` | A list of **OIDs** |
+| `bulkget` | **Scalar OIDs** read once, and **Repeating OIDs** read up to **Max list size** times |
+| `set` | Writes one OID. **Value Type** chooses the type; text when left on default |
+| `multiset` | Writes several OIDs. **Mappings** give OID and value; `${attribute}` or `${name}` takes the value from the request |
 
-### General section
+The bulk methods need v2c or v3.
 
-The general section of the configuration contains *"devices"* list. Every item will be processed as a separate device.
-Main configuration for the device item should contain the following parameters:  
+A key can have its own **Community** and **Timeout (s)**.
 
-| **Parameter** | **Default value**                       | **Description**                               |
-|:-|:-|-
-| deviceName    | **SNMP router**                         | Device name in SENTIENT.                   |
-| deviceType    | **snmp**                                | Device type in SENTIENT.                   |
-| ip            | **snmp.live.gambitcommunications.com**  | Ip or hostname of SNMP manager.               |
-| port          | **161**                                 | SNMP port.                                    |
-| pollPeriod    | **5000**                                | Period for data checking.                     |
-| community     | **public**                              | Type of community **public** or **private**.  |
-|---
+## Traps and informs
 
-#### Attributes section
+On the **Trap receiver** tab, switch on **Receive traps and informs**.
 
-This configuration section contains an array of objects with configuration for data processing. Objects configured here will be processed as device attributes.  
-By default, the gateway uses an uplink converter to send received data from SNMP manager to SENTIENT, but it is also possible to use a custom converter.  
+| Setting | Meaning |
+|---|---|
+| **Listen address** | `0.0.0.0` is every interface |
+| **Listen port** | UDP 162 by default. In Docker, publish it as UDP (`162:162/udp`) |
+| **Accepted communities** | Separated by commas. Empty accepts any |
+| **SNMPv3 engine ID** | Only for an agent that is set up with a fixed receiver engine |
 
-**Note**: Some configuration parameters in the configuration objects depend on the method being used. You can read more about specific configuration parameters for methods [here](#supported-methods-and-their-configuration)
+Then say per device what to keep. Under its notifications, a key has a **Trap OID** (the name of the notification, for example `1.3.6.1.6.3.1.1.5.3` for link down; a prefix takes everything under it; empty takes all) and the **OID** of the value to publish (empty publishes all values as one object). **Publish as** chooses time series or attribute.
 
-General configuration parameters are:
+A notification is matched to its device by the address it comes from. Informs are acknowledged.
 
-| **Parameter**     | **Default value**              | **Description**                                                                                         |
-|:-|:-------------------------------|-
-| key               | **ReceivedFromGet**            | Attribute key in device on SENTIENT.                                                                 |
-| method            | **get**                        | Method for data processing. Supported methods are [here](#supported-methods-and-their-configuration).   |
-| oid               | **1.3.6.1.2.1.1.1.0**          | Manager object identifier.                                                                              |
-|---
+## When something is wrong
 
-Configuration section item example:  
+| What you see | What to do |
+|---|---|
+| No answer | Check address, version and community. Many agents answer only to listed addresses |
+| v3 fails | User, protocols and keys must be the same as on the agent |
+| No traps | The receiver is off, the port is not published, or the device does not send to the gateway's address |
+| A bulk method fails | The device is on v1. Use v2c or v3 |
 
-```json
-    {
-      "key": "ReceivedFromGet",
-      "method": "get",
-      "oid": "1.3.6.1.2.1.1.1.0"
-    }
-```
+## Related
 
-#### Telemetry section
-
-This configuration section contains an array of objects with configuration for data processing. Objects configured here will be processed as device telemetry.  
-By default, the gateway uses an uplink converter to send received data from SNMP manager to SENTIENT, but it is also possible to use a custom converter.  
-
-**Note**: Some configuration parameters in configuration objects depend on used method. You can read more about specific configuration parameters for methods [here](#supported-methods-and-their-configuration)
-
-General configuration parameters are:
-
-| **Parameter**     | **Default value**             | **Description**                                                                                         |
-|:-|:------------------------------|---------------------------------------------------------------------------------------------------------
-| key               | **ReceivedFromTable**         | Telemetry key in device on SENTIENT.                                                                 |
-| method            | **table**                     | Method for data processing. Supported methods are [here](#supported-methods-and-their-configuration).   |
-| oid               | **1.3.6.1.2.1.1**             | Manager object identifier.                                                                              |
-|---
-
-Configuration section item example:  
-
-```json
-    {
-      "key": "ReceivedFromTable",
-      "method": "table",
-      "oid": "1.3.6.1.2.1.1"
-    }
-```
-
-#### Attribute update requests section
-
-Configurations in this section are optional.  
-SENTIENT allows the provision of device attributes and fetches some of them from the device application.
-You can treat this as a remote configuration for devices. Your devices are able to request shared attributes from SENTIENT.
-See [user guide](/docs/user-guide/attributes/) for more details.
-
-The "**attributeUpdateRequests**" configuration allows configuring the format of the corresponding attribute request and response messages. 
-
-| **Parameter**                 | **Default value**                                     | **Description**                                                                                       |
-|:-|:-|-
-| attributeFilter               | **dataToSet**                                         | Shared attribute name.                                                                                |
-| method                        | **set**                                               | Method for data processing. Supported methods are [here](#supported-methods-and-their-configuration). |
-| oid                           | **1.3.6.1.2.1.1**                                     | Manager object identifier.                                                                            |
-|---
-
-The **attributeUpdates** section will look like:
-
-```json
-      "attributeUpdateRequests": [
-        {
-          "attributeFilter": "dataToSet",
-          "method": "set",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "attributeFilter": "dataToMultiSet",
-          "method": "multiset",
-          "mappings": {
-            "1.2.3": "10",
-            "2.3.4": "${attribute}"
-          }
-        }
-      ]
-
-```
-
-**Note**: In this section **"${attribute}"** in value parameter will be replaced by shared attribute value.  
-
-#### Server side RPC section
-
-SENTIENT allows sending [RPC commands](/docs/user-guide/rpc/) to the device connected to SENTIENT directly or via Gateway.
- 
-Configuration, provided in this section is used for sending RPC requests from SENTIENT to the device through the gateway.
-
-
-<div class="st-callout info">
-
-
-**There are 2 types of the RPC calls:**  
-1. With reply, after sending request the gateway will wait for a response and send it to SENTIENT.
-2. With no reply, after sending request the gateway will not wait for a response.
-
-Examples for both methods are provided below.
-
-
-</div>
-
-
-```json
-  "serverSideRpcRequests": [
-        {
-          "requestFilter": "setData",
-          "method": "set",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "requestFilter": "multiSetData",
-          "method": "multiset"
-        },
-        {
-          "requestFilter": "getData",
-          "method": "get",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        },
-        {
-          "requestFilter": "runBulkWalk",
-          "method": "bulkwalk",
-          "oid": [
-            "1.3.6.1.2.1.1.1.0",
-            "1.3.6.1.2.1.1.2.0"
-          ]
-        }
-      ]
-    },
-    {
-      "deviceName": "SNMP router",
-      "deviceType": "snmp",
-      "ip": "127.0.0.1",
-      "pollPeriod": 5000,
-      "community": "public",
-      "converter": "CustomSNMPConverter",
-      "attributes": [
-        {
-          "key": "ReceivedFromGetWithCustomConverter",
-          "method": "get",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        }
-      ],
-      "telemetry": [
-        {
-          "key": "ReceivedFromTableWithCustomConverter",
-          "method": "table",
-          "oid": "1.3.6.1.2.1.1.1.0"
-        }
-      ]
-    }
-  ]
-}
-```
-
-
-### Supported methods and their configuration  
-
-Supported methods are:  
-
- - **get**
-
-   Specific configuration parameters:  <br>  
-   **oid** - Array of object identifiers. 
-
-   **method** - Method name. 
-
-   **timeout** - Request timeout in seconds.
-   
-   Configuration example:
-   ```json
-    {
-      "key": "ReceivedFromGet",
-      "method": "get",
-      "oid": "1.3.6.1.2.1.1.1.0",
-      "timeout": 6
-    }
-    ```
-
- - **multiget**
- 
-   Specific configuration parameters:  <br>  
-   **oid** - Array of object identifiers.  
-
-   **timeout** - Request timeout in seconds.  
-
-   **method** - Method name.
-   
-   Configuration example:  
-   ```json
-    {
-      "key": "ReceivedFromMultiGet",
-      "method": "multiget",
-      "oid": [
-        "1.3.6.1.2.1.1.1.0",
-        "1.3.6.1.2.1.1.2.0"
-      ],
-      "timeout": 6
-    }
-    ```
-   
- - **getnext**
- 
-   Specific configuration parameters: <br>  
-   **oid** - Array of object identifiers. 
-
-   **timeout** - Request timeout in seconds.    
-
-   **method** - Method name.
-   
-   Configuration example:  
-   ```json
-    {
-      "key": "ReceivedFromGetNext",
-      "method": "getnext",
-      "oid": "1.3.6.1.2.1.1.1.0",
-      "timeout": 6
-    }
-   ```
-
- - **multiwalk**
- 
-   Specific configuration parameters:  <br>  
-   **oid** - Array of object identifiers.
-
-   **method** - Method name.
-   
-   Configuration example:  
-   ```json
-    {
-      "key": "ReceivedFromMultiWalk",
-      "method": "multiwalk",
-      "oid": [
-        "1.3.6.1.2.1.1.1.0",
-        "1.3.6.0.1.2.1"
-      ]
-    }
-   ```
-   
- - **bulkwalk**
- 
-   Specific configuration parameters:  <br>  
-   **oid** - Array of object identifiers.
-
-   **method** - Method name.
-   
-   Configuration example:  
-   ```json
-    {
-      "key": "ReceivedFromBulkWalk",
-      "method": "bulkwalk",
-      "oid": [
-        "1.3.6.1.2.1.1.1.0",
-        "1.3.6.1.2.1.1.2.0"
-      ]
-    }
-   ```
- - **bulkget**
- 
-   Specific configuration parameters:  <br>  
-   **scalardOid** - Array of non-repeaters object identifiers.
-
-   **repeatingOid** - Array of max-repetitions object identifiers.   
-
-   **maxListSize** - Maximum size of the returning list.  
-   
-   Configuration example:
-   ```json
-    {
-      "key": "ReceivedFromBulkGet",
-      "method": "bulkget",
-      "scalarOid": [
-        "1.3.6.1.2.1.1.1.0",
-        "1.3.6.1.2.1.1.2.0"
-      ],
-      "repeatingOid": [
-        "1.3.6.1.2.1.1.1.0",
-        "1.3.6.1.2.1.1.2.0"
-      ],
-      "maxListSize": 10
-    }
-   ```
- - **walk**
- 
-   Specific configuration parameters:  <br>  
-   **community** - Manager object community type.    
-   
-   Configuration example:
-   ```json
-    {
-      "key": "ReceivedFromWalk",
-      "community": "private",
-      "method": "walk",
-      "oid": "1.3.6.1.2.1.1.1.0"
-    }
-   ```
-   
- - **table**
-    
-   Configuration example:
-   ```json
-    {
-      "key": "ReceivedFromTable",
-      "method": "table",
-      "oid": "1.3.6.1.2.1.1"
-    }
-   ```
-      
- - **set**
-    This method is used to write data into single object by it's identifier.
-    
-    Configuration example:
-    ```json
-    {
-      "attributeFilter": "dataToSet",
-      "method": "set",
-      "oid": "1.3.6.1.2.1.1.1.0"
-    }
-    ```
- 
- - **multiset**
-    This method is used to write data into multiple objects by their identifiers.
- 
-   Specific configuration parameters:  
-   **mapping** - Contains pair of **object identifier** and **value**.    
- 
-   Configuration example:
-   ```json
-   {
-     "attributeFilter": "dataToMultiSet",
-     "method": "multiset",
-     "mappings": {
-       "1.2.3": "10",
-       "2.3.4": "${attribute}"
-     }
-   }
-   ```
-
-
-## Next steps
-
-Explore guides related to main SENTIENT features:
-
- - [Data Visualization](/docs/user-guide/dashboards/) - how to visualize collected data.
- - [Device attributes](/docs/user-guide/attributes/) - how to use device attributes.
- - [Telemetry data collection](/docs/user-guide/telemetry/) - how to collect telemetry data.
- - [Using RPC capabilities](/docs/user-guide/rpc/) - how to send commands to/from devices.
- - [Rule Engine](/docs/user-guide/rule-engine-2-0/overview/) - how to use rule engine to analyze data from devices.
+- [All connectors](/docs/iot-gateway/#connectors)
+- [Write values to devices](/docs/iot-gateway/rpc-write/)

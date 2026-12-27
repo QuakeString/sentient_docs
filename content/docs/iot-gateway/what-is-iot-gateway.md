@@ -1,91 +1,47 @@
 +++
-title = "What is SENTIENT IoT Gateway?"
-description = "Features and advantages of SENTIENT IoT Gateway"
+title = "What is SENTIENT Gateway?"
+description = "What SENTIENT Gateway does, where it runs and how it keeps data when the network fails."
+aliases = ["/docs/iot-gateway/features/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/iot-gateway/what-is-iot-gateway.md"
+status = "checked"
+checked = "gateway 4.21.0"
 +++
-The SENTIENT **IoT Gateway** is an open-source solution that allows you to integrate devices connected to legacy and third-party systems with SENTIENT.  
+Machines do not speak the language of a server. A PLC speaks S7 or EtherNet/IP, a meter speaks Modbus, a building controller speaks BACnet. **SENTIENT Gateway** stands between them and SENTIENT IIoT.
 
-SENTIENT is an open-source IoT platform for data collection, processing, visualization, and device management. See [**What is SENTIENT?**](/docs/getting-started-guides/what-is-sentient/) if you are new platform user.
+## What it does
 
-{{ diagram(name="gateway-overview") }}
+- **Reads** values from machines over their own protocol, at the interval you set.
+- **Sends** them to SENTIENT IIoT, where each machine is a device with telemetry and attributes.
+- **Writes** set points and commands from a dashboard or a rule back to the machine.
+- **Keeps** the values when the connection to the server fails, and sends them when it is back. The values keep their original time.
+- **Reports** its own state: version, connectors, errors, statistics.
 
-## Gateway features
+## Where it runs
 
-The SENTIENT IoT Gateway provides the following features:
+On a small computer in the same network as the machines: an industrial PC, a panel PC, or the server itself. It runs in Docker, or as a program on [Windows](/docs/iot-gateway/install-windows/) or [Linux](/docs/iot-gateway/install-linux/).
 
- - [**MQTT** connector](/docs/iot-gateway/config/mqtt/) to control, configure and collect data from IoT devices that are connected to external MQTT brokers using existing protocols.
- - [**OPC-UA** connector](/docs/iot-gateway/config/opc-ua/) to collect data from IoT devices that are connected to OPC-UA servers.
- - [**Modbus** connector](/docs/iot-gateway/config/modbus/) to collect data from IoT devices that are connected through Modbus protocol.
- - [**BLE** connector](/docs/iot-gateway/config/ble/) to collect data from IoT devices that are connected using Bluetooth Low Energy.
- - [**Request** connector](/docs/iot-gateway/config/request/) to collect data from IoT devices that have HTTP(S) API endpoints.
- - [**CAN** connector](/docs/iot-gateway/config/can/) to collect data from IoT devices that are connected through CAN protocol.
- - [**BACnet** connector](/docs/iot-gateway/config/bacnet/) to collect data from IoT devices that are connected through BACnet protocol.
- - [**ODBC** connector](/docs/iot-gateway/config/odbc/) to collect data from ODBC databases.
- - [**REST** connector](/docs/iot-gateway/config/rest/) to create endpoints and collect data from incoming HTTP requests.
- - [**SNMP** connector](/docs/iot-gateway/config/snmp/) to collect data from SNMP managers.
- - [**FTP** connector](/docs/iot-gateway/config/ftp/) to collect data from FTP server.
- - [**Socket** connector](/docs/iot-gateway/config/socket/) to collect data from IoT devices that are connected through TCP/UDP protocol.
- - [**XMPP** connector](/docs/iot-gateway/config/xmpp/) to collect data from IoT devices that are connected through XMPP protocol.
- - [**OCPP** connector](/docs/iot-gateway/config/ocpp/) to communicate between Charge Point and Central System.
- - [**KNX** connector](/docs/iot-gateway/config/knx/) to collect data from IoT devices that are connected through KNX protocol.
- - [**Custom** connector](/docs/iot-gateway/custom/) to collect data from IoT devices that are connected by different protocols. (You can create your own connector for the required protocol).
- - **Persistence** of collected data to guarantee data delivery in case of network or hardware failures.
- - **Automatic reconnect** to the SENTIENT cluster.
- - Simple yet powerful **mapping** of incoming data and messages **to unified format**.
+The gateway opens the connection to SENTIENT IIoT, not the other way round. So it works behind a router or a firewall, without an open port at the site.
 
+## How you work with it
 
-## Architecture
+Everything is set up in SENTIENT IIoT, on the page of the gateway:
 
-The IoT Gateway is a software component that is designed to run on a Linux based microcomputers that support **Python 3.7+**.
-The main components of SENTIENT IoT Gateway are listed below.
+| Part | Use |
+|---|---|
+| **Connectors configuration** | Add a connector per protocol, with its devices and keys |
+| **General configuration** | Storage, logs, statistics, remote shell |
+| Logs | The messages of the gateway and of each connector |
+| Statistics | Messages sent, values stored, memory and processor use |
+| **Launch command** | The file and the command that start this gateway |
 
-**Connector**
+The gateway takes over a change a few seconds after you save it. It also keeps a copy of its configuration, so it starts and reads the machines when the server cannot be reached.
 
-The purpose of this component is to connect to external system (e.g. MQTT broker or OPC-UA server) or directly to devices (e.g. Modbus, BLE or CAN).
-Once connected, the connector either poll data from those systems or subscribe to updates. Poll vs subscribe depends on the protocol capabilities. 
-For example, we use subscription model for MQTT connectors and polling for Modbus and CAN. 
-The connector is also able to push updates to devices either directly or via external systems.
+## One gateway or several
 
-It is possible to define your own connector using the [customization guide](/docs/iot-gateway/custom/).
+One gateway can run many connectors and many devices. Use more than one gateway when machines are in separate networks, or in different buildings.
 
-**Converter**   
- 
-Converters are responsible for converting data from protocol specific format to/from SENTIENT format.
-Converters are invoked by Connectors. Converters are often specific to protocol supported by Connector.
-There are uplink and downlink converters. The uplink converter is used to convert data from specific protocol to SENTIENT format.
-The downlink converter is used to convert messages from SENTIENT to specific protocol format.
+## Related
 
-It is possible to define your own converter using the [customization guide](/docs/iot-gateway/custom/#step-4-define-converter-implementation/).
-
-**Event Storage**
-
-The Event Storage is used to temporary store the telemetry and other events produced by Connectors until they are delivered to SENTIENT.
-The Event Storage supports two implementations: in-memory queue and persistent file storage. 
-Both implementations make sure that your device data is eventually delivered in case of network outages.
-In-memory queue minimizes the IO operations but may lose messages in case of gateway process restart.  
-Persistent file storage survives the restart of the process but executes IO operations to the file system.
-
-**SENTIENT Client**
-
-The Gateway communicates to SENTIENT via MQTT protocol and uses API described [here](/docs/reference/gateway-mqtt-api/).
-SENTIENT Client is a separate thread that polls Event Storage and delivers messages once connection to SENTIENT is active.  
-SENTIENT Client supports monitoring of the connectivity, batching the events for performance improvement and many other features.
-
-**Gateway Service**
-
-The Gateway Service is responsible for bootstrapping the Connectors, Event Storage and SENTIENT Client. 
-This Service collects and periodically reports statistics to SENTIENT about incoming messages and connected devices.
-Gateway Service persists list of connected devices to be able to re-subscribe to device configuration updates in case of the restart of the gateway. 
-
-## Project Roadmap
-
-<p><a id="Products_IoTGateway_GRoadmap" href="/docs/iot-gateway/roadmap/" class="button gtm_button">Gateway Roadmap</a></p>
-
-## Next Steps
-
-<p><a id="Products_IoTGateway_GSGuide" href="/docs/iot-gateway/getting-started/" class="button gtm_button">Getting Started 
-Guide</a></p>
+- [Getting started](/docs/iot-gateway/getting-started/)
+- [All connectors](/docs/iot-gateway/#connectors)

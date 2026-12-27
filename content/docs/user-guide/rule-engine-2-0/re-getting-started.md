@@ -1,167 +1,71 @@
 +++
-title = "Getting Started with Rule Engine"
-description = "Getting Started with Rule Engine"
+title = "Your first rule chain"
+description = "Make a rule chain, link it to a device profile, send a value and watch it pass through the nodes."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/re-getting-started.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-## Hello-World example
+{{ video(n="5.3") }}
 
-Let&#39;s assume your device is using DHT22 sensor to collect and push temperature to the SENTIENT.
-DHT22 sensor can measure temperature from -40°C to +80°C.
+A rule chain decides what happens with every message of a device: save it, check it, change it, raise an alarm, tell another system. On this page you make a small one and watch a value pass through it.
 
-In this tutorial we will configure SENTIENT Rule Engine to store all temperature within -40 to 80°C range and log all other readings to the system log.
+## 1. Make a rule chain
 
-### Adding temperature validation node
+1. Open **Rule chains** and click **Add rule chain**. Name it `Oven line` and add it.
+2. Click the rule chain to open it. On the left is the list of nodes, in the middle the drawing with the **Input** node.
 
-In Sentient UI go to **Rule Chains** page and open **Root Rule Chain**.
+Do not change the **Root Rule Chain** for a test. It handles all devices that have no rule chain of their own.
 
+## 2. Add the nodes
 
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/initial-root-chain-ce.webp)
+1. From **Filter**, pull **message type switch** into the drawing. It sorts messages by what they are.
+2. From **Action**, pull **save time series** into the drawing.
+3. Pull a line from **Input** to the switch.
+4. Pull a line from the switch to **save time series**. A list of link labels opens: choose **Post telemetry**.
+5. Click the tick to save the rule chain.
 
+Now telemetry is saved, and nothing else happens. That is the smallest rule chain that is of use.
 
-Drag and Drop **Script Filter** rule node to the chain. Node configuration window will be opened. 
+## 3. Link it to devices
 
-> One can use either [Rhai](/docs/user-guide/rhai/) (SENTIENT expression language) or JavaScript to develop user defined functions. 
-We recommend utilizing [Rhai](/docs/user-guide/rhai/) as it's execution in SENTIENT is much more efficient compared to JS.
+A rule chain works for the devices of a device profile.
 
+1. Open **Device profiles**, add a profile `Oven`, and choose `Oven line` as **Default rule chain**.
+2. Add a device `Oven 1` with the profile `Oven`.
 
-<div class="st-tabs">
+## 4. Send a value
 
-<div class="st-tab" data-label="RhaiRecommended">
-
-We will use this script for data validation:
-
-```bash
-return msg.temperature == null
-|| (msg.temperature >= -40 && msg.temperature <= 80);
-```
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/script-config-rhai-ce.webp)
-
-
-</div>
-
-<div class="st-tab" data-label="JavaScript">
-
-We will use this script for data validation:
+Copy the access token of the device and send a value:
 
 ```bash
-return typeof msg.temperature === 'undefined'
-|| (msg.temperature >= -40 && msg.temperature <= 80);
+curl -X POST http://localhost:8080/api/v1/<access token>/telemetry \
+  -H "Content-Type: application/json" -d '{"temperature": 22.5}'
 ```
 
+Open the device: `temperature` is under **Latest telemetry**.
 
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/script-config-java-ce.webp)
+## 5. Watch a message
 
+1. In the rule chain, open the **message type switch** and switch on debug for all messages, then save.
+2. Send the value again.
+3. Open the node again and look at **Events**, type **Debug**. You see the message coming in and going out, with its data, its metadata and the link it left on.
 
-</div>
+Debug of all messages stops by itself after a while. Debug of failures can stay on.
 
-</div>
+## What a message is
 
+| Part | Holds |
+|---|---|
+| Data (`msg`) | What the device sent: `{"temperature": 22.5}` |
+| Metadata (`metadata`) | Facts about it: `deviceName`, `deviceType`, `ts` |
+| Type (`msgType`) | What it is: post telemetry, post attributes, an RPC request, an alarm, and more |
 
-If temperature property not defined or temperature is valid - script will return **True**, otherwise it will return **False**.
-If script returns **True** incoming message will be routed to the next nodes that are connected with **True** relation.
- 
-Now we want that all **telemetry requests** pass through this validation script. We need to remove the existing **Post Telemetry** 
-relation between **Message Type Switch** node and **Save Telemetry** node:
+A node passes the message on over a link. The label of the link says which result it is for: **True** and **False** after a filter, **Success** and **Failure** after an action.
 
+## Next
 
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/remove-relation-ce.webp)
-
-
-And connect **Message Type Switch** node with **Script Filter** node using **Post Telemetry** relation:
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/realtion-window-ce.webp)
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/connect-script-ce.webp)
-
-
-Next, we need to connect **Script Filter** node with **Save Telemetry** node using **True** relation. So all valid telemetry will be saved:
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/script-to-save-ce.webp)
-
-
-Also, we will connect **Script Filter** node with **Log Other** node using **False** relation. So that all not valid telemetry will be logged in the system log:
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/false-log-ce.webp)
-
-
-Press Save button to apply changes.
-
-### Validate results
-For validating results we will need to create Device and submit telemetry to the Sentient. So go to **Devices** section and create new Device:
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/create-device-ce.webp)
-
-
-For posting device telemetry we will use [Rest API](/docs/reference/http-api/#telemetry-upload-api). To do this this we will need to
-copy device access token from the device **DHT22**. 
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/copy-access-token-ce.webp)
-
-
-<br>
-Use terminal for will send a message with temperature readings  = 99. Replace **$ACCESS_TOKEN** with actual device token.
-
-
-```bash
-curl -v -X POST -d '{"temperature":99}' http://localhost:8080/api/v1/$ACCESS_TOKEN/telemetry --header "Content-Type:application/json"
-```
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/terminal-localhost-2.webp)
-
-
-We will see that telemetry **was not** added in Device **Latest Telemetry** section:
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/empty-telemetry-ce.webp)
-
-
-<br>
-
-Now send a message with temperature readings = 24.
-
-
-```bash
-curl -v -X POST -d '{"temperature":24}' http://localhost:8080/api/v1/$ACCESS_TOKEN/telemetry --header "Content-Type:application/json"
-```
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/terminal-localhost-1.webp)
-
-
-We will see that telemetry was saved successfully.
-
-
-![image](/images/user-guide/rule-engine-2-0/tutorials/getting-started/saved-ok-ce.webp)
-
-
-## See Also
-
-You can use the next links for learning more about Sentient Rule Engine:
-
-- [Rule Engine Overview](/docs/user-guide/rule-engine-2-0/overview/)
-- [Debug Node Execution](/docs/user-guide/rule-engine-2-0/overview/#debugging)
-- [Validate incoming telemetry](/docs/tutorials/validate-incoming-telemetry/)
-- [Transform incoming telemetry](/docs/user-guide/rule-engine-2-0/tutorials/transform-telemetry-using-previous-record/)
-- [Transform telemetry using previous record](/docs/user-guide/rule-engine-2-0/tutorials/transform-telemetry-using-previous-record/)
-- [Create & clear alarms](/docs/tutorials/create-clear-alarms/)
-- [Send email on alarm](/docs/tutorials/send-email/)
-- [Create alarm when the device is offline](/docs/user-guide/rule-engine-2-0/tutorials/create-inactivity-alarm/)
-- [Check Relation between Entities](/docs/user-guide/rule-engine-2-0/tutorials/check-relation-tutorial/)
-- [RPC Request to Related Device](/docs/user-guide/rule-engine-2-0/tutorials/rpc-request-tutorial/)
-- [Add & remove devices to group dynamically](/docs/user-guide/rule-engine-2-0/tutorials/add-devices-to-group/)
-- [Aggregate incoming data stream](/docs/user-guide/rule-engine-2-0/tutorials/aggregate-incoming-data-stream/)
-
-## Next steps
+- [Check incoming values](/docs/user-guide/rule-engine-2-0/tutorials/validate-incoming-telemetry/)
+- [Change values on the way](/docs/user-guide/rule-engine-2-0/tutorials/transform-telemetry/)
+- [Raise and clear an alarm](/docs/user-guide/rule-engine-2-0/tutorials/create-clear-alarms/)
+- [All nodes](/docs/user-guide/rule-engine-2-0/nodes/)

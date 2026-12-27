@@ -2,6 +2,8 @@
 title = "Calculated fields"
 description = "Compute new values from device and asset data as it arrives: unit conversions, efficiencies, totals across a plant, zone presence and batch analysis."
 
+aliases = ["/docs/user-guide/rule-engine-2-0/tutorials/function-based-on-telemetry-from-two-devices/", "/docs/tutorials/function-based-on-telemetry-from-two-devices/", "/docs/user-guide/rule-engine-2-0/tutorials/aggregate-incoming-data-stream/", "/docs/user-guide/rule-engine-2-0/tutorials/aggregate-latest-data/"]
+
 [extra]
 status = "checked"
 checked = "4.3.0.57"

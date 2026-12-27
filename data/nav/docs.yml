@@ -250,38 +250,18 @@ toc:
     path: /docs/user-guide/templatization/
   - title: Tutorials
     section:
-    - title: Create and clear alarms
-      path: /docs/tutorials/create-clear-alarms/
-    - title: Alarm details
-      path: /docs/user-guide/rule-engine-2-0/tutorials/create-clear-alarms-with-details/
-    - title: Alarm when a device is offline
-      path: /docs/user-guide/rule-engine-2-0/tutorials/create-inactivity-alarm/
-    - title: Validate incoming telemetry
-      path: /docs/tutorials/validate-incoming-telemetry/
-    - title: Telemetry delta calculation
-      path: /docs/tutorials/telemetry-delta-calculation/
-    - title: Telemetry delta validation
-      path: /docs/user-guide/rule-engine-2-0/tutorials/telemetry-delta-validation/
-    - title: Transform using the previous record
-      path: /docs/user-guide/rule-engine-2-0/tutorials/transform-telemetry-using-previous-record/
-    - title: Function of two devices
-      path: /docs/user-guide/rule-engine-2-0/tutorials/function-based-on-telemetry-from-two-devices/
-    - title: Check relations
-      path: /docs/user-guide/rule-engine-2-0/tutorials/check-relation-tutorial/
-    - title: RPC request to a related device
-      path: /docs/user-guide/rule-engine-2-0/tutorials/rpc-request-tutorial/
-    - title: RPC reply from a related device
+    - title: Check incoming values
+      path: /docs/user-guide/rule-engine-2-0/tutorials/validate-incoming-telemetry/
+    - title: Change values on the way
+      path: /docs/user-guide/rule-engine-2-0/tutorials/transform-telemetry/
+    - title: Raise and clear an alarm
+      path: /docs/user-guide/rule-engine-2-0/tutorials/create-clear-alarms/
+    - title: Answer a request of a device
       path: /docs/user-guide/rule-engine-2-0/tutorials/rpc-reply-tutorial/
-    - title: Send email on alarm
-      path: /docs/tutorials/send-email/
-    - title: Send email to a customer
-      path: /docs/user-guide/rule-engine-2-0/tutorials/send-email-to-customer/
-    - title: HTML or images in email
-      path: /docs/user-guide/rule-engine-2-0/tutorials/send-email-html/
-    - title: Telegram bot
-      path: /docs/user-guide/rule-engine-2-0/tutorials/integration-with-telegram-bot/
-    - title: Call a REST API
+    - title: Call another system
       path: /docs/user-guide/rule-engine-2-0/tutorials/get-weather-using-rest-api-call/
+    - title: Send an email
+      path: /docs/user-guide/rule-engine-2-0/tutorials/send-email/
   - title: Solution hub
     section:
     - title: Overview

@@ -1,40 +1,53 @@
 +++
-title = "What is SENTIENT?"
-description = "SENTIENT key features and advantages for the rapid development of IoT projects and applications."
+title = "What is SENTIENT IIoT?"
+description = "What the SENTIENT IIoT Platform does for a plant, what belongs to it, and how the parts work together."
 aliases = ["/docs/user-guide/overview/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/getting-started-guides/what-is-sentient.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
 {{ video(n="1.1") }}
 
-SENTIENT is an open-source IoT platform that enables rapid development, management, and scaling of IoT projects. 
-Our goal is to provide the out-of-the-box IoT cloud or on-premises solution that will enable server-side infrastructure for your IoT applications. 
+The **SENTIENT IIoT Platform** brings the data of your machines to one place and makes it useful: live screens, alarms, reports and analysis, for the people who run and maintain the plant.
 
-## Features
+## What you do with it
 
-With SENTIENT, you are able to:
+| You want to | SENTIENT IIoT gives you |
+|---|---|
+| See what the plant is doing | [Dashboards](/docs/user-guide/dashboards/) and SCADA screens with live values, on a PC, a wall screen or a phone |
+| Be told when something is wrong | [Alarm rules](/docs/user-guide/alarm-rules/) with delay and severity, and [notifications](/docs/user-guide/notifications/) by email, SMS and chat |
+| Know what happened | History of every value, [reports](/docs/reports/) as PDF and spreadsheet, the [audit log](/docs/user-guide/audit-log/) |
+| Compute figures | [Calculated fields](/docs/user-guide/calculated-fields/): energy per day, running hours, totals per line |
+| Act by itself | The [rule engine](/docs/user-guide/rule-engine-2-0/overview/): react to values and events, tell other systems |
+| Operate machines | [Commands](/docs/user-guide/rpc/) and set points from a screen, [recipes](/docs/user-guide/recipes/) |
+| Look after machines | The [SENTIENT Asset Monitoring and Reporting system](/docs/asset-health/): condition, vibration analysis, work orders |
+| Get help from AI | The [AI assistant](/docs/ai/) and the MCP server for your own agents |
 
- - Provision devices, assets and customers, and define relations between them.
- - Collect and visualize data from devices and assets. 
- - Analyze incoming telemetry and trigger alarms with complex event processing.
- - Control your devices using remote procedure calls (RPC).
- - Build work-flows based on a device life-cycle event, REST API event, RPC request, etc.
- - Design dynamic and responsive dashboards and present device or asset telemetry  and insights to your customers.  
- - Enable use-case specific features using customizable rule chains.
- - Push device data to other systems.
- - Much more...
- 
-See [**SENTIENT features list**](/docs/#features) for more features and useful links to the specific feature documentation.
-
-## Architecture
+## What belongs to it
 
 {{ diagram(name="architecture") }}
 
-SENTIENT is one server program with its database next to it. Device connections, the rule engine, alarms, reports and the web UI all run inside it, so a plant runs SENTIENT on one machine without a cluster to look after. Gateways connect PLCs and meters, and history goes to PostgreSQL, TimescaleDB or ClickHouse. See [Architecture](/docs/reference/architecture/) for how a value travels from a device to a dashboard.
+| Part | Does |
+|---|---|
+| **SENTIENT IIoT Platform** | The server: takes in the data, stores it, runs rules and alarms, and serves the web interface |
+| **SENTIENT Gateway** | Runs near the machines and reads PLCs, meters, drives and sensors over their own protocols. See [SENTIENT Gateway](/docs/iot-gateway/) |
+| **SENTIENT Edge** | A small SENTIENT IIoT for a remote site that keeps working without the link to the server. See [SENTIENT Edge](/docs/edge/) |
+| **SENTIENT Platform Manager** | Installs, updates and backs up the server from a Windows PC. See [Install](/docs/installation/) |
+| **Mobile app** | Dashboards and alarms on a phone. See [Mobile app](/docs/mobile/) |
 
-## Ready to get started?
+The server is one program with its database beside it. A plant runs it on one machine, in Docker or on Windows or Linux, with no cluster to look after.
 
-<p><a href="/docs/getting-started-guides/helloworld" class="button">Hello World Application</a></p>
+## Who uses it
+
+- **Operators** watch screens and handle alarms.
+- **Maintenance** follows the condition of machines and plans work.
+- **Engineers** connect machines, build screens and rules.
+- **Managers** read reports and compare lines, shifts and sites.
+- **Machine builders and integrators** give each of their customers an own, separate view of the same server.
+
+## Next
+
+- [First login](/docs/getting-started-guides/first-login/)
+- [Quick setup](/docs/getting-started-guides/helloworld/)
+- [All videos](/docs/videos/)

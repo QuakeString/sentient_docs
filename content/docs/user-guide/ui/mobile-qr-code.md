@@ -2,6 +2,8 @@
 title = "Mobile app QR code"
 description = "Sign in to the SENTIENT mobile app by scanning a QR code on the home page, and set what the QR code widget shows."
 
+aliases = ["/docs/mobile/qr-code-settings/"]
+
 [extra]
 status = "checked"
 checked = "4.3.0.57"

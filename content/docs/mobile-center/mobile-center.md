@@ -2,6 +2,8 @@
 title = "Mobile center"
 description = "Register your own builds of the SENTIENT mobile app, group them in bundles, and set the QR code widget."
 
+aliases = ["/docs/mobile/device-dashboard/", "/docs/mobile/alarm-dashboard/", "/docs/mobile/oauth2/"]
+
 [extra]
 status = "checked"
 checked = "4.3.0.57"

@@ -2,6 +2,8 @@
 title = "How to connect your device"
 description = "The ways a device can send data to SENTIENT IIoT: MQTT, HTTP, CoAP, LwM2M, or through SENTIENT Gateway."
 
+aliases = ["/docs/getting-started-guides/connectivity/", "/docs/devices-library/sensy32/"]
+
 [extra]
 status = "checked"
 checked = "4.4.3.30"

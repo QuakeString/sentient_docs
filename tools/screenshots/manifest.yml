@@ -263,3 +263,23 @@ shots:
     url: /otaUpdates
     page: /docs/user-guide/ota-updates/
     themes: [light, dark]
+  # Wave 3 — integrations (4.4.3.30)
+  - id: integrations-list
+    url: /integrationCenter/integrations
+    page: /docs/user-guide/integrations/
+    clip: [56, 50, 1384, 190]
+    themes: [light, dark]
+  - id: integration-add-type
+    url: /integrationCenter/integrations
+    steps:
+      - click: "button:has-text('Add integration')"
+      - waitFor: "mat-dialog-container"
+      - wait: 800
+    capture: "mat-dialog-container"
+    page: /docs/user-guide/integrations/
+    themes: [light, dark]
+  - id: converters-list
+    url: /integrationCenter/converters
+    page: /docs/user-guide/integrations/decode/
+    clip: [56, 50, 1384, 190]
+    themes: [light, dark]

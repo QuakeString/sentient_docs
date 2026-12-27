@@ -292,61 +292,18 @@ toc:
     section:
     - title: Overview
       path: /docs/user-guide/integrations/
-    - title: AWS IoT
-      path: /docs/user-guide/integrations/aws-iot/
-    - title: AWS Kinesis
-      path: /docs/user-guide/integrations/aws-kinesis/
-    - title: Azure Event Hub
-      path: /docs/user-guide/integrations/azure-event-hub/
-    - title: Azure IoT Hub
-      path: /docs/user-guide/integrations/azure-iot-hub/
-    - title: Azure Service Bus
-      path: /docs/user-guide/integrations/azure-service-bus/
-    - title: ChirpStack
-      path: /docs/user-guide/integrations/chirpstack/
-    - title: CoAP
-      path: /docs/user-guide/integrations/coap/
-    - title: Custom integration
-      path: /docs/user-guide/integrations/custom/
-    - title: "Example: SigFox device parameters"
-      path: /docs/user-guide/integrations/sigfox-example/
+    - title: Data converters
+      path: /docs/user-guide/integrations/decode/
     - title: HTTP
       path: /docs/user-guide/integrations/http/
-    - title: Kafka
-      path: /docs/user-guide/integrations/kafka/
-    - title: KPN Things
-      path: /docs/user-guide/integrations/kpn-things/
-    - title: Loriot
-      path: /docs/user-guide/integrations/loriot/
-    - title: "Example: Decode DL28"
-      path: /docs/user-guide/integrations/decode/
     - title: MQTT
       path: /docs/user-guide/integrations/mqtt/
-    - title: OceanConnect
-      path: /docs/user-guide/integrations/ocean-connect/
-    - title: OPC-UA
-      path: /docs/user-guide/integrations/opc-ua/
-    - title: Particle
-      path: /docs/user-guide/integrations/particle/
-    - title: Remote integrations
-      path: /docs/user-guide/integrations/remote-integrations/
-    - title: Send data to external MQTT brokers
-      path: /docs/user-guide/integrations/send-data-external-mqtt-brokers/
-    - title: SigFox
-      path: /docs/user-guide/integrations/sigfox/
-    - title: TCP
-      path: /docs/user-guide/integrations/tcp/
-    - title: The Things Stack Community
-      path: /docs/user-guide/integrations/ttn/
-    - title: The Things Stack Industries
-      path: /docs/user-guide/integrations/tti/
-    - title: ThingPark
-      path: /docs/user-guide/integrations/thingpark/
-    - title: Tuya
-      path: /docs/user-guide/integrations/tuya/
-    - title: UDP
-      path: /docs/user-guide/integrations/udp/
-
+    - title: LoRaWAN network servers
+      path: /docs/user-guide/integrations/lorawan/
+    - title: Queues and streams
+      path: /docs/user-guide/integrations/queues/
+    - title: 'UDP, TCP and CoAP'
+      path: /docs/user-guide/integrations/sockets/
 - title: Asset health
   section:
   - title: Overview

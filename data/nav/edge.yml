@@ -1,57 +1,37 @@
 toc:
 - title: SENTIENT Edge
   path: /docs/edge/
-- title: What is SENTIENT Edge?
-  path: /docs/edge/getting-started-guides/what-is-edge/
-- title: Key concepts
+- title: Install and connect an edge
+  path: /docs/edge/getting-started/
+- title: How SENTIENT Edge works
+  path: /docs/edge/edge-architecture/
+- title: On the server
   section:
-  - title: Edge
+  - title: Manage edges
     path: /docs/edge/config/management/
-  - title: Telemetry synchronization
-    path: /docs/edge/user-guide/telemetry-sync/
-  - title: Entities and Relations
-    path: /docs/edge/user-guide/entities-and-relations/
-  - title: Alarms
-    path: /docs/edge/user-guide/alarms/
-  - title: OTA updates
-    path: /docs/edge/user-guide/ota-updates/
-  - title: Attributes
-    path: /docs/edge/user-guide/edge-attributes/
-- title: Dashboards
-  section:
-  - title: Overview
-    path: /docs/edge/user-guide/db-overview/
-  - title: Public Dashboards
-    path: /docs/edge/config/edge-public-dashboard/
-- title: Configuration Guides
-  section:
-  - title: Device Management
-    path: /docs/edge/config/create-device/
-  - title: Asset Management
-    path: /docs/edge/config/provision-asset/
-  - title: Bidirectional Attribute Subscription and Update with Post-Processing
-    path: /docs/edge/config/subscribe-to-attribute/
-  - title: Deploying Edge Alongside IoT Gateway
-    path: /docs/edge/config/deploying-edge-alongside-iot-gateway/
-  - title: Installing Edge Behind a Proxy
-    path: /docs/edge/config/edge-behind-proxy/
-- title: Rule Engine
-  section:
-  - title: Rule Chain Templates
+  - title: Rule chains for edges
     path: /docs/edge/rule-engine/rule-chain-templates/
-  - title: Queues
-    path: /docs/edge/rule-engine/queues/
-- title: Security
+- title: Working with an edge
   section:
-  - title: Edge over TLS/SSL
+  - title: Data between edge and server
+    path: /docs/edge/user-guide/telemetry-sync/
+  - title: Change things on the edge
+    path: /docs/edge/user-guide/editing-on-the-edge/
+  - title: Work offline
+    path: /docs/edge/user-guide/offline-and-lease/
+  - title: Reports, scheduler and notifications
+    path: /docs/edge/user-guide/reports-and-scheduler/
+  - title: Edge status
+    path: /docs/edge/features/edge-status/
+  - title: Cloud events
+    path: /docs/edge/features/cloud-events/
+- title: Operate
+  section:
+  - title: Encrypted link
     path: /docs/edge/user-guide/grpc-over-ssl/
-- title: Use Cases
-  section:
-  - title: Overview
-    path: /docs/edge/use-cases/overview/
-  - title: Manage alarms and RPC requests on edge devices
-    path: /docs/edge/use-cases/manage-alarms-rpc-requests/
-  - title: Data filtering and traffic reduce
-    path: /docs/edge/use-cases/data-filtering-traffic-reduce/
-- title: Troubleshooting
-  path: /docs/edge/user-guide/troubleshooting/
+  - title: Update an edge
+    path: /docs/edge/user-guide/update/
+  - title: Settings
+    path: /docs/edge/reference/settings/
+  - title: Troubleshooting
+    path: /docs/edge/user-guide/troubleshooting/

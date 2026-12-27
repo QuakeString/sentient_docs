@@ -1,321 +1,55 @@
 +++
 title = "SENTIENT Edge"
-description = "Run SENTIENT locally at the edge to process data near its source, reduce cloud costs, and maintain operations during connectivity issues"
+description = "A SENTIENT IIoT instance at the site that keeps working without its server and catches up when the link returns."
+aliases = ["/docs/edge/api/", "/docs/edge/faq/", "/docs/edge/getting-started-guides/", "/docs/edge/getting-started-guides/what-is-edge/", "/docs/edge/use-cases/", "/docs/edge/use-cases/overview/", "/docs/edge/user-guide/install/config/", "/docs/edge/user-guide/install/how-to-change-config/", "/docs/user-guide/edge-computing/"]
 
-aliases = ["/docs/edge/user-guide/install/config/", "/docs/edge/user-guide/install/how-to-change-config/"]
 [extra]
-status = "imported"
-checked = ""
-source = "docs/edge/index.md"
+status = "checked"
+checked = "4.4.3.30"
+hide_children = true
 +++
 {{ video(n="8.8") }}
 
-<div class="ce-banner" id="ceBanner">
-  <span>Looking for white-labeling or premium features? <a href="/docs/" target="_blank">Explore Edge Professional Edition documentation →</a></span>
-  <button class="banner-close" aria-label="Close banner">×</button>
-</div>
+SENTIENT Edge is SENTIENT IIoT running at a site: a pumping station, a production hall, a remote plant. It works together with your SENTIENT IIoT server. The machines send their values to the edge, the edge stores and processes them on the spot, and sends them on to the server. When the connection to the server is gone, the edge keeps working, and it sends everything that waited once the connection is back.
 
+{{ diagram(name="edge-overview") }}
 
-<ul class="benefits-list">
-  <li>Your devices operate in locations with unreliable or expensive connectivity</li>
-  <li>You need sub-second response times that cloud round-trips can't provide</li>
-  <li>Local operators need dashboards and controls without depending on internet access</li>
-  <li>You want to filter or aggregate data before sending it to the cloud</li>
-</ul>
+## When to use it
 
-<p class="learn-more">
-  Learn how Edge handles offline operation, local alarms, and data synchronization → <a href="/docs/edge/getting-started-guides/what-is-edge/" target="_blank">What is SENTIENT Edge?</a>
-</p>
+- **The site must work without the internet.** Dashboards, alarms, rule chains, calculated fields, scheduler events and shift reports run on the edge itself.
+- **Operators at the site need fast screens.** They open the edge's own address and get live values straight from the machines.
+- **The head office needs every site in one place.** The server holds the data of all edges, with the original timestamps.
+- **The connection is slow or paid by volume.** A rule chain on the edge decides what is sent to the server.
 
-<h2>IoT Edge Computing Documentation & Guides</h2>
+## How the two sides work together
 
-<div class="doc-features row mt-4">
-    <div class="col-12 col-sm-6 col-lg col-xxl-6 col-4xl mb-4">
-        <a class="feature-card" href="/docs/edge/getting-started/" target="_blank">
-            <img class="feature-logo" src="/images/feature-logo/getting-started.svg" alt="Getting started icon">
-            <h3 class="feature-title">Getting started</h3>
-            <div class="feature-text">
-                Set up your first Edge instance and connect a device. Takes 15-30 minutes.
-            </div>
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg col-xxl-6 col-4xl mb-4">
-        <a class="feature-card" href="/docs/user-guide/install/edge/installation-options/" target="_blank">
-            <img class="feature-logo" src="/images/feature-logo/install.svg" alt="Install icon">
-            <h3 class="feature-title">Installation</h3>
-            <div class="feature-text">
-                Deploy on Docker, Ubuntu, CentOS, Windows, or Raspberry Pi.
-            </div>
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg col-xxl-6 col-4xl mb-4">
-        <a class="feature-card" href="/docs/edge/use-cases/overview/" target="_blank">
-            <img class="feature-logo" src="/images/feature-logo/tutorials.svg" alt="Tutorials icon">
-            <h3 class="feature-title">Edge Use Cases</h3>
-            <div class="feature-text">
-                Deployment scenarios, traffic reduction, and local data processing.
-            </div>
-        </a>
-    </div>
-    <div class="col-12 col-sm-6 col-lg col-xxl-6 col-4xl mb-4">
-        <a class="feature-card" href="/docs/edge/faq/" target="_blank">
-            <img class="feature-logo" src="/images/feature-logo/faq.svg" alt="Question icon">
-            <h3 class="feature-title">FAQ</h3>
-            <div class="feature-text">
-                Common questions about Edge capabilities, limitations, and configuration.
-            </div>
-        </a>
-    </div>
-</div>
+| | On the edge | On the server |
+|---|---|---|
+| Devices, assets, dashboards, rule chains | The ones you assign to this edge, kept the same on both sides | All of them |
+| Telemetry, attributes, alarms | Stored and shown locally | Received from the edge and stored |
+| Users, roles, customers, profiles | Arrive from the server, read-only | Managed here |
+| Sign-in | With the same users as on the server | |
+| Licence | None of its own: the server allows the edge to run | The licence sets how many edges you may add |
 
+It is the same software as the server, started in edge mode. So an edge looks and works like the server, with two extra pages (**Edge status** and **Cloud events**) and without the things only a server does.
 
-<div class="commercial-banner">
-  <h2>Need more opportunities?</h2>
-  <p>Start with pre-built solution templates, connect legacy equipment via 30+ integration protocols, and white-label everything as your own product.</p>
-  <div class="banner-actions">
-    Contact us
-  </div>
-</div>
+## Start here
 
+1. [Install and connect an edge](/docs/edge/getting-started/): add the edge on the server, start it at the site, give it devices and dashboards.
+2. [How SENTIENT Edge works](/docs/edge/edge-architecture/): what is kept where, and who may change what.
+3. [Work offline](/docs/edge/user-guide/offline-and-lease/): what happens when the link is down, and for how long.
 
-<script>
-(function() {
-  'use strict';
-  
-  function closeBanner() {
-    const banner = document.getElementById('ceBanner');
-    if (!banner) return;
-    
-    banner.style.opacity = '0';
-    banner.style.transition = 'opacity 0.3s ease';
-    
-    setTimeout(() => {
-      banner.style.display = 'none';
-    }, 300);
-    
-    try {
-      sessionStorage.setItem('ceBannerClosed', 'true');
-    } catch (e) {
-      console.warn('Could not save banner state:', e);
-    }
-  }
+## All pages
 
-  document.addEventListener('DOMContentLoaded', function() {
-    const banner = document.getElementById('ceBanner');
-    if (!banner) return;
-    
-    try {
-      if (sessionStorage.getItem('ceBannerClosed') === 'true') {
-        banner.style.display = 'none';
-        return;
-      }
-    } catch (e) {
-      console.warn('Could not read banner state:', e);
-    }
-    
-    const closeBtn = banner.querySelector('.banner-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeBanner);
-    }
-  });
-})();
-</script>
-
-<style>
-/* Top banner */
-.ce-banner {
-  position: relative;
-  top: -10px; 
-  background: linear-gradient(135deg, #f8fbff 0%, #ffffff 100%);
-  border: 1px solid #e3f2fd;
-  border-left: 4px solid #187074;
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin: 0 0 0 0;
-  font-size: 13px;
-  color: #424242;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.ce-banner a {
-  color: #187074;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.ce-banner a:hover {
-  text-decoration: underline;
-}
-
-.banner-close {
-  background: none;
-  border: none;
-  font-size: 20px; 
-  color: #757575;
-  cursor: pointer;
-  padding: 0;
-  width: 20px; 
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s ease;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-.banner-close:hover {
-  color: #187074;
-}
-
-.banner-close:focus {
-  outline: 2px solid #187074;
-  outline-offset: 2px;
-}
-
-/* Lead text */
-.lead-text {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #424242;
-}
-
-/* Benefits list */
-.benefits-list {
-  padding: 0;
-}
-
-.benefits-list li {
-  position: relative;
-  padding-left: 24px;
-  margin-bottom: 8px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #424242;
-}
-
-/* Learn more link */
-.learn-more {
-  font-size: 15px;
-  color: #424242;
-  margin: 0 0 20px 0;
-}
-
-.learn-more a {
-
-  color: #187074;
-
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.learn-more a:hover {
-  text-decoration: underline;
-}
-
-/* Section heading */
-h2 {
-  font-size: 24px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin: 20px 0 24px 0;
-}
-/* Cards */
-
-.doc-features .feature-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  height: 100%;
-  padding: 16px;
-}
-
-.doc-features .feature-title {
-  font-size: 18px !important;
-  font-weight: 400;
-  color: #1a1a1a;
-  margin: 0 0 4px 0 !important;
-}
-
-/* Commercial banner */
-.commercial-banner {
-  background: linear-gradient(135deg, #f8fbff 0%, #ffffff 100%);
-  border: 1px solid #e3f2fd;
-  border-left: 4px solid #187074;
-  border-radius: 8px;
-  padding: 15px;
-  margin: 5px 0;
-}
-
-.commercial-banner h2 {
-  font-size: 24px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin: 0 0 12px 0;
-}
-
-.commercial-banner p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #424242;
-  margin: 0 0 20px 0;
-}
-
-.banner-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.btn-secondary,
-.btn-primary {
-  display: inline-block;
-  padding: 12px 24px;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.btn-secondary {
-  color: #187074;
-  background: white;
-  border: 1px solid #187074;
-}
-
-.btn-secondary:hover {
-  background: #e3f2fd;
-}
-
-.btn-primary {
-  color: white;
-  background: #187074;
-  border: 1px solid #187074;
-}
-
-.btn-primary:hover {
-  background: #1565C0;
-  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 28px;
-  }
-  
-  h2 {
-    font-size: 22px;
-  }
-  
-  .commercial-banner {
-    padding: 24px;
-  }
-}
-</style>
+| Page | What it covers |
+|---|---|
+| [Manage edges on the server](/docs/edge/config/management/) | Assign devices, assets, dashboards, rule chains and integrations; sync; downlinks, conflicts, statistics |
+| [Data between edge and server](/docs/edge/user-guide/telemetry-sync/) | Telemetry, attributes, alarms and commands, in both directions |
+| [Change things on the edge](/docs/edge/user-guide/editing-on-the-edge/) | What is read-only, forking a shared item, conflicts |
+| [Rule chains for edges](/docs/edge/rule-engine/rule-chain-templates/) | Rule chain templates and the edge root rule chain |
+| [Reports, scheduler and notifications](/docs/edge/user-guide/reports-and-scheduler/) | What runs on the edge and what the server does |
+| [Edge status](/docs/edge/features/edge-status/) and [Cloud events](/docs/edge/features/cloud-events/) | The two pages only an edge has |
+| [Encrypted link](/docs/edge/user-guide/grpc-over-ssl/) | Encryption between edge and server, certificates |
+| [Update an edge](/docs/edge/user-guide/update/) | Order of updates, the command |
+| [Settings](/docs/edge/reference/settings/) | Environment variables of the edge and of the server's edge port |
+| [Troubleshooting](/docs/edge/user-guide/troubleshooting/) | The edge does not connect, nobody can sign in, data does not arrive |

@@ -1,194 +1,35 @@
 +++
-title = "Edge over TLS/SSL"
-description = "Edge over TLS/SSL"
+title = "Encrypted link"
+description = "The connection between SENTIENT Edge and its server is encrypted by default; how the edge trusts the server's certificate."
+aliases = ["/docs/edge/config/edge-behind-proxy/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/edge/user-guide/grpc-over-ssl.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-This guide outlines steps to secure connections between SENTIENT and Edge instances using gRPC connections over TLS/SSL.
+The edge connects to port 7070 of the server. Since release 4.4.3.0 this connection is encrypted by default, and you do not have to set anything up.
 
-You can configure SSL termination in two ways: by utilizing the built-in SSL capabilities of the platform for gRPC traffic or by employing an external load balancer as the termination point.
+## How the edge trusts the server
 
-The instructions are divided into two main parts: configuring the server side (platform) and the client side (edge).
+| Case | What to set in `edge.env` |
+|---|---|
+| The server made its own certificate (the default) | `CLOUD_RPC_SSL_FINGERPRINT`, already filled in by the install instructions. The edge trusts exactly this certificate |
+| The server uses a certificate from a public authority | Nothing more |
+| The server uses a certificate from your own authority | Put the authority's certificate in the `certs` folder and set `CLOUD_RPC_SSL_CERT=/etc/sentient/certs/<file>.pem` |
 
-## Server SSL Configuration
+Without a fingerprint and without a certificate file, the edge trusts a public certificate, or remembers the certificate it sees at its first connection.
 
-Choose between the built-in mechanism or using a load balancer for SSL termination for gRPC traffic. Use the content toggle below to select and view the instructions for each option.
+## On the server
 
+| Setting | Default | Meaning |
+|---|---|---|
+| `EDGES_RPC_SSL_ENABLED` | `true` | Encrypt the edge port |
+| `EDGES_RPC_SSL_CERT`, `EDGES_RPC_SSL_PRIVATE_KEY` | not set | Your own certificate and key as PEM files. Not set: the server makes its own certificate |
+| `EDGES_RPC_SSL_HOSTNAMES` | not set | More names for the server's own certificate, separated by commas |
+| `EDGES_RPC_PLAINTEXT_ALLOWED` | `true` | Also accept edges that were set up before encryption, on the same port |
 
-<div class="st-content-toggle" id="platformOption">
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            
-            
-            
-            
-            <a class="content-toggle-button" data-target="#build_in">
-                <div class="content-toggle-button-text">
-                    Build-in mechanism
-                </div>
-            </a>
-            
-            
-            
-            
-            <a class="content-toggle-button" data-target="#load_balancer">
-                <div class="content-toggle-button-text">
-                    Load Balancer
-                </div>
-            </a>
-            
-        </div>
-        
-        
-        
-        
-        
-        <div id="build_in" class="panel-collapse collapse">
-            <div class="panel-body">
-                
-                <table><tr><td>
-                    
+Edges installed before 4.4.3.0 keep connecting without encryption. To move one over, open its **Install & Connect Instructions** on the server, copy the new `edge.env` and start the edge again. When all edges are moved, set `EDGES_RPC_PLAINTEXT_ALLOWED=false` on the server so that it refuses unencrypted edges.
 
+## The secret
 
-Follow the instructions below to generate your own certificate files. This approach is useful for testing but is time-consuming and not recommended for production environments.
-
-#### Generate a Private Key
-
-
-Generate a new private key using the command below. This will create a 2048-bit RSA private key and store it in a file named `privateKey.pem`:
-
-```bash
-openssl genpkey -algorithm RSA -out privateKey.pem -pkeyopt rsa_keygen_bits:2048
-```
-
-
-#### Generate a Certificate Signing Request (CSR)
-
-
-Next, use your private key to generate a CSR. 
-You will need to provide details such as your organization's name, common name (domain name), and an email address, which will be included in the certificate's subject field. 
-Save the CSR as `certRequest.csr`:
-
-```bash
-openssl req -new -key privateKey.pem -out certRequest.csr
-```
-
-
-<div class="st-callout warn">
-
-
-If your SENTIENT server is running locally, ensure you set 'localhost' as the common name (domain name) when generating your certificate. 
-If the server is hosted, use its domain name. 
-
-SSL connections will fail if the certificate's domain name does not match the server's hostname.
-
-
-</div>
-
-
-#### Generate a Self-Signed Certificate
-
-
-Finally, create a self-signed certificate from your CSR. The following command generates a certificate named `certFile.crt`, valid for 365 days. You can modify the `-days` parameter to adjust the certificate's validity period:
-
-```bash
-openssl x509 -req -in certRequest.csr -signkey privateKey.pem -out certFile.crt -days 365
-```
-
-
-#### Enable SSL Communication on the Server
-
-
-For both Ubuntu and CentOS/RHEL installations, enable SSL communication server-side with the following command:
-
-```bash
-sudo sh -c 'cat <<EOL >> /etc/sentient/conf/sentient.conf
-export EDGES_RPC_SSL_ENABLED=true
-export EDGES_RPC_SSL_CERT=certFile.crt
-export EDGES_RPC_SSL_PRIVATE_KEY=privateKey.pem
-EOL'
-```
-
-
-Restart the server to apply the changes:
-
-```bash
-sudo systemctl restart sentient
-```
-
-
-                </td></tr></table>
-            </div>
-        </div>
-        
-        
-        
-        
-        
-        <div id="load_balancer" class="panel-collapse collapse">
-            <div class="panel-body">
-                
-                <table><tr><td>
-                    
-
-
-The guide recommends using HAProxy as the SSL termination point for your platform.
-
-For those utilizing Ubuntu Server, please follow [these specific steps](/docs/user-guide/install/pe/add-haproxy-ubuntu/#step-6-configure-edge-tls-communication-optional).
-
-If you're on a CentOS/RHEL Server, adhere to [these instructions](/docs/user-guide/install/pe/add-haproxy-rhel/#step-6-configure-edge-tls-communication-optional).
-
-
-                </td></tr></table>
-            </div>
-        </div>
-        
-    </div>
-</div>
-
-
-## Configuring Edge to Use SSL Connection
-
-### Ubuntu or CentOS/RHEL
-
-To enable SSL communication on the Edge for Ubuntu or CentOS/RHEL installations, execute the following command:
-
-```bash
-sudo sh -c 'cat <<EOL >> /etc/sentient-edge/conf/sentient-edge.conf
-export CLOUD_RPC_SSL_ENABLED=true
-EOL'
-```
-
-
-If you are using self-signed certificates, it is necessary to add the server-side public certificate to the Edge's configuration to verify the server's certificate:
-
-```bash
-sudo sh -c 'cat <<EOL >> /etc/sentient-edge/conf/sentient-edge.conf
-export CLOUD_RPC_SSL_CERT=certFile.crt
-EOL'
-```
-
-
-To apply these changes, restart the Edge:
-
-```bash
-sudo systemctl restart sentient-edge
-```
-
-
-### Docker
-
-In Docker setups, make sure the **CLOUD_RPC_SSL_ENABLED** variable in the `docker-compose.yml` file is set to 'true'. 
-If using self-signed certificates, also set **CLOUD_RPC_SSL_CERT** accordingly.
-
-After making these changes, restart the SENTIENT Edge docker container with the command:
-
-```bash
-docker compose restart mytbedge
-```
-
-
-### Next Steps
+The **Edge secret** is the password of the edge. It is in `edge.env` only; keep that file private. If it leaks, delete the edge on the server and add it again, or copy new instructions after changing its credentials.

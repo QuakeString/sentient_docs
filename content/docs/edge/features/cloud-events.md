@@ -1,41 +1,22 @@
 +++
-title = "Cloud Events"
-description = "Cloud Events"
+title = "Cloud events"
+description = "The Cloud events page of a SENTIENT Edge lists what the edge sends to its server."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/edge/features/cloud-events.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-**Cloud Events** page shows events that SENTIENT Edge pushes to the cloud.
+**Edge > Cloud events** exists only on an edge. It lists what the edge sends to its server.
 
+| Filter | Choices |
+|---|---|
+| **Stream** | **Entities, alarms and relations**, or **Telemetry and attributes** |
+| Status | **All**, **Pending**, **Deployed**, **Refused** |
 
-<div class="st-gallery"><figure><img src="/images/edge/cloud-events.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
+Use it to answer "did this reach the server?":
 
+- **Pending** waits for the server. While the link is down everything new is pending. The edge retries without limit.
+- **Deployed** was confirmed by the server.
+- **Refused** was refused by the server for good; the row shows the **Refusal reason**. A typical reason is a limit of the server's licence or tenant profile.
 
-Check **Status** column to know if an event has been pushed to the cloud.
-There are two status types:
-* **Deployed** - event has been already pushed to the SENTIENT/PE server.
-* **Pending** - event has been created on the SENTIENT Edge, stored to the local database and will be pushed to cloud as soon as connection is restored.
-
-List of possible cloud actions:
-* Added
-* Deleted
-* Updated
-* Attributes Updated
-* Attributes Deleted
-* Timeseries Deleted
-* Timeseries Updated
-* RPC Call
-* Credentials Updated
-* Relation Add or Update
-* Relation Deleted
-* Relations Deleted
-* Alarm Ack
-* Alarm Clear
-* Attributes Request
-* Rule Chain Metadata Request
-* Relation Request
-* Credentials Request
-
-## Next steps
+Click a row to see the event itself.

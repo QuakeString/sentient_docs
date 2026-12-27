@@ -1,91 +1,51 @@
 +++
-title = "How synchronization works"
-description = "How synchronization works"
+title = "Data between edge and server"
+description = "How telemetry, attributes, alarms and commands travel between SENTIENT Edge and its server."
+aliases = ["/docs/edge/config/subscribe-to-attribute/", "/docs/edge/use-cases/data-filtering-traffic-reduce/", "/docs/edge/use-cases/manage-alarms-rpc-requests/", "/docs/edge/user-guide/alarms/", "/docs/edge/user-guide/edge-attributes/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/edge/user-guide/telemetry-sync.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-> **SENTIENT Edge** does not automatically sync telemetry data. 
-Instead, it's **a rule-based process**. The ["push to cloud"](/docs/user-guide/rule-engine-2-0/nodes/external/push-to-cloud/)
-and ["push to edge"](/docs/user-guide/rule-engine-2-0/nodes/action/push-to-edge/) rule nodes are responsible for 
-the synchronization process.
+## From the edge to the server
 
-### Edge → Cloud sync
+Telemetry and client attributes go to the server through a rule node, so you decide what is sent. The edge root rule chain that every new edge gets does this:
 
-Edge synchronizes data (timeseries, attributes, etc.) through the **"push to cloud"** rule node within an Edge rule chain.
-When a telemetry or attribute message passes through this rule node, it's first stored locally on the Edge as a **Cloud Event** 
-in either a local database or Kafka (depending on the queue type).
-The event is then **asynchronously** pushed to the Cloud. This means the Edge device doesn't wait for a Cloud delivery confirmation before continuing with other tasks.
-Once it reaches the Cloud, it is handled by a corresponding rule chain on the Cloud.
+| Message | What the edge root rule chain does |
+|---|---|
+| Post telemetry | **save time series**, then **push to cloud** |
+| Post attributes | **save attributes**, then **push to cloud** |
+| Attributes updated, attributes deleted | **push to cloud** |
+| RPC request from device | **log**, and **push to cloud** |
+| RPC request to device | **rpc call request** |
 
-{{ diagram(name="edge-cloud-sync") }}
+A value is first saved on the edge and then put in the outbox. It keeps its original time, so a value measured during an outage arrives on the server with the time it was measured.
 
-* To propagate attribute changes, connect the **Attributes updated** and **Attributes deleted** relations to the **"push to cloud"** node. 
-This ensures both the **key–values** and the **scope** travel with the event. 
-* The **attribute scope type** (_Server attributes, Shared attributes, or Client attributes_) is also configured within the **"push to cloud"** node.
+To send less, put a filter or a script node in front of **push to cloud**: for example only values that changed, or one average per minute. To send nothing for a device, do not connect it to **push to cloud**; the values then stay on the edge.
 
+On the server, values from an edge pass the server's rule chain like values from a directly connected device. The server does not run calculated fields and alarm rules again for an item the edge already calculated.
 
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/edge-rule-chain-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/edge-rule-chain-ce-1.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
+## Automatic, without a rule node
 
+| What | Direction |
+|---|---|
+| Alarms: created, updated, acknowledged, cleared, comments | Both |
+| Shared and server attributes changed on the server for a device of the edge | Server to edge, and on to the device |
+| Commands (RPC) sent on the server to a device behind the edge | Server to edge, answer back |
+| Device activity: connected, last activity | Edge to server |
+| Items created or changed on the edge | Edge to server |
+| Recipe send history and generated reports | Edge to server |
 
-#### Data storage on the Cloud
+An alarm is the same alarm on both sides. An operator at the site can acknowledge it on the edge, or the office can clear it on the server; the other side follows.
 
-The database tables updated in Cloud depend entirely on your Cloud‑side rule chain.
+## From the server to the edge by rule
 
-* **To store both the latest and historical telemetry,** route telemetry to the **"save timeseries"** rule node and set **Latest values** to **"On every message"**. This will write to and update both the **timeseries** and **latest values** tables.
+The **push to edge** rule node on the server sends a message to the edge that holds the message's originator. Use it when a server rule chain calculates something that the site needs, for example a setpoint saved as an attribute.
 
+## How much is kept on the edge
 
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/update-both-tables-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
+| Setting in `edge.env` | Default | Meaning |
+|---|---|---|
+| `EDGE_TELEMETRY_TTL_DAYS` | 90 | Days of telemetry kept on the edge. 0 keeps it for ever |
 
-
-* **To store only historical telemetry,** route telemetry to the **"save timeseries"** rule node and set **Latest values** to **"Skip"**. This will update only the **timeseries** table. The **latest values** table will remain unchanged.
-
-
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/update-only-timeseries-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
-
-
-### Cloud → Edge sync
-
-Similarly, Cloud synchronizes data using the ["push to edge"](/docs/user-guide/rule-engine-2-0/nodes/action/push-to-edge/) rule node within a Cloud rule chain.
-
-The node converts the message into an **Edge Event** and stores it in the **Edge queue** on the Cloud (_either a local database or Kafka, depending on the queue type_). 
-The event is then **asynchronously** pushed to the target Edge.
-Once it reaches the Edge instance, it is handled by a corresponding rule chain on the Edge.
-
-{{ diagram(name="cloud-edge-sync") }}
-
-* To propagate attribute changes, connect the **Attributes updated** and **Attributes deleted** relations to the **"push to edge"** node.
-  This ensures both the **key–values** and the **scope** travel with the event. 
-* The **attribute scope type** (_Server attributes, Shared attributes, or Client attributes_) is also configured within the **"push to edge"** node.
-
-
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/cloud-rule-chain-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/cloud-rule-chain-ce-1.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
-
-
-#### Data storage on the Edge 
-
-Edge always keeps a local, authoritative copy of the data it ingests or receives from the Cloud. This enables offline operation and quick local reactions.
-
-* **When data is sent from a device to the Edge:**  
-Edge writes the telemetry data to the local database first. Based on your rule chain configuration, Edge decides whether to push it to the Cloud
-
-
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/push-telemetry-to-cloud-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
-
-
-* **If an Edge event arrives from the Cloud:** 
-  * **To store both the latest and historical telemetry,** route telemetry to the **"save timeseries"** rule node and set **Latest values** to **"On every message"**. This will write to and update both the **timeseries** and **latest values** tables.
-
-
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/edge-update-both-tables-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
-
-
-  * **To store only historical telemetry,** route telemetry to the **"save timeseries"** rule node and set **Latest values** to **"Skip"**. This will update only the **timeseries** table. The **latest values** table will remain unchanged.
-
-
-<div class="st-gallery"><figure><img src="/images/edge/user-guide/edge-cloud-telemetry-sync/edge-update-only-timeseries-ce.webp" alt="" loading="lazy"><figcaption></figcaption></figure></div>
-
-
-### Next Steps
+The outbox is cleaned as the server confirms. A change that has waited 45 days raises a daily notification to the tenant administrators on the edge.

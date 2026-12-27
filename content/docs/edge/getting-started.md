@@ -215,10 +215,10 @@ To understand how the telemetry data is transmitted from the **Edge** to the **C
 
 1. Within your <b>Edge</b> instance, go to the <b>Rule Chains</b> section and open the <b>"Edge Root Rule Chain"</b>.
 
-1. The <a href="/docs/user-guide/rule-engine-2-0/nodes/action/push-to-cloud/" target="_blank">Push to Cloud</a> rule node is used to transmit messages from edge to cloud after they have been stored in the local database.
+1. The <a href="/docs/user-guide/rule-engine-2-0/nodes/external/push-to-cloud/" target="_blank">Push to Cloud</a> rule node is used to transmit messages from edge to cloud after they have been stored in the local database.
 
 
-<div class="st-gallery"><figure><img src="/images/edge/getting-started/step-3-item-1-ce.webp" alt="Within your Edge instance, go to the Rule Chains section and open the &quot;Edge Root Rule Chain&quot;." loading="lazy"><figcaption>Within your <b>Edge</b> instance, go to the <b>Rule Chains</b> section and open the <b>"Edge Root Rule Chain"</b>.</figcaption></figure><figure><img src="/images/edge/getting-started/step-3-item-2-ce.webp" alt="The Push to Cloud rule node is used to transmit messages from edge to cloud after they have been stored in the local database." loading="lazy"><figcaption>The <a href="/docs/user-guide/rule-engine-2-0/nodes/action/push-to-cloud/" target="_blank">Push to Cloud</a> rule node is used to transmit messages from edge to cloud after they have been stored in the local database.</figcaption></figure></div>
+<div class="st-gallery"><figure><img src="/images/edge/getting-started/step-3-item-1-ce.webp" alt="Within your Edge instance, go to the Rule Chains section and open the &quot;Edge Root Rule Chain&quot;." loading="lazy"><figcaption>Within your <b>Edge</b> instance, go to the <b>Rule Chains</b> section and open the <b>"Edge Root Rule Chain"</b>.</figcaption></figure><figure><img src="/images/edge/getting-started/step-3-item-2-ce.webp" alt="The Push to Cloud rule node is used to transmit messages from edge to cloud after they have been stored in the local database." loading="lazy"><figcaption>The <a href="/docs/user-guide/rule-engine-2-0/nodes/external/push-to-cloud/" target="_blank">Push to Cloud</a> rule node is used to transmit messages from edge to cloud after they have been stored in the local database.</figcaption></figure></div>
 
 
 <div class="st-callout info">

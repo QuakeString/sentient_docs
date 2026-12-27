@@ -1,77 +1,41 @@
 +++
-title = "rule chain"
-description = "Forwards incoming messages to a specified rule chain."
+title = "Rule chain"
+description = "Route to another rule chain."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/flow/rule-chain.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Transfers the incoming message to another rule chain for processing. The message is forwarded to the input node of the target rule chain.
+The **rule chain** node is a flow node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Route to another rule chain.
 
-## Configuration
+Routes messages to another rule chain for processing.
 
-### Rule chain
+## Outputs
 
-The target rule chain to which the incoming message will be forwarded.
+The node sends the message on through one of these outputs:
 
-Select the rule chain from the dropdown list of available rule chains in your tenant. The message will be sent to the input node of the selected rule chain.
+- **Success**
+- **Failure**
 
-When **Forward message to the originator's default rule chain** is enabled, this rule chain serves as a fallback if the originator's default rule chain cannot be determined.
+## Settings
 
-### Forward message to the originator's default rule chain
+| Setting | Default | Notes |
+|---|---|---|
+| **Forward message to the originator's default rule chain** | off | If enabled, message will be forwarded to the originator's default rule chain, or rule chain from configuration, if originator has no default rule chain defined in the entity profile. |
+| **Rule chain** | empty |  |
 
-When enabled, the node attempts to dynamically determine the target rule chain based on the message originator's default rule chain configuration.
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-This feature works for the following originator types:
+## Stored configuration
 
-- **Device** – Uses the default rule chain configured in the device's profile
-- **Asset** – Uses the default rule chain configured in the asset's profile
-
-If the originator is a different entity type or the default rule chain cannot be determined, the node falls back to the rule chain specified in the **Rule chain** configuration
-parameter.
-
-When disabled, all messages are forwarded to the rule chain specified in the configuration, regardless of the originator type.
-
-### JSON Schema
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "RuleChainInputNodeConfiguration",
-  "type": "object",
-  "properties": {
-    "ruleChainId": {
-      "type": "string",
-      "minLength": 1,
-      "description": "UUID of the target rule chain to forward messages to."
-    },
-    "forwardMsgToDefaultRuleChain": {
-      "type": "boolean",
-      "description": "Whether to dynamically resolve the target rule chain based on the originator's default rule chain."
-    }
-  },
-  "required": [
-    "ruleChainId"
-  ],
-  "additionalProperties": false
+  "ruleChainId": null,
+  "forwardMsgToDefaultRuleChain": false
 }
 ```
 
-
-## Message processing algorithm
-
-1. The node determines the target rule chain:
-    - If **Forward message to the originator's default rule chain** is **disabled**, the configured rule chain is always used.
-    - If **Forward message to the originator's default rule chain** is **enabled**:
-        - For **Device** originators: The default rule chain from the device's profile is retrieved.
-        - For **Asset** originators: The default rule chain from the asset's profile is retrieved.
-        - For other originator types or if the default rule chain cannot be determined: The configured rule chain is used as a fallback.
-2. The message is forwarded to the input node of the target rule chain.
-3. The message proceeds through the target rule chain according to its configuration.
-4. Output connections from the target rule chain's output nodes determine the final message routing.
-
-## Output connections
-
-The output connections are determined by the output nodes in the target rule chain, not by this node itself. The message follows the connection types configured in the target rule
-chain's output nodes.
+Related: [Flow nodes](/docs/user-guide/rule-engine-2-0/nodes/flow/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

@@ -8,7 +8,7 @@ checked = ""
 source = "docs/edge/user-guide/telemetry-sync.md"
 +++
 > **SENTIENT Edge** does not automatically sync telemetry data. 
-Instead, it's **a rule-based process**. The ["push to cloud"](/docs/user-guide/rule-engine-2-0/nodes/action/push-to-cloud/)
+Instead, it's **a rule-based process**. The ["push to cloud"](/docs/user-guide/rule-engine-2-0/nodes/external/push-to-cloud/)
 and ["push to edge"](/docs/user-guide/rule-engine-2-0/nodes/action/push-to-edge/) rule nodes are responsible for 
 the synchronization process.
 

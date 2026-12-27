@@ -5,7 +5,7 @@ aliases = ["/docs/paas/eu/user-guide/rule-engine-2-0/enrichment-nodes/", "/docs/
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 hide_children = true
 +++
 | Node | What it does | Outputs |
@@ -21,10 +21,10 @@ hide_children = true
 | [related entity data](/docs/user-guide/rule-engine-2-0/nodes/enrichment/related-entity-data/) | Adds attributes, latest values or fields of a related entity | Success |
 | [related device attributes](/docs/user-guide/rule-engine-2-0/nodes/enrichment/related-device-attributes/) | Adds attributes or latest values of a related device | Success |
 | [fetch device credentials](/docs/user-guide/rule-engine-2-0/nodes/enrichment/fetch-device-credentials/) | Adds the device's credentials | Success |
-| entity details | Adds the originator's name, type and label | Success |
-| asset details | Adds details of an asset originator | Success |
-| entity data | Adds data from an entity query, with filters and sorting | Success |
+| [entity details](/docs/user-guide/rule-engine-2-0/nodes/enrichment/entity-details/) | Adds the originator's name, type and label | Success |
+| [asset details](/docs/user-guide/rule-engine-2-0/nodes/enrichment/asset-details/) | Adds details of an asset originator | Success |
+| [entity data](/docs/user-guide/rule-engine-2-0/nodes/enrichment/entity-data/) | Adds data from an entity query, with filters and sorting | Success |
 
-Every node also has a **Failure** output, used when the node cannot do its job. Nodes without a link do not have their own page yet.
+Every node also has a **Failure** output, used when the node cannot do its job.
 
 Related: [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/), [Getting started with rule chains](/docs/user-guide/rule-engine-2-0/re-getting-started/)

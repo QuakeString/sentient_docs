@@ -5,7 +5,7 @@ aliases = ["/docs/reference/plugins/messaging/", "/docs/reference/plugins/time/"
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 hide_children = true
 +++
 A rule node takes one message at a time, does one job, and passes the result on through one or more named outputs, such as **Success** and **Failure** or **True** and **False**. You connect the outputs to the next nodes in the [rule chain editor](/docs/user-guide/rule-engine-2-0/re-getting-started/).
@@ -18,7 +18,7 @@ Every message has three parts that nodes read and change:
 | Metadata | Text values about the message, for example `deviceName`, `deviceType`, `ts` |
 | Type | What the message is, for example `POST_TELEMETRY_REQUEST` or `ATTRIBUTES_UPDATED` |
 
-Nodes are grouped as in the editor's node list. Some nodes in the list do not run in 4.3.0.57; the group pages mark them.
+Nodes are grouped as in the editor's node list.
 
 | Group | Use it to |
 |---|---|

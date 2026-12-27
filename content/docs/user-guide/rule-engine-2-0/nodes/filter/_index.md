@@ -5,7 +5,7 @@ aliases = ["/docs/paas/eu/user-guide/rule-engine-2-0/filter-nodes/", "/docs/paas
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 hide_children = true
 +++
 | Node | What it does | Outputs |
@@ -23,6 +23,6 @@ hide_children = true
 | [alarm status filter](/docs/user-guide/rule-engine-2-0/nodes/filter/alarm-status-filter/) | Checks an alarm's status: active or cleared, acknowledged or not | True, False |
 | [gps geofencing filter](/docs/user-guide/rule-engine-2-0/nodes/filter/gps-geofencing-filter/) | Checks whether a latitude and longitude are inside an area | True, False |
 
-Every node also has a **Failure** output, used when the node cannot do its job. Nodes without a link do not have their own page yet.
+Every node also has a **Failure** output, used when the node cannot do its job.
 
 Related: [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/), [Getting started with rule chains](/docs/user-guide/rule-engine-2-0/re-getting-started/)

@@ -1,0 +1,3725 @@
+{
+ "version": "4.4.3.30",
+ "nodes": [
+  {
+   "class": "org.sentient.rule.engine.filter.TbJsFilterNode",
+   "id": "script_filter",
+   "name": "script",
+   "group": "filter",
+   "description": "Filter incoming messages using Rhai or JS script",
+   "details": "Evaluates boolean function using incoming message. Script function should return boolean value.",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeScriptConfig",
+   "defaults": {
+    "jsScript": "return msg.temperature > 20;",
+    "rhaiScript": "msg.temperature > 20",
+    "scriptLang": "JS"
+   },
+   "fields": [
+    {
+     "key": "scriptLang",
+     "label": "",
+     "hint": "",
+     "default": "JS"
+    },
+    {
+     "key": "jsScript",
+     "label": "",
+     "hint": "",
+     "default": "return msg.temperature > 20;"
+    },
+    {
+     "key": "rhaiScript",
+     "label": "",
+     "hint": "",
+     "default": "msg.temperature > 20"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbMsgTypeFilterNode",
+   "id": "message_type_filter",
+   "name": "message type filter",
+   "group": "filter",
+   "description": "Filter messages by message type",
+   "details": "Routes messages based on message type (POST_TELEMETRY_REQUEST, etc.)",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeMessageTypeConfig",
+   "defaults": {
+    "messageTypes": [
+     "POST_TELEMETRY_REQUEST"
+    ]
+   },
+   "fields": [
+    {
+     "key": "messageTypes",
+     "label": "Select message types",
+     "hint": "",
+     "default": [
+      "POST_TELEMETRY_REQUEST"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbJsSwitchNode",
+   "id": "switch",
+   "name": "switch",
+   "group": "filter",
+   "description": "Route messages to different chains based on script",
+   "details": "Evaluates script that returns route name for message routing.",
+   "outputs": [],
+   "custom_outputs": true,
+   "form": "tbFilterNodeSwitchConfig",
+   "defaults": {
+    "jsScript": "return ['chain1', 'chain2'];",
+    "rhaiScript": "[\"chain1\", \"chain2\"]",
+    "scriptLang": "JS"
+   },
+   "fields": [
+    {
+     "key": "scriptLang",
+     "label": "",
+     "hint": "",
+     "default": "JS"
+    },
+    {
+     "key": "jsScript",
+     "label": "",
+     "hint": "",
+     "default": "return ['chain1', 'chain2'];"
+    },
+    {
+     "key": "rhaiScript",
+     "label": "",
+     "hint": "",
+     "default": "[\"chain1\", \"chain2\"]"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbCheckRelationNode",
+   "id": "check_relation",
+   "name": "check relation presence",
+   "group": "filter",
+   "description": "Filter messages based on entity relations",
+   "details": "Checks if originator has specific relation to another entity.",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeCheckRelationConfig",
+   "defaults": {
+    "checkForSingleEntity": true,
+    "direction": "FROM",
+    "entityType": "DEVICE",
+    "relationType": "Contains"
+   },
+   "fields": [
+    {
+     "key": "direction",
+     "label": "originator",
+     "hint": "",
+     "default": "FROM"
+    },
+    {
+     "key": "relationType",
+     "label": "",
+     "hint": "",
+     "default": "Contains"
+    },
+    {
+     "key": "checkForSingleEntity",
+     "label": "Check relation to specific entity",
+     "hint": "If enabled, checks the presence of relation with a specific entity otherwise, checks the presence of relation with any entity. In both cases, relation lookup is based on configured direction and type.",
+     "default": true
+    },
+    {
+     "key": "entityType",
+     "label": "",
+     "hint": "",
+     "default": "DEVICE"
+    },
+    {
+     "key": "entityId",
+     "label": "",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbOriginatorTypeFilterNode",
+   "id": "originator_type_filter",
+   "name": "entity type filter",
+   "group": "filter",
+   "description": "Filter messages by originator type",
+   "details": "Routes messages based on originator entity type (DEVICE, ASSET, etc.)",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeOriginatorTypeConfig",
+   "defaults": {
+    "originatorTypes": [
+     "DEVICE",
+     "ASSET"
+    ]
+   },
+   "fields": [
+    {
+     "key": "originatorTypes",
+     "label": "Select entity types",
+     "hint": "",
+     "default": [
+      "DEVICE",
+      "ASSET"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.geo.TbGpsGeofencingFilterNode",
+   "id": "gps_geofencing_filter",
+   "name": "gps geofencing filter",
+   "group": "filter",
+   "description": "Filter messages based on GPS coordinates",
+   "details": "Checks if GPS location is within defined perimeter",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeGpsGeofencingConfig",
+   "defaults": {
+    "latitudeKeyName": "latitude",
+    "longitudeKeyName": "longitude",
+    "perimeterType": "POLYGON",
+    "fetchPerimeterInfoFromMessageMetadata": false,
+    "perimeterKeyName": "ss_perimeter",
+    "rangeUnit": "METER",
+    "polygonsDefinition": ""
+   },
+   "fields": [
+    {
+     "key": "latitudeKeyName",
+     "label": "Latitude field name",
+     "hint": "",
+     "default": "latitude"
+    },
+    {
+     "key": "longitudeKeyName",
+     "label": "Longitude field name",
+     "hint": "",
+     "default": "longitude"
+    },
+    {
+     "key": "perimeterType",
+     "label": "Perimeter type",
+     "hint": "",
+     "default": "POLYGON"
+    },
+    {
+     "key": "fetchPerimeterInfoFromMessageMetadata",
+     "label": "Fetch perimeter information from metadata",
+     "hint": "If perimeter type is set to 'Polygon' the value of metadata field '{{perimeterKeyName}}' will be set as perimeter definition without additional parsing of the value. Otherwise, if perimeter type is set to 'Circle' the value of '{{perimeterKeyName}}' metadata field will be parsed to extract 'latitude', 'longitude',  'radius', 'radiusUnit' fields that uses for circle perimeter definition.",
+     "default": false
+    },
+    {
+     "key": "perimeterKeyName",
+     "label": "Perimeter key name",
+     "hint": "Metadata field name that includes perimeter information.",
+     "default": "ss_perimeter"
+    },
+    {
+     "key": "centerLatitude",
+     "label": "Center latitude",
+     "hint": ""
+    },
+    {
+     "key": "centerLongitude",
+     "label": "Center longitude",
+     "hint": ""
+    },
+    {
+     "key": "range",
+     "label": "Range",
+     "hint": ""
+    },
+    {
+     "key": "rangeUnit",
+     "label": "Range units",
+     "hint": "",
+     "default": "METER"
+    },
+    {
+     "key": "polygonsDefinition",
+     "label": "Polygon definition",
+     "hint": "Use the following format for manual definition of polygon: [[lat1,lon1],[lat2,lon2], ... ,[latN,lonN]].",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbMsgTypeSwitchNode",
+   "id": "message_type_switch",
+   "name": "message type switch",
+   "group": "filter",
+   "description": "Route incoming messages by Message Type",
+   "details": "",
+   "outputs": [],
+   "custom_outputs": true,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "version": 0
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbCheckAlarmStatusNode",
+   "id": "check_alarm_status",
+   "name": "alarm status filter",
+   "group": "filter",
+   "description": "Filter messages based on alarm status",
+   "details": "Checks if alarm status matches configured statuses (ACTIVE_UNACK, ACTIVE_ACK, CLEARED_UNACK, CLEARED_ACK)",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeCheckAlarmStatusConfig",
+   "defaults": {
+    "alarmStatusList": [
+     "ACTIVE_UNACK"
+    ]
+   },
+   "fields": [
+    {
+     "key": "alarmStatusList",
+     "label": "Alarm status",
+     "hint": "",
+     "default": [
+      "ACTIVE_UNACK"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbDeviceTypeSwitchNode",
+   "id": "device_type_switch",
+   "name": "device profile switch",
+   "group": "filter",
+   "description": "Route messages by device type",
+   "details": "Routes incoming messages to different chains based on device type",
+   "outputs": [],
+   "custom_outputs": true,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "version": 0
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbOriginatorTypeSwitchNode",
+   "id": "entity_type_switch",
+   "name": "entity type switch",
+   "group": "filter",
+   "description": "Route messages by originator entity type",
+   "details": "Routes messages based on originator entity type (Device, Asset, Customer, etc.)",
+   "outputs": [],
+   "custom_outputs": true,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "version": 0
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbAssetTypeSwitchNode",
+   "id": "asset_type_switch",
+   "name": "asset profile switch",
+   "group": "filter",
+   "description": "Route messages by asset type",
+   "details": "Routes incoming messages to different chains based on asset type",
+   "outputs": [],
+   "custom_outputs": true,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "version": 0
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.filter.TbCheckMessageNode",
+   "id": "check_message",
+   "name": "check fields presence",
+   "group": "filter",
+   "description": "Check message data using script",
+   "details": "Evaluates message data using JavaScript or Rhai script and returns boolean result",
+   "outputs": [
+    "True",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbFilterNodeCheckMessageConfig",
+   "defaults": {
+    "jsScript": "return msg.temperature > 20;",
+    "rhaiScript": "msg.temperature > 20",
+    "scriptLang": "JS"
+   },
+   "fields": [
+    {
+     "key": "messageNames",
+     "label": "Message field names",
+     "hint": ""
+    },
+    {
+     "key": "metadataNames",
+     "label": "Metadata field names",
+     "hint": ""
+    },
+    {
+     "key": "checkAllKeys",
+     "label": "Check that all specified fields are present",
+     "hint": "If selected, checks that all specified keys are present in the message data and metadata."
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetAttributesNode",
+   "id": "originator_attributes",
+   "name": "originator attributes",
+   "group": "enrichment",
+   "description": "Adds attributes and/or latest timeseries data for the message originator to the message or message metadata",
+   "details": "Useful when you need to retrieve some attributes or the latest telemetry readings from the message originator that are not included in the incoming message to use them for further message processing. For example to filter messages based on the threshold value stored in the attributes.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeOriginatorAttributesConfig",
+   "defaults": {
+    "clientAttributeNames": [],
+    "sharedAttributeNames": [],
+    "serverAttributeNames": [],
+    "latestTsKeyNames": [],
+    "tellFailureIfAbsent": true,
+    "getLatestValueWithTs": false,
+    "fetchTo": "METADATA"
+   },
+   "fields": [
+    {
+     "key": "attributesControl",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "METADATA"
+    },
+    {
+     "key": "tellFailureIfAbsent",
+     "label": "Tell failure if any of the attributes are missing",
+     "hint": "If at least one selected key doesn't exist the outbound message will report \"Failure\".",
+     "default": true
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetCustomerAttributeNode",
+   "id": "customer_attributes",
+   "name": "customer attributes",
+   "group": "enrichment",
+   "description": "Adds message originator customer attributes or latest telemetry",
+   "details": "Adds message originator customer attributes or latest telemetry value into message or message metadata. Useful in multi-customer solutions where we need dynamically use customer specific values.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeCustomerAttributesConfig",
+   "defaults": {
+    "dataMapping": {
+     "alarmThreshold": "threshold"
+    },
+    "dataToFetch": "ATTRIBUTES",
+    "fetchTo": "METADATA"
+   },
+   "fields": [
+    {
+     "key": "dataToFetch",
+     "label": "",
+     "hint": "",
+     "default": "ATTRIBUTES"
+    },
+    {
+     "key": "dataMapping",
+     "label": "Latest telemetry mapping",
+     "hint": "All input fields support templatization. Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata."
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "METADATA"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetTenantAttributeNode",
+   "id": "tenant_attributes",
+   "name": "tenant attributes",
+   "group": "enrichment",
+   "description": "Adds message originator tenant attributes or latest telemetry into message or message metadata",
+   "details": "Useful when you need to retrieve some common configuration or threshold set that is stored as tenant attributes or telemetry data and use it for further message processing.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeTenantAttributesConfig",
+   "defaults": {
+    "dataMapping": {
+     "alarmThreshold": "threshold"
+    },
+    "dataToFetch": "ATTRIBUTES",
+    "fetchTo": "METADATA"
+   },
+   "fields": [
+    {
+     "key": "dataToFetch",
+     "label": "",
+     "hint": "",
+     "default": "ATTRIBUTES"
+    },
+    {
+     "key": "dataMapping",
+     "label": "Latest telemetry mapping",
+     "hint": "All input fields support templatization. Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata."
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "METADATA"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetRelatedAttributeNode",
+   "id": "related_entity_attributes",
+   "name": "related entity data",
+   "group": "enrichment",
+   "description": "Adds originators related entity attributes or latest telemetry or fields into message or message metadata",
+   "details": "Related entity lookup based on the configured relation query. If multiple related entities are found, only first entity is used for message enrichment, other entities are discarded. Useful when you need to retrieve data from an entity that has a relation to the message originator and use them for further message processing.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeRelatedAttributesConfig",
+   "defaults": {
+    "dataMapping": {
+     "serialNumber": "sn"
+    },
+    "dataToFetch": "ATTRIBUTES",
+    "fetchTo": "METADATA",
+    "relationsQuery": {
+     "direction": "FROM",
+     "maxLevel": 1,
+     "filters": [
+      {
+       "relationType": "Contains",
+       "entityTypes": []
+      }
+     ]
+    }
+   },
+   "fields": [
+    {
+     "key": "relationsQuery",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "dataToFetch",
+     "label": "",
+     "hint": "",
+     "default": "ATTRIBUTES"
+    },
+    {
+     "key": "kvMap",
+     "label": "Latest telemetry mapping",
+     "hint": "All input fields support templatization. Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata."
+    },
+    {
+     "key": "svMap",
+     "label": "Fields mapping",
+     "hint": "If the message field is set to $entityId, the message originator's id will be saved to the specified table column."
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "METADATA"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetDeviceAttrNode",
+   "id": "related_device_attributes",
+   "name": "related device attributes",
+   "group": "enrichment",
+   "description": "Add originators related device attributes and/or latest telemetry values into message or message metadata",
+   "details": "Related device lookup based on the configured relation query. If multiple related devices are found, only first device is used for message enrichment, other entities are discarded. Useful when you need to retrieve attributes and/or latest telemetry values from device that has a relation to the message originator and use them for further message processing.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeDeviceAttributesConfig",
+   "defaults": {
+    "clientAttributeNames": [],
+    "sharedAttributeNames": [],
+    "serverAttributeNames": [],
+    "latestTsKeyNames": [],
+    "tellFailureIfAbsent": true,
+    "getLatestValueWithTs": false,
+    "fetchTo": "METADATA",
+    "deviceRelationsQuery": {
+     "direction": "FROM",
+     "maxLevel": 1,
+     "relationType": "Contains",
+     "deviceTypes": [
+      "default"
+     ]
+    }
+   },
+   "fields": [
+    {
+     "key": "deviceRelationsQuery",
+     "label": "Device relations query",
+     "hint": ""
+    },
+    {
+     "key": "attributesControl",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "METADATA"
+    },
+    {
+     "key": "tellFailureIfAbsent",
+     "label": "Tell failure if any of the attributes are missing",
+     "hint": "If at least one selected key doesn't exist the outbound message will report \"Failure\".",
+     "default": true
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetEntityDetailsNode",
+   "id": "entity_details",
+   "name": "entity details",
+   "group": "enrichment",
+   "description": "Add entity details to message",
+   "details": "Fetches entity name, type, and label",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": null,
+   "defaults": {
+    "addToMetadata": true,
+    "detailsFields": [
+     "name",
+     "type",
+     "label"
+    ]
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetAssetDetailsNode",
+   "id": "asset_details",
+   "name": "asset details",
+   "group": "enrichment",
+   "description": "Add asset details to message",
+   "details": "Fetches asset metadata and adds to message",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": null,
+   "defaults": {
+    "addToMetadata": true
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.telemetry.TbCalculateDeltaNode",
+   "id": "calculate_delta",
+   "name": "calculate delta",
+   "group": "enrichment",
+   "description": "Calculate delta between telemetry values",
+   "details": "Calculates the delta (difference) between current and previous telemetry values for specified keys",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeCalculateDeltaConfig",
+   "defaults": {
+    "keys": [],
+    "useAbsoluteValue": false,
+    "addDeltaKeys": true,
+    "deltaSuffix": "_delta",
+    "roundToDecimals": null
+   },
+   "fields": [
+    {
+     "key": "inputValueKey",
+     "label": "Input value key",
+     "hint": ""
+    },
+    {
+     "key": "outputValueKey",
+     "label": "Output value key",
+     "hint": ""
+    },
+    {
+     "key": "round",
+     "label": "Number of digits after floating point",
+     "hint": ""
+    },
+    {
+     "key": "tellFailureIfDeltaIsNegative",
+     "label": "Tell Failure if delta is negative",
+     "hint": "Rule node forces failure of message processing if delta value is negative."
+    },
+    {
+     "key": "useCache",
+     "label": "Use caching",
+     "hint": "Rule node will cache the value of \"{{inputValueKey}}\" that arrives from the incoming message to improve performance. Note that the cache will not be updated if you modify the \"{{inputValueKey}}\" value elsewhere."
+    },
+    {
+     "key": "addPeriodBetweenMsgs",
+     "label": "Input value key",
+     "hint": "If enabled, the rule node will add the \"{{periodValueKey}}\" to the outbound message."
+    },
+    {
+     "key": "periodValueKey",
+     "label": "Period value key",
+     "hint": ""
+    },
+    {
+     "key": "excludeZeroDeltas",
+     "label": "Exclude zero deltas from outbound message",
+     "hint": "If enabled, the \"{{outputValueKey}}\" output key will be added to the outbound message if its value is not zero."
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetCustomerDetailsNode",
+   "id": "customer_details",
+   "name": "customer details",
+   "group": "enrichment",
+   "description": "Adds message originator customer details",
+   "details": "Adds message originator customer details into message or message metadata. Useful in multi-customer solutions where we need dynamically use customer contact information such as email, phone, address, etc.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeEntityDetailsConfig",
+   "defaults": {
+    "detailsList": [],
+    "fetchTo": "DATA"
+   },
+   "fields": [
+    {
+     "key": "detailsList",
+     "label": "Select details",
+     "hint": "",
+     "default": []
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "DATA"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbFetchDeviceCredentialsNode",
+   "id": "device_credentials",
+   "name": "fetch device credentials",
+   "group": "enrichment",
+   "description": "Adds device credentials to the message or message metadata",
+   "details": "If message originator type is Device and device credentials was successfully fetched, rule node enriches message or message metadata with <i>credentialsType</i> and <i>credentials</i> properties. Useful when you need to fetch device credentials and use them for further message processing. For example, use device credentials to interact with external systems.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeFetchDeviceCredentialsConfig",
+   "defaults": {
+    "fetchTo": "METADATA"
+   },
+   "fields": [
+    {
+     "key": "fetchTo",
+     "label": "Fetch credentials to",
+     "hint": "",
+     "default": "METADATA"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.enrichment.TbGetEntityDataNode",
+   "id": "entity_data",
+   "name": "entity data",
+   "group": "enrichment",
+   "description": "Fetch entity data",
+   "details": "Fetches entity data (attributes, telemetry, fields) using complex queries with filtering, sorting, and pagination support",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": null,
+   "defaults": {
+    "entityFilter": {
+     "type": "singleEntity",
+     "entityId": ""
+    },
+    "fetchKeys": {
+     "attribute_kv": [
+      {
+       "scope": "SERVER_SCOPE",
+       "keys": []
+      }
+     ],
+     "telemetry": [],
+     "entityFields": true
+    },
+    "destination": "MESSAGE_DATA",
+    "limit": 100
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetTelemetryNode",
+   "id": "get_telemetry",
+   "name": "originator telemetry",
+   "group": "enrichment",
+   "description": "Adds message originator telemetry for selected time range into message metadata",
+   "details": "Useful when you need to get telemetry data set from the message originator for a specific time range instead of fetching just the latest telemetry or if you need to get the closest telemetry to the fetch interval start or end. Also, this node can be used for telemetry aggregation within configured fetch interval.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeGetTelemetryFromDatabase",
+   "defaults": {
+    "latestTsKeyNames": [],
+    "fetchMode": "FIRST",
+    "startIntervalTimeUnit": "MINUTES",
+    "startInterval": 2,
+    "endIntervalTimeUnit": "MINUTES",
+    "endInterval": 1,
+    "useMetadataIntervalPatterns": false,
+    "startIntervalPattern": "",
+    "endIntervalPattern": "",
+    "orderBy": "ASC",
+    "aggregation": "NONE",
+    "limit": 1000
+   },
+   "fields": [
+    {
+     "key": "latestTsKeyNames",
+     "label": "Time series keys",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": []
+    },
+    {
+     "key": "useMetadataIntervalPatterns",
+     "label": "Use dynamic interval",
+     "hint": "If selected, the rule node will use dynamic interval start and end based on the message and metadata patterns.",
+     "default": false
+    },
+    {
+     "key": "startInterval",
+     "label": "Interval start",
+     "hint": "",
+     "default": 2
+    },
+    {
+     "key": "startIntervalTimeUnit",
+     "label": "Time unit",
+     "hint": "",
+     "default": "MINUTES"
+    },
+    {
+     "key": "endInterval",
+     "label": "Interval end",
+     "hint": "",
+     "default": 1
+    },
+    {
+     "key": "endIntervalTimeUnit",
+     "label": "Time unit",
+     "hint": "",
+     "default": "MINUTES"
+    },
+    {
+     "key": "startIntervalPattern",
+     "label": "Interval start",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "endIntervalPattern",
+     "label": "Interval end",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "fetchMode",
+     "label": "",
+     "hint": "",
+     "default": "FIRST"
+    },
+    {
+     "key": "aggregation",
+     "label": "Data aggregation function",
+     "hint": "",
+     "default": "NONE"
+    },
+    {
+     "key": "orderBy",
+     "label": "Order by timestamp",
+     "hint": "",
+     "default": "ASC"
+    },
+    {
+     "key": "limit",
+     "label": "Limit",
+     "hint": "Min limit value is 2, max - 1000. If you want to fetch a single entry, select fetch mode 'First' or 'Last'.",
+     "default": 1000
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetOriginatorFieldsNode",
+   "id": "originator_fields",
+   "name": "originator fields",
+   "group": "enrichment",
+   "description": "Adds message originator fields values into message or message metadata",
+   "details": "Fetches fields values specified in the mapping. If specified field is not part of originator fields it will be ignored. Useful when you need to retrieve originator fields and use them for further message processing.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeOriginatorFieldsConfig",
+   "defaults": {
+    "dataMapping": {
+     "name": "originatorName",
+     "type": "originatorType"
+    },
+    "ignoreNullStrings": false,
+    "fetchTo": "METADATA"
+   },
+   "fields": [
+    {
+     "key": "dataMapping",
+     "label": "Originator fields mapping",
+     "hint": "Target key fields support templatization. Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata."
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "METADATA"
+    },
+    {
+     "key": "ignoreNullStrings",
+     "label": "Skip empty fields",
+     "hint": "Fields with empty values will not be added to the output message/output metadata.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.metadata.TbGetTenantDetailsNode",
+   "id": "tenant_details",
+   "name": "tenant details",
+   "group": "enrichment",
+   "description": "Adds message originator tenant details into message or message metadata",
+   "details": "Useful when we need to retrieve contact information from your tenant such as email, phone, address, etc., for notifications via email, SMS, and other notification providers.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbEnrichmentNodeEntityDetailsConfig",
+   "defaults": {
+    "detailsList": [],
+    "fetchTo": "DATA"
+   },
+   "fields": [
+    {
+     "key": "detailsList",
+     "label": "Select details",
+     "hint": "",
+     "default": []
+    },
+    {
+     "key": "fetchTo",
+     "label": "",
+     "hint": "",
+     "default": "DATA"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.transform.TbTransformMsgNode",
+   "id": "script_transformation",
+   "name": "script",
+   "group": "transformation",
+   "description": "Transform message using script",
+   "details": "Transforms message payload and metadata using JavaScript or Rhai script",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeScriptConfig",
+   "defaults": {
+    "jsScript": "return {msg: msg, metadata: metadata, msgType: msgType};",
+    "rhaiScript": "#{msg: msg, metadata: metadata, msgType: msgType}",
+    "scriptLang": "JS"
+   },
+   "fields": [
+    {
+     "key": "scriptLang",
+     "label": "",
+     "hint": "",
+     "default": "JS"
+    },
+    {
+     "key": "jsScript",
+     "label": "",
+     "hint": "",
+     "default": "return {msg: msg, metadata: metadata, msgType: msgType};"
+    },
+    {
+     "key": "rhaiScript",
+     "label": "",
+     "hint": "",
+     "default": "#{msg: msg, metadata: metadata, msgType: msgType}"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.transform.TbChangeOriginatorNode",
+   "id": "change_originator",
+   "name": "change originator",
+   "group": "transformation",
+   "description": "Change message originator",
+   "details": "Changes message originator to related entity, customer, or tenant",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeChangeOriginatorConfig",
+   "defaults": {
+    "originatorSource": "CUSTOMER",
+    "relationsQuery": null
+   },
+   "fields": [
+    {
+     "key": "originatorSource",
+     "label": "New originator",
+     "hint": "",
+     "default": "CUSTOMER"
+    },
+    {
+     "key": "entityType",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "entityNamePattern",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "relationsQuery",
+     "label": "",
+     "hint": "",
+     "default": null
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.transform.TbRenameKeysNode",
+   "id": "rename_keys",
+   "name": "rename keys",
+   "group": "transformation",
+   "description": "Renames message or message metadata keys.",
+   "details": "Renames keys in the message or message metadata according to the provided mapping. If key to rename doesn't exist in the specified source (message or message metadata) it will be ignored.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeRenameKeysConfig",
+   "defaults": {
+    "renameKeysMapping": {
+     "temperatureCelsius": "temperature"
+    },
+    "renameIn": "DATA"
+   },
+   "fields": [
+    {
+     "key": "renameIn",
+     "label": "",
+     "hint": "",
+     "default": "DATA"
+    },
+    {
+     "key": "renameKeysMapping",
+     "label": "keys mapping",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.mail.TbMsgToEmailNode",
+   "id": "to_email",
+   "name": "to email",
+   "group": "transformation",
+   "description": "Transforms message to email message",
+   "details": "Transforms message to email message. If transformation completed successfully output message type will be set to <code>SEND_EMAIL</code>.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeToEmailConfig",
+   "defaults": {
+    "fromTemplate": "info@testmail.org",
+    "toTemplate": "${userEmail}",
+    "subjectTemplate": "Device ${deviceType} temperature high",
+    "bodyTemplate": "Device ${deviceName} has high temperature $[temperature]",
+    "mailBodyType": "false"
+   },
+   "fields": [
+    {
+     "key": "fromTemplate",
+     "label": "From",
+     "hint": "Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata.",
+     "default": "info@testmail.org"
+    },
+    {
+     "key": "toTemplate",
+     "label": "To",
+     "hint": "",
+     "default": "${userEmail}"
+    },
+    {
+     "key": "ccTemplate",
+     "label": "Cc",
+     "hint": ""
+    },
+    {
+     "key": "bccTemplate",
+     "label": "Bcc",
+     "hint": ""
+    },
+    {
+     "key": "subjectTemplate",
+     "label": "Subject",
+     "hint": "",
+     "default": "Device ${deviceType} temperature high"
+    },
+    {
+     "key": "mailBodyType",
+     "label": "Mail body type",
+     "hint": "",
+     "default": "false"
+    },
+    {
+     "key": "isHtmlTemplate",
+     "label": "Body type template",
+     "hint": "After template evaluation value should be true for HTML, and false for Plain text."
+    },
+    {
+     "key": "bodyTemplate",
+     "label": "Body",
+     "hint": "",
+     "default": "Device ${deviceName} has high temperature $[temperature]"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.transform.TbCopyKeysNode",
+   "id": "copy_keys",
+   "name": "copy key-value pairs",
+   "group": "transformation",
+   "description": "Copy key-value pairs",
+   "details": "Copies specified keys from message data to metadata or vice versa",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeCopyKeysConfig",
+   "defaults": {
+    "keys": [],
+    "from": "DATA",
+    "to": "METADATA",
+    "overwrite": true
+   },
+   "fields": [
+    {
+     "key": "copyFrom",
+     "label": "Copy key-values from",
+     "hint": ""
+    },
+    {
+     "key": "keys",
+     "label": "Keys",
+     "hint": "",
+     "default": []
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.transform.TbDeleteKeysNode",
+   "id": "delete_keys",
+   "name": "delete key-value pairs",
+   "group": "transformation",
+   "description": "Delete key-value pairs",
+   "details": "Deletes specified keys from message data, metadata, or both",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeDeleteKeysConfig",
+   "defaults": {
+    "keys": [],
+    "location": "DATA"
+   },
+   "fields": [
+    {
+     "key": "deleteFrom",
+     "label": "Delete key-values from",
+     "hint": ""
+    },
+    {
+     "key": "keys",
+     "label": "Keys",
+     "hint": "",
+     "default": []
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.transform.TbSplitArrayMsgNode",
+   "id": "split_array",
+   "name": "split array msg",
+   "group": "transformation",
+   "description": "Split array message into several messages",
+   "details": "Splits an array message into individual elements, with each element sent as a separate message. All outbound messages will have the same type and metadata as the original array message.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {},
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.util.TbMsgDeduplicationNode",
+   "id": "message_deduplication",
+   "name": "deduplication",
+   "group": "transformation",
+   "description": "Deduplicate messages for a configurable period based on a specified deduplication strategy.",
+   "details": "Deduplicates the messages of each originator over the deduplication interval. Strategy <b>FIRST</b> sends the first message of the interval, <b>LAST</b> the last one, and <b>ALL</b> one message of the chosen type whose body lists every message body under <code>messages</code>.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbTransformationNodeDeduplicationConfig",
+   "defaults": {
+    "interval": 60,
+    "strategy": "FIRST",
+    "outMsgType": null,
+    "maxPendingMsgs": 100,
+    "maxRetries": 3
+   },
+   "fields": [
+    {
+     "key": "interval",
+     "label": "Interval",
+     "hint": "Deduplication interval in seconds.",
+     "default": 60
+    },
+    {
+     "key": "strategy",
+     "label": "",
+     "hint": "",
+     "default": "FIRST"
+    },
+    {
+     "key": "outMsgType",
+     "label": "",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "maxPendingMsgs",
+     "label": "",
+     "hint": "Maximum number of messages that are stored in memory for each unique deduplication id.",
+     "default": 100
+    },
+    {
+     "key": "maxRetries",
+     "label": "",
+     "hint": "Maximum number of retries to push the deduplicated messages into the queue. 10 seconds delay is used between retries",
+     "default": 3
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.telemetry.TbMsgTimeseriesNode",
+   "id": "save_telemetry",
+   "name": "save time series",
+   "group": "action",
+   "description": "Saves time series data with a configurable TTL and according to configured processing strategies.",
+   "details": "",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeTimeseriesConfig",
+   "defaults": {
+    "defaultTTL": 0,
+    "skipLatestPersistence": false,
+    "useServerTs": false
+   },
+   "fields": [
+    {
+     "key": "isAdvanced",
+     "label": "Basic",
+     "hint": "Define how incoming messages are processed. Basic processing settings allow you to select preconfigured strategies, while Advanced settings allow you to select individual processing strategies for each action."
+    },
+    {
+     "key": "type",
+     "label": "Strategy",
+     "hint": ""
+    },
+    {
+     "key": "deduplicationIntervalSecs",
+     "label": "Deduplication interval",
+     "hint": ""
+    },
+    {
+     "key": "advanced",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "useServerTs",
+     "label": "Use server timestamp",
+     "hint": "Use the server’s current timestamp for time series data that lacks an explicit timestamp. This helps maintain proper ordering when processing messages from multiple sources or when messages arrive out of sequence.",
+     "default": false
+    },
+    {
+     "key": "defaultTTL",
+     "label": "Default TTL",
+     "hint": "Rule node will fetch Time-to-Live (TTL) value from the message metadata. If no value is present, it defaults to the TTL specified in the configuration. If the value is set to 0, the TTL from the tenant profile configuration will be applied.",
+     "default": 0
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.telemetry.TbMsgAttributesNode",
+   "id": "save_attributes",
+   "name": "save attributes",
+   "group": "action",
+   "description": "Saves attribute data with a configurable scope and according to configured processing strategies.",
+   "details": "",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeAttributesConfig",
+   "defaults": {
+    "scope": "SERVER_SCOPE"
+   },
+   "fields": [
+    {
+     "key": "isAdvanced",
+     "label": "Basic",
+     "hint": "Define how incoming messages are processed. Basic processing settings allow you to select preconfigured strategies, while Advanced settings allow you to select individual processing strategies for each action."
+    },
+    {
+     "key": "type",
+     "label": "Strategy",
+     "hint": ""
+    },
+    {
+     "key": "deduplicationIntervalSecs",
+     "label": "Deduplication interval",
+     "hint": ""
+    },
+    {
+     "key": "advanced",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "scope",
+     "label": "Attributes scope",
+     "hint": "Use the 'scope' metadata key to dynamically set the attribute scope per message. If provided, this overrides the scope set in the configuration.",
+     "default": "SERVER_SCOPE"
+    },
+    {
+     "key": "updateAttributesOnlyOnValueChange",
+     "label": "Save attributes only if the value changes",
+     "hint": "Updates the attributes on every incoming message disregarding if their value has changed. Increases API usage and reduces performance."
+    },
+    {
+     "key": "sendAttributesUpdatedNotification",
+     "label": "Send attributes updated notification",
+     "hint": "Send notification about updated attributes as a separate message to the rule engine queue."
+    },
+    {
+     "key": "notifyDevice",
+     "label": "Force notification to the device",
+     "hint": "If enabled, force notification to the device about shared attributes update. If disabled, the notification behavior is controlled by the 'notifyDevice' parameter from the incoming message metadata. To turn off the notification, the message metadata must contain the 'notifyDevice' parameter set to 'false'. Any other case will trigger the notification to the device."
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.telemetry.TbMsgDeleteAttributesNode",
+   "id": "delete_attributes",
+   "name": "delete attributes",
+   "group": "action",
+   "description": "Delete entity attributes",
+   "details": "Deletes specified attributes from the originator entity",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeDeleteAttributesConfig",
+   "defaults": {
+    "scope": "SERVER_SCOPE",
+    "keys": []
+   },
+   "fields": [
+    {
+     "key": "scope",
+     "label": "Attributes scope",
+     "hint": "Use the 'scope' metadata key to dynamically set the attribute scope per message. If provided, this overrides the scope set in the configuration.",
+     "default": "SERVER_SCOPE"
+    },
+    {
+     "key": "keys",
+     "label": "Attributes keys",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": []
+    },
+    {
+     "key": "sendAttributesDeletedNotification",
+     "label": "Send attributes deleted notification",
+     "hint": "Send notification about deleted attributes as a separate message to the rule engine queue."
+    },
+    {
+     "key": "notifyDevice",
+     "label": "Force notification to the device",
+     "hint": "If enabled, force notification to the device about shared attributes removal. If disabled, the notification behavior is controlled by the 'notifyDevice' parameter from the incoming message metadata. To turn on the notification, the message metadata must contain the 'notifyDevice' parameter set to 'true'. In any other case, the notification will not be triggered to the device."
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbCreateAlarmNode",
+   "id": "create_alarm",
+   "name": "create alarm",
+   "group": "action",
+   "description": "Create or update alarm",
+   "details": "Creates new alarm or updates existing alarm for the originator entity",
+   "outputs": [
+    "Created",
+    "Updated",
+    "False"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeCreateAlarmConfig",
+   "defaults": {
+    "scriptLang": "RHAI",
+    "alarmDetailsBuildJs": "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+    "alarmDetailsBuildTbel": "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+    "alarmDetailsBuildRhai": "let details = #{};\nif \"prevAlarmDetails\" in metadata {\n    details = parse_json(metadata[\"prevAlarmDetails\"]);\n    metadata.remove(\"prevAlarmDetails\");\n}\ndetails",
+    "alarmType": "General Alarm",
+    "severity": "CRITICAL",
+    "propagate": false,
+    "propagateToOwner": false,
+    "propagateToTenant": false,
+    "useMessageAlarmData": false,
+    "overwriteAlarmDetails": false,
+    "dynamicSeverity": false,
+    "relationTypes": []
+   },
+   "fields": [
+    {
+     "key": "useMessageAlarmData",
+     "label": "Use message alarm data",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "overwriteAlarmDetails",
+     "label": "Overwrite alarm details",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "scriptLang",
+     "label": "",
+     "hint": "",
+     "default": "RHAI"
+    },
+    {
+     "key": "alarmDetailsBuildJs",
+     "label": "",
+     "hint": "",
+     "default": "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;"
+    },
+    {
+     "key": "alarmDetailsBuildRhai",
+     "label": "",
+     "hint": "",
+     "default": "let details = #{};\nif \"prevAlarmDetails\" in metadata {\n    details = parse_json(metadata[\"prevAlarmDetails\"]);\n    metadata.remove(\"prevAlarmDetails\");\n}\ndetails"
+    },
+    {
+     "key": "alarmType",
+     "label": "Alarm type",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "General Alarm"
+    },
+    {
+     "key": "dynamicSeverity",
+     "label": "",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "severity",
+     "label": "Alarm severity",
+     "hint": "",
+     "default": "CRITICAL"
+    },
+    {
+     "key": "propagate",
+     "label": "Propagate alarm to related entities",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "propagateToOwner",
+     "label": "Propagate alarm to entity owner (Customer or Tenant)",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "propagateToTenant",
+     "label": "Propagate alarm to Tenant",
+     "hint": "",
+     "default": false
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbLogNode",
+   "id": "log",
+   "name": "log",
+   "group": "action",
+   "description": "Log message to system logs",
+   "details": "Logs message data and metadata to the system log",
+   "outputs": [
+    "Success"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeLogConfig",
+   "defaults": {
+    "scriptLang": "RHAI",
+    "jsScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+    "tbelScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+    "rhaiScript": "\"\\nIncoming message:\\n\" + stringify(msg) + \"\\nIncoming metadata:\\n\" + stringify(metadata)"
+   },
+   "fields": [
+    {
+     "key": "scriptLang",
+     "label": "",
+     "hint": "",
+     "default": "RHAI"
+    },
+    {
+     "key": "jsScript",
+     "label": "",
+     "hint": "",
+     "default": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);"
+    },
+    {
+     "key": "rhaiScript",
+     "label": "",
+     "hint": "",
+     "default": "\"\\nIncoming message:\\n\" + stringify(msg) + \"\\nIncoming metadata:\\n\" + stringify(metadata)"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.delay.TbMsgDelayNode",
+   "id": "delay",
+   "name": "delay (deprecated)",
+   "group": "action",
+   "description": "Delays incoming message (deprecated)",
+   "details": "Delays messages for a configurable period. Please note, this node acknowledges the message from the current queue (message will be removed from queue). Deprecated because the acknowledged message still stays in memory (to be delayed) and this does not guarantee that message will be processed even if the \"retry failures and timeouts\" processing strategy will be chosen.<br><br>Output connections: <code>Success</code>.",
+   "outputs": [
+    "Success"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeMsgDelayConfig",
+   "defaults": {
+    "periodInSeconds": 60,
+    "maxPendingMsgs": 1000,
+    "useMetadataPeriodInSecondsPatterns": false
+   },
+   "fields": [
+    {
+     "key": "useMetadataPeriodInSecondsPatterns",
+     "label": "",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "periodInSeconds",
+     "label": "Period in seconds",
+     "hint": "",
+     "default": 60
+    },
+    {
+     "key": "periodInSecondsPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body."
+    },
+    {
+     "key": "maxPendingMsgs",
+     "label": "",
+     "hint": "",
+     "default": 1000
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.debug.TbMsgGeneratorNode",
+   "id": "generator",
+   "name": "generator",
+   "group": "action",
+   "description": "Generate messages for testing",
+   "details": "Generates messages at configured rate for testing purposes",
+   "outputs": [
+    "Success"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeGeneratorConfig",
+   "defaults": {
+    "msgCount": 10,
+    "periodInSeconds": 1,
+    "originatorId": null,
+    "originatorType": "DEVICE",
+    "scriptLang": "JS",
+    "jsScript": "var msg = { temp: 42, humidity: 77 };\nvar metadata = { data: 40 };\nvar msgType = \"POST_TELEMETRY_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+    "rhaiScript": "let msg = #{temp: 42, humidity: 77};\nlet metadata = #{data: \"40\"};\nlet msgType = \"POST_TELEMETRY_REQUEST\";\n\n#{msg: msg, metadata: metadata, msgType: msgType}"
+   },
+   "fields": [
+    {
+     "key": "msgCount",
+     "label": "Generated messages limit (0 - unlimited)",
+     "hint": "",
+     "default": 10
+    },
+    {
+     "key": "periodInSeconds",
+     "label": "Generation frequency in seconds",
+     "hint": "",
+     "default": 1
+    },
+    {
+     "key": "originator",
+     "label": "Originator",
+     "hint": ""
+    },
+    {
+     "key": "jsScript",
+     "label": "Rhai",
+     "hint": "",
+     "default": "var msg = { temp: 42, humidity: 77 };\nvar metadata = { data: 40 };\nvar msgType = \"POST_TELEMETRY_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };"
+    },
+    {
+     "key": "scriptLang",
+     "label": "Rhai",
+     "hint": "",
+     "default": "JS"
+    },
+    {
+     "key": "rhaiScript",
+     "label": "Rhai",
+     "hint": "",
+     "default": "let msg = #{temp: 42, humidity: 77};\nlet metadata = #{data: \"40\"};\nlet msgType = \"POST_TELEMETRY_REQUEST\";\n\n#{msg: msg, metadata: metadata, msgType: msgType}"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbMsgCountNode",
+   "id": "message_count",
+   "name": "message count",
+   "group": "action",
+   "description": "Count incoming messages",
+   "details": "Count incoming messages for specified interval and produces POST_TELEMETRY_REQUEST msg with messages count.<br><br>Output connections: <code>Success</code>.",
+   "outputs": [
+    "Success"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeMsgCountConfig",
+   "defaults": {
+    "telemetryPrefix": "messageCount",
+    "interval": 1
+   },
+   "fields": [
+    {
+     "key": "interval",
+     "label": "Interval in seconds",
+     "hint": "",
+     "default": 1
+    },
+    {
+     "key": "telemetryPrefix",
+     "label": "Output time series key prefix",
+     "hint": "",
+     "default": "messageCount"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.integration.TbIntegrationDownlinkNode",
+   "id": "integration_downlink",
+   "name": "integration downlink",
+   "group": "action",
+   "description": "Sends the message out through an integration downlink",
+   "details": "Runs the target integration's downlink data converter (encoder) to produce the payload and publishes it through the integration's client (MQTT). The integration may be selected in the node config or supplied per-message via metadata <code>integrationId</code>.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeIntegrationDownlinkConfig",
+   "defaults": {
+    "integrationId": "",
+    "qos": 1
+   },
+   "fields": [
+    {
+     "key": "integrationId",
+     "label": "Name",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "qos",
+     "label": "0 - At most once",
+     "hint": "",
+     "default": 1
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.rpc.TbSendRPCRequestNode",
+   "id": "rpc_call_request",
+   "name": "rpc call request",
+   "group": "action",
+   "description": "Sends RPC call to device",
+   "details": "Expects messages with \"method\" and \"params\". Will forward response from device to next nodes. If the RPC call request is originated by REST API call from user, will forward the response to user immediately.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeRpcRequestConfig",
+   "defaults": {
+    "timeoutInSeconds": 60
+   },
+   "fields": [
+    {
+     "key": "timeoutInSeconds",
+     "label": "Timeout in seconds",
+     "hint": "",
+     "default": 60
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.profile.TbDeviceProfileNode",
+   "id": "device_profile",
+   "name": "device profile",
+   "group": "action",
+   "description": "Process device messages based on device profile settings",
+   "details": "Create and clear alarms based on alarm rules defined in device profile. The output relation type is either 'Alarm Created', 'Alarm Updated', 'Alarm Severity Updated' and 'Alarm Cleared' or simply 'Success' if no alarms were affected.",
+   "outputs": [
+    "Success",
+    "Failure",
+    "Alarm Created",
+    "Alarm Updated",
+    "Alarm Severity Updated",
+    "Alarm Cleared"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeDeviceProfileConfig",
+   "defaults": {
+    "persistAlarmRulesState": false,
+    "fetchToData": false
+   },
+   "fields": [
+    {
+     "key": "persistAlarmRulesState",
+     "label": "Persist state of alarm rules",
+     "hint": "If enabled, the rule node will store the state of processing to the database.",
+     "default": false
+    },
+    {
+     "key": "fetchAlarmRulesStateOnStart",
+     "label": "Fetch state of alarm rules",
+     "hint": "If enabled, the rule node will restore the state of processing on initialization and ensure that alarms are raised even after server restarts. Otherwise, the state will be restored when the first message from the device arrives."
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbAssignToCustomerNode",
+   "id": "assign_to_customer",
+   "name": "assign to customer",
+   "group": "action",
+   "description": "Assign entity to customer",
+   "details": "Assigns the originator entity to a customer",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeAssignToCustomerConfig",
+   "defaults": {
+    "customerNamePattern": "",
+    "createCustomerIfNotExists": false
+   },
+   "fields": [
+    {
+     "key": "customerNamePattern",
+     "label": "",
+     "hint": "Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata.",
+     "default": ""
+    },
+    {
+     "key": "createCustomerIfNotExists",
+     "label": "Create new customer if it doesn't exist",
+     "hint": "",
+     "default": false
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.telemetry.TbCalculatedFieldsNode",
+   "id": "calculated_fields",
+   "name": "calculated fields",
+   "group": "action",
+   "description": "Pushes incoming messages to calculated fields service",
+   "details": "Node enables the processing of calculated fields without persisting incoming messages to the database. By default, the processing of calculated fields is triggered by the <b>save attributes</b> and <b>save time series</b> nodes. This rule node accepts the same messages as these nodes but allows you to trigger the processing of calculated fields independently, ensuring that derived data can be computed and utilized in real time without storing the original message in the database.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {},
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbClearAlarmNode",
+   "id": "clear_alarm",
+   "name": "clear alarm",
+   "group": "action",
+   "description": "Clear existing alarm",
+   "details": "Clears an existing alarm for the originator entity",
+   "outputs": [
+    "Cleared",
+    "False",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeClearAlarmConfig",
+   "defaults": {
+    "scriptLang": "RHAI",
+    "alarmDetailsBuildJs": "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+    "alarmDetailsBuildTbel": "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    metadata.remove('prevAlarmDetails');\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;",
+    "alarmDetailsBuildRhai": "let details = #{};\nif \"prevAlarmDetails\" in metadata {\n    details = parse_json(metadata[\"prevAlarmDetails\"]);\n    metadata.remove(\"prevAlarmDetails\");\n}\ndetails",
+    "alarmType": "General Alarm"
+   },
+   "fields": [
+    {
+     "key": "scriptLang",
+     "label": "",
+     "hint": "",
+     "default": "RHAI"
+    },
+    {
+     "key": "alarmDetailsBuildJs",
+     "label": "",
+     "hint": "",
+     "default": "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    //remove prevAlarmDetails from metadata\n    delete metadata.prevAlarmDetails;\n    //now metadata is the same as it comes IN this rule node\n}\n\n\nreturn details;"
+    },
+    {
+     "key": "alarmDetailsBuildRhai",
+     "label": "",
+     "hint": "",
+     "default": "let details = #{};\nif \"prevAlarmDetails\" in metadata {\n    details = parse_json(metadata[\"prevAlarmDetails\"]);\n    metadata.remove(\"prevAlarmDetails\");\n}\ndetails"
+    },
+    {
+     "key": "alarmType",
+     "label": "Alarm type",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "General Alarm"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbCopyAttributesToEntityViewNode",
+   "id": "copy_to_entity_view",
+   "name": "copy to view",
+   "group": "action",
+   "description": "Copy attributes from asset/device to entity view and changes message originator to related entity view",
+   "details": "Copy attributes from asset/device to related entity view according to entity view configuration. Copy will be done only for attributes that are between start and end dates and according to attribute keys configuration. Changes message originator to related entity view and produces new messages according to count of updated entity views.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {},
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbCreateRelationNode",
+   "id": "create_relation",
+   "name": "create relation",
+   "group": "action",
+   "description": "Create entity relation",
+   "details": "Creates a relation between the originator and another entity",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeCreateRelationConfig",
+   "defaults": {
+    "direction": "FROM",
+    "entityType": "DEVICE",
+    "entityNamePattern": "",
+    "entityTypePattern": null,
+    "relationType": "Contains",
+    "createEntityIfNotExists": false,
+    "removeCurrentRelations": false,
+    "changeOriginatorToRelatedEntity": false
+   },
+   "fields": [
+    {
+     "key": "direction",
+     "label": "Direction",
+     "hint": "",
+     "default": "FROM"
+    },
+    {
+     "key": "relationType",
+     "label": "",
+     "hint": "",
+     "default": "Contains"
+    },
+    {
+     "key": "entityType",
+     "label": "",
+     "hint": "",
+     "default": "DEVICE"
+    },
+    {
+     "key": "entityNamePattern",
+     "label": "",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "entityTypePattern",
+     "label": "Profile name",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "createEntityIfNotExists",
+     "label": "Create new entity if it doesn't exist",
+     "hint": "If enabled, a new entity with specified parameters will be created unless it already exists. Existing entities will be used as is for relation.",
+     "default": false
+    },
+    {
+     "key": "removeCurrentRelations",
+     "label": "Remove current relations",
+     "hint": "Removes current relations from the originator of the incoming message based on direction and type.",
+     "default": false
+    },
+    {
+     "key": "changeOriginatorToRelatedEntity",
+     "label": "Change originator to related entity",
+     "hint": "Used to process submitted message as a message from another entity.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbDeleteRelationNode",
+   "id": "delete_relation",
+   "name": "delete relation",
+   "group": "action",
+   "description": "Delete entity relation",
+   "details": "Deletes a relation between entities",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeDeleteRelationConfig",
+   "defaults": {
+    "deleteForSingleEntity": false,
+    "direction": "FROM",
+    "entityType": null,
+    "entityNamePattern": "",
+    "relationType": "Contains"
+   },
+   "fields": [
+    {
+     "key": "direction",
+     "label": "Direction",
+     "hint": "",
+     "default": "FROM"
+    },
+    {
+     "key": "relationType",
+     "label": "",
+     "hint": "",
+     "default": "Contains"
+    },
+    {
+     "key": "deleteForSingleEntity",
+     "label": "Delete relation with specific entity",
+     "hint": "If enabled, will delete the relation with just one specific entity. Otherwise, the relation will be removed with all matching entities.",
+     "default": false
+    },
+    {
+     "key": "entityType",
+     "label": "",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "entityNamePattern",
+     "label": "",
+     "hint": "",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbDeviceStateNode",
+   "id": "device_state",
+   "name": "device state",
+   "group": "action",
+   "description": "Track device connectivity state",
+   "details": "Monitors device connectivity and updates state attributes",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeDeviceStateConfig",
+   "defaults": {
+    "event": "ACTIVITY_EVENT"
+   },
+   "fields": [
+    {
+     "key": "event",
+     "label": "Select device connectivity event",
+     "hint": "",
+     "default": "ACTIVITY_EVENT"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.geo.TbGpsGeofencingEventsNode",
+   "id": "gps_geofencing_events",
+   "name": "gps geofencing events",
+   "group": "action",
+   "description": "Generate GPS geofencing events",
+   "details": "Generates events when GPS location enters or exits defined geofence areas",
+   "outputs": [
+    "Entered",
+    "Left",
+    "Inside",
+    "Outside",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeGpsGeofencingConfig",
+   "defaults": {
+    "latitudeKeyName": "latitude",
+    "longitudeKeyName": "longitude",
+    "perimeterType": "POLYGON",
+    "fetchPerimeterInfoFromMessageMetadata": false,
+    "perimeterKeyName": "ss_perimeter",
+    "rangeUnit": "METER",
+    "polygonsDefinition": "",
+    "reportPresenceStatusOnEachMessage": true,
+    "minInsideDuration": 1,
+    "minInsideDurationTimeUnit": "MINUTES",
+    "minOutsideDuration": 1,
+    "minOutsideDurationTimeUnit": "MINUTES"
+   },
+   "fields": [
+    {
+     "key": "latitudeKeyName",
+     "label": "Latitude field name",
+     "hint": "",
+     "default": "latitude"
+    },
+    {
+     "key": "longitudeKeyName",
+     "label": "Longitude field name",
+     "hint": "",
+     "default": "longitude"
+    },
+    {
+     "key": "perimeterType",
+     "label": "Perimeter type",
+     "hint": "",
+     "default": "POLYGON"
+    },
+    {
+     "key": "fetchPerimeterInfoFromMessageMetadata",
+     "label": "Fetch perimeter information from metadata",
+     "hint": "If perimeter type is set to 'Polygon' the value of metadata field '{{perimeterKeyName}}' will be set as perimeter definition without additional parsing of the value. Otherwise, if perimeter type is set to 'Circle' the value of '{{perimeterKeyName}}' metadata field will be parsed to extract 'latitude', 'longitude',  'radius', 'radiusUnit' fields that uses for circle perimeter definition.",
+     "default": false
+    },
+    {
+     "key": "perimeterKeyName",
+     "label": "Perimeter key name",
+     "hint": "Metadata field name that includes perimeter information.",
+     "default": "ss_perimeter"
+    },
+    {
+     "key": "centerLatitude",
+     "label": "Center latitude",
+     "hint": ""
+    },
+    {
+     "key": "centerLongitude",
+     "label": "Center longitude",
+     "hint": ""
+    },
+    {
+     "key": "range",
+     "label": "Range",
+     "hint": ""
+    },
+    {
+     "key": "rangeUnit",
+     "label": "Range units",
+     "hint": "",
+     "default": "METER"
+    },
+    {
+     "key": "polygonsDefinition",
+     "label": "Polygon definition",
+     "hint": "Use the following format for manual definition of polygon: [[lat1,lon1],[lat2,lon2], ... ,[latN,lonN]].",
+     "default": ""
+    },
+    {
+     "key": "reportPresenceStatusOnEachMessage",
+     "label": "Presence monitoring strategy",
+     "hint": "",
+     "default": true
+    },
+    {
+     "key": "minInsideDuration",
+     "label": "",
+     "hint": "",
+     "default": 1
+    },
+    {
+     "key": "minInsideDurationTimeUnit",
+     "label": "",
+     "hint": "",
+     "default": "MINUTES"
+    },
+    {
+     "key": "minOutsideDuration",
+     "label": "",
+     "hint": "",
+     "default": 1
+    },
+    {
+     "key": "minOutsideDurationTimeUnit",
+     "label": "",
+     "hint": "",
+     "default": "MINUTES"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.rpc.TbSendRPCReplyNode",
+   "id": "rpc_reply",
+   "name": "rpc call reply",
+   "group": "action",
+   "description": "Sends reply to RPC call from device",
+   "details": "Expects messages with any message type. Will forward message body to the device.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeRpcReplyConfig",
+   "defaults": {
+    "serviceIdMetaDataAttribute": "serviceId",
+    "sessionIdMetaDataAttribute": "sessionId",
+    "requestIdMetaDataAttribute": "requestId"
+   },
+   "fields": [
+    {
+     "key": "serviceIdMetaDataAttribute",
+     "label": "Service Id",
+     "hint": "",
+     "default": "serviceId"
+    },
+    {
+     "key": "sessionIdMetaDataAttribute",
+     "label": "Session Id",
+     "hint": "",
+     "default": "sessionId"
+    },
+    {
+     "key": "requestIdMetaDataAttribute",
+     "label": "Request Id",
+     "hint": "",
+     "default": "requestId"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbSendRestApiCallReplyNode",
+   "id": "rest_api_call_reply",
+   "name": "rest call reply",
+   "group": "action",
+   "description": "Sends reply to REST API call to rule engine",
+   "details": "Expects messages with any message type. Forwards incoming message as a reply to REST API call sent to rule engine.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeSendRestApiCallReplyConfig",
+   "defaults": {
+    "serviceIdMetaDataAttribute": "serviceId",
+    "sessionIdMetaDataAttribute": "sessionId",
+    "requestIdMetaDataAttribute": "requestId"
+   },
+   "fields": [
+    {
+     "key": "serviceIdMetaDataAttribute",
+     "label": "Service Id",
+     "hint": "",
+     "default": "serviceId"
+    },
+    {
+     "key": "requestIdMetaDataAttribute",
+     "label": "Request Id",
+     "hint": "",
+     "default": "requestId"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.math.TbMathNode",
+   "id": "math_function",
+   "name": "math function",
+   "group": "action",
+   "description": "Apply math function and save the result into the message and/or database",
+   "details": "Supports math operations like: ADD, SUB, MULT, DIV, etc and functions: SIN, COS, TAN, SEC, etc. Use 'CUSTOM' operation to specify complex math expressions. You may use constant, message field, metadata field, attribute, and latest time-series as an arguments values. The result of the function may be also stored to message field, metadata field, attribute or time-series value. Primary use case for this rule node is to take one or more values from the database and modify them based on data from the message. Alternative use case is the replacement of simple JS script nodes with more light-weight and performant implementation.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeMathFunctionConfig",
+   "defaults": {
+    "operation": "CUSTOM",
+    "customFunction": "(x - 32) / 1.8",
+    "arguments": [
+     {
+      "name": "x",
+      "type": "MESSAGE_BODY",
+      "key": "temperature"
+     }
+    ],
+    "result": {
+     "type": "MESSAGE_BODY",
+     "key": "temperatureCelsius",
+     "resultValuePrecision": 2,
+     "addToBody": false,
+     "addToMetadata": false
+    }
+   },
+   "fields": [
+    {
+     "key": "operation",
+     "label": "",
+     "hint": "",
+     "default": "CUSTOM"
+    },
+    {
+     "key": "arguments",
+     "label": "Arguments",
+     "hint": "",
+     "default": [
+      {
+       "name": "x",
+       "type": "MESSAGE_BODY",
+       "key": "temperature"
+      }
+     ]
+    },
+    {
+     "key": "customFunction",
+     "label": "Mathematical Expression",
+     "hint": "Specify a mathematical expression to evaluate. Default expression demonstrates how to transform Fahrenheit to Celsius",
+     "default": "(x - 32) / 1.8"
+    },
+    {
+     "key": "type",
+     "label": "Type",
+     "hint": "",
+     "default": "MESSAGE_BODY"
+    },
+    {
+     "key": "attributeScope",
+     "label": "Attribute scope",
+     "hint": ""
+    },
+    {
+     "key": "key",
+     "label": "Key",
+     "hint": "This field support templatization. Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata.",
+     "default": "temperatureCelsius"
+    },
+    {
+     "key": "resultValuePrecision",
+     "label": "Number of digits after floating point",
+     "hint": "Use 0 to convert result to integer",
+     "default": 2
+    },
+    {
+     "key": "addToBody",
+     "label": "",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "addToMetadata",
+     "label": "",
+     "hint": "",
+     "default": false
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbUnassignFromCustomerNode",
+   "id": "unassign_from_customer",
+   "name": "unassign from customer",
+   "group": "action",
+   "description": "Unassign message originator entity from customer",
+   "details": "If the message originator is not assigned to any customer, rule node will do nothing.<br><br>If the incoming message originator is a dashboard, will try to search for the customer by title specified in the configuration. If customer doesn't exist, the exception will be thrown. Otherwise will unassign the dashboard from retrieved customer.<br><br>Other entities can be assigned only to one customer, so specified customer title in the configuration will be ignored if the originator isn't a dashboard.<br><br>Output connections: <code>Success</code>, <code>Failure</code>.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeUnAssignToCustomerConfig",
+   "defaults": {
+    "customerNamePattern": "",
+    "unassignFromCustomer": false
+   },
+   "fields": [
+    {
+     "key": "unassignFromCustomer",
+     "label": "Unassign from specific customer if originator is dashboard",
+     "hint": "Only dashboards can be assigned to multiple customers at once. \nIf the message originator is a dashboard, you need to explicitly specify the customer's title to unassign from.",
+     "default": false
+    },
+    {
+     "key": "customerNamePattern",
+     "label": "",
+     "hint": "Use $[messageKey] to extract value from the message and ${metadataKey} to extract value from the metadata.",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.edge.TbMsgPushToEdgeNode",
+   "id": "push_to_edge",
+   "name": "push to edge",
+   "group": "action",
+   "description": "Push message to Edge",
+   "details": "Pushes messages to Edge instances for edge computing synchronization",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodePushToEdgeConfig",
+   "defaults": {
+    "edgeNamePattern": ".*",
+    "scope": "SERVER_SCOPE"
+   },
+   "fields": [
+    {
+     "key": "scope",
+     "label": "Attributes scope",
+     "hint": "Use the 'scope' metadata key to dynamically set the attribute scope per message. If provided, this overrides the scope set in the configuration.",
+     "default": "SERVER_SCOPE"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbSynchronizationStartNode",
+   "id": "synchronization_start",
+   "name": "synchronization start",
+   "group": "action",
+   "description": "This Node is now deprecated. Use \"Checkpoint\" instead.",
+   "details": "This node should be used together with \"synchronization end\" node. This node will put messages into queue based on message originator id. Subsequent messages will not be processed until the previous message processing is completed or timeout event occurs. Size of the queue per originator and timeout values are configurable on a system level.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {},
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbSynchronizationEndNode",
+   "id": "synchronization_end",
+   "name": "synchronization end",
+   "group": "action",
+   "description": "This Node is now deprecated. Use \"Checkpoint\" instead.",
+   "details": "",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {},
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbCheckpointNode",
+   "id": "checkpoint",
+   "name": "checkpoint",
+   "group": "action",
+   "description": "Store intermediate processing state",
+   "details": "Checkpoints message processing state for fault tolerance and recovery",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "queueName": "Main"
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.action.TbAnalyticsNode",
+   "id": "analytics",
+   "name": "analytics",
+   "group": "action",
+   "description": "Sends the message to an analytics pipeline.",
+   "details": "",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodeAnalyticsConfig",
+   "defaults": {
+    "pipelineId": ""
+   },
+   "fields": [
+    {
+     "key": "pipelineId",
+     "label": "Analytics Pipeline",
+     "hint": "Select the analytics pipeline to execute on incoming message data",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.rest.TbRestApiCallNode",
+   "id": "rest_api_call",
+   "name": "rest api call",
+   "group": "external",
+   "description": "Make REST API call",
+   "details": "Invokes REST API call to external server",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeRestApiCallConfig",
+   "defaults": {
+    "restEndpointUrlPattern": "http://localhost:8080/api",
+    "requestMethod": "POST",
+    "headers": {},
+    "useSimpleClientHttpFactory": false,
+    "ignoreRequestBody": false,
+    "enableProxy": false,
+    "useSystemProxyProperties": false,
+    "proxyHost": null,
+    "proxyPort": null,
+    "proxyUser": null,
+    "proxyPassword": null,
+    "proxyScheme": "http",
+    "readTimeoutMs": 0,
+    "maxParallelRequestsCount": 0,
+    "credentials": {
+     "type": "anonymous"
+    }
+   },
+   "fields": [
+    {
+     "key": "restEndpointUrlPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "http://localhost:8080/api"
+    },
+    {
+     "key": "requestMethod",
+     "label": "Request method",
+     "hint": "",
+     "default": "POST"
+    },
+    {
+     "key": "enableProxy",
+     "label": "Enable proxy",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "useSimpleClientHttpFactory",
+     "label": "Use simple client HTTP factory",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "parseToPlainText",
+     "label": "Parse to plain text",
+     "hint": "If selected, request body message payload will be transformed from JSON string to plain text, e.g. msg = \"Hello,\\t\"world\"\" will be parsed to Hello, \"world\""
+    },
+    {
+     "key": "ignoreRequestBody",
+     "label": "Without request body",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "useSystemProxyProperties",
+     "label": "Use system proxy properties",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "proxyScheme",
+     "label": "Proxy scheme",
+     "hint": "",
+     "default": "http"
+    },
+    {
+     "key": "proxyHost",
+     "label": "Proxy host",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "proxyPort",
+     "label": "Proxy port",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "proxyUser",
+     "label": "Proxy user",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "proxyPassword",
+     "label": "Proxy password",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "readTimeoutMs",
+     "label": "Read timeout in millis",
+     "hint": "The value of 0 means an infinite timeout",
+     "default": 0
+    },
+    {
+     "key": "maxParallelRequestsCount",
+     "label": "",
+     "hint": "The value of 0 specifies no limit in parallel processing",
+     "default": 0
+    },
+    {
+     "key": "maxInMemoryBufferSizeInKb",
+     "label": "",
+     "hint": "The maximum amount of memory allocated for buffering data when decoding or encoding HTTP messages, such as JSON or XML payloads"
+    },
+    {
+     "key": "headers",
+     "label": "Header",
+     "hint": ""
+    },
+    {
+     "key": "credentials",
+     "label": "",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.mail.TbSendEmailNode",
+   "id": "send_email",
+   "name": "send email",
+   "group": "external",
+   "description": "Send email",
+   "details": "Sends email message using SMTP server",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeSendEmailConfig",
+   "defaults": {
+    "useSystemSmtpSettings": true,
+    "smtpHost": null,
+    "smtpPort": null,
+    "username": null,
+    "password": null,
+    "smtpProtocol": "smtp",
+    "timeout": 10000,
+    "enableTls": false,
+    "tlsVersion": "TLSv1.2",
+    "enableProxy": false
+   },
+   "fields": [
+    {
+     "key": "useSystemSmtpSettings",
+     "label": "Use system SMTP settings",
+     "hint": "",
+     "default": true
+    },
+    {
+     "key": "smtpProtocol",
+     "label": "Protocol",
+     "hint": "",
+     "default": "smtp"
+    },
+    {
+     "key": "smtpHost",
+     "label": "SMTP host",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "smtpPort",
+     "label": "SMTP port",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "timeout",
+     "label": "Timeout ms",
+     "hint": "",
+     "default": 10000
+    },
+    {
+     "key": "enableTls",
+     "label": "Enable TLS",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "tlsVersion",
+     "label": "TLS version",
+     "hint": "",
+     "default": "TLSv1.2"
+    },
+    {
+     "key": "enableProxy",
+     "label": "Enable proxy",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "proxyHost",
+     "label": "Proxy host",
+     "hint": ""
+    },
+    {
+     "key": "proxyPort",
+     "label": "Proxy port",
+     "hint": ""
+    },
+    {
+     "key": "proxyUser",
+     "label": "Proxy user",
+     "hint": ""
+    },
+    {
+     "key": "proxyPassword",
+     "label": "Proxy password",
+     "hint": ""
+    },
+    {
+     "key": "username",
+     "label": "Enter username",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "password",
+     "label": "Enter password",
+     "hint": "",
+     "default": null
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.sms.TbSendSmsNode",
+   "id": "send_sms",
+   "name": "send sms",
+   "group": "external",
+   "description": "Send SMS message",
+   "details": "Sends SMS using configured SMS provider",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeSendSmsConfig",
+   "defaults": {
+    "useSystemSmsSettings": true,
+    "smsProviderConfiguration": null
+   },
+   "fields": [
+    {
+     "key": "numbersToTemplate",
+     "label": "Phone Numbers To Template",
+     "hint": "Comma separated Phone Numbers, use $&#123;metadataKey&#125; for value from metadata, $[messageKey] for value from message body"
+    },
+    {
+     "key": "smsMessageTemplate",
+     "label": "SMS message Template",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body."
+    },
+    {
+     "key": "useSystemSmsSettings",
+     "label": "Use system SMS provider settings",
+     "hint": "",
+     "default": true
+    },
+    {
+     "key": "smsProviderConfiguration",
+     "label": "",
+     "hint": "",
+     "default": null
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.kafka.TbKafkaNode",
+   "id": "kafka_publish",
+   "name": "kafka",
+   "group": "external",
+   "description": "Publish to Kafka",
+   "details": "Publishes message to Kafka topic",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeKafkaConfig",
+   "defaults": {
+    "topicPattern": "my-topic",
+    "bootstrapServers": "localhost:9092",
+    "retries": 0,
+    "batchSize": 16384,
+    "linger": 0,
+    "bufferMemory": 33554432,
+    "acks": "all",
+    "keySerializer": "org.apache.kafka.common.serialization.StringSerializer",
+    "valueSerializer": "org.apache.kafka.common.serialization.StringSerializer",
+    "otherProperties": {},
+    "addMetadataKeyValuesAsKafkaHeaders": false
+   },
+   "fields": [
+    {
+     "key": "topicPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "my-topic"
+    },
+    {
+     "key": "keyPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body."
+    },
+    {
+     "key": "bootstrapServers",
+     "label": "Bootstrap servers",
+     "hint": "",
+     "default": "localhost:9092"
+    },
+    {
+     "key": "retries",
+     "label": "Automatically retry times if fails",
+     "hint": "",
+     "default": 0
+    },
+    {
+     "key": "batchSize",
+     "label": "Produces batch size in bytes",
+     "hint": "",
+     "default": 16384
+    },
+    {
+     "key": "linger",
+     "label": "Time to buffer locally (ms)",
+     "hint": "",
+     "default": 0
+    },
+    {
+     "key": "bufferMemory",
+     "label": "Client buffer max size in bytes",
+     "hint": "",
+     "default": 33554432
+    },
+    {
+     "key": "acks",
+     "label": "Number of acknowledgments",
+     "hint": "",
+     "default": "all"
+    },
+    {
+     "key": "otherProperties",
+     "label": "Key",
+     "hint": ""
+    },
+    {
+     "key": "addMetadataKeyValuesAsKafkaHeaders",
+     "label": "",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "kafkaHeadersCharset",
+     "label": "Charset encoding",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.mqtt.TbMqttNode",
+   "id": "mqtt_publish",
+   "name": "mqtt",
+   "group": "external",
+   "description": "Publish to MQTT broker",
+   "details": "Publishes message to external MQTT broker",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeMqttConfig",
+   "defaults": {
+    "topicPattern": "my-topic",
+    "host": "localhost",
+    "port": 1883,
+    "connectTimeoutSec": 10,
+    "clientId": null,
+    "ssl": false,
+    "credentials": {
+     "type": "anonymous"
+    }
+   },
+   "fields": [
+    {
+     "key": "topicPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "my-topic"
+    },
+    {
+     "key": "host",
+     "label": "Host",
+     "hint": "",
+     "default": "localhost"
+    },
+    {
+     "key": "port",
+     "label": "Port",
+     "hint": "",
+     "default": 1883
+    },
+    {
+     "key": "connectTimeoutSec",
+     "label": "Connection timeout (sec)",
+     "hint": "",
+     "default": 10
+    },
+    {
+     "key": "clientId",
+     "label": "Client ID",
+     "hint": "Optional. Leave empty for auto-generated Client ID. Be careful when specifying the Client ID. Majority of the MQTT brokers will not allow multiple connections with the same Client ID. To connect to such brokers, your mqtt Client ID must be unique. When platform is running in a micro-services mode, the copy of rule node is launched in each micro-service. This will automatically lead to multiple mqtt clients with the same ID and may cause failures of the rule node. To avoid such failures enable \"Add Service ID as suffix to Client ID\" option below.",
+     "default": null
+    },
+    {
+     "key": "appendClientIdSuffix",
+     "label": "Add Service ID as suffix to Client ID",
+     "hint": ""
+    },
+    {
+     "key": "parseToPlainText",
+     "label": "Parse to plain text",
+     "hint": "If selected, request body message payload will be transformed from JSON string to plain text, e.g. msg = \"Hello,\\t\"world\"\" will be parsed to Hello, \"world\""
+    },
+    {
+     "key": "protocolVersion",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "cleanSession",
+     "label": "Clean session",
+     "hint": ""
+    },
+    {
+     "key": "retainedMessage",
+     "label": "Retained",
+     "hint": ""
+    },
+    {
+     "key": "ssl",
+     "label": "Enable SSL",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "credentials",
+     "label": "",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.aws.sns.TbSnsNode",
+   "id": "aws_sns",
+   "name": "aws sns",
+   "group": "external",
+   "description": "Publish to AWS SNS",
+   "details": "Publishes message to AWS SNS topic",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeSnsConfig",
+   "defaults": {
+    "topicArnPattern": "arn:aws:sns:us-east-1:123456789012:MyTopic",
+    "accessKeyId": null,
+    "secretAccessKey": null,
+    "region": "us-east-1"
+   },
+   "fields": [
+    {
+     "key": "topicArnPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "arn:aws:sns:us-east-1:123456789012:MyTopic"
+    },
+    {
+     "key": "accessKeyId",
+     "label": "AWS Access Key ID",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "secretAccessKey",
+     "label": "AWS Secret Access Key",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "region",
+     "label": "AWS Region",
+     "hint": "",
+     "default": "us-east-1"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.notification.TbNotificationNode",
+   "id": "push_notification",
+   "name": "send notification",
+   "group": "external",
+   "description": "Send notification to users",
+   "details": "Sends notification via configured delivery methods",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeNotificationConfig",
+   "defaults": {
+    "notificationTemplateId": null,
+    "targets": []
+   },
+   "fields": [
+    {
+     "key": "templateId",
+     "label": "",
+     "hint": ""
+    },
+    {
+     "key": "targets",
+     "label": "Recipients",
+     "hint": "",
+     "default": []
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.notification.TbSlackNode",
+   "id": "slack_notification",
+   "name": "send slack",
+   "group": "external",
+   "description": "Send Slack notification",
+   "details": "Sends notification to Slack channel",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeSlackConfig",
+   "defaults": {
+    "messageTemplate": "Device ${deviceName} sent $[*]",
+    "useSystemSettings": true,
+    "botToken": null,
+    "conversationType": "PUBLIC_CHANNEL",
+    "conversation": null
+   },
+   "fields": [
+    {
+     "key": "messageTemplate",
+     "label": "Message template",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "Device ${deviceName} sent $[*]"
+    },
+    {
+     "key": "useSystemSettings",
+     "label": "Use system slack settings",
+     "hint": "",
+     "default": true
+    },
+    {
+     "key": "botToken",
+     "label": "Slack API token",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "conversationType",
+     "label": "",
+     "hint": "",
+     "default": "PUBLIC_CHANNEL"
+    },
+    {
+     "key": "conversation",
+     "label": "",
+     "hint": "",
+     "default": null
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.notification.TbMsTeamsNode",
+   "id": "teams_notification",
+   "name": "microsoft teams",
+   "group": "external",
+   "description": "Send Microsoft Teams notification",
+   "details": "Sends notification to Microsoft Teams channel using webhook",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeMsTeamsConfig",
+   "defaults": {
+    "webhookUrl": "",
+    "title": "",
+    "messageTemplate": "Device ${deviceName} sent $[*]",
+    "themeColor": "",
+    "useOldApi": null,
+    "buttonText": "",
+    "buttonUrl": ""
+   },
+   "fields": [
+    {
+     "key": "webhookUrl",
+     "label": "Teams webhook URL",
+     "hint": "The channel's Workflows webhook URL, or an older Incoming Webhook URL.",
+     "default": ""
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "messageTemplate",
+     "label": "Message template",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "Device ${deviceName} sent $[*]"
+    },
+    {
+     "key": "buttonText",
+     "label": "Button text",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "buttonUrl",
+     "label": "Button link",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "cardFormat",
+     "label": "Automatic (from the webhook URL)",
+     "hint": ""
+    },
+    {
+     "key": "themeColor",
+     "label": "Accent colour",
+     "hint": "Hex colour, MessageCard only.",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.db.TbDatabaseQueryNode",
+   "id": "database_query",
+   "name": "database query",
+   "group": "external",
+   "description": "Query an external PostgreSQL database",
+   "details": "Runs SQL against an external PostgreSQL database (never the platform's own). Use $1, $2, ... placeholders; 'parameters' holds ${key} templates resolved from message data, then metadata, and always bound as parameters. Read-only unless readOnly is false. Rows go to resultKey as a JSON array.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": null,
+   "defaults": {
+    "query": "SELECT * FROM my_table WHERE id = $1",
+    "parameters": [
+     "${id}"
+    ],
+    "dataSource": {
+     "type": "postgresql",
+     "host": "",
+     "port": 5432,
+     "database": "",
+     "username": "",
+     "password": "",
+     "sslMode": "prefer"
+    },
+    "resultKey": "queryResult",
+    "destination": "DATA",
+    "maxRows": 100,
+    "timeoutMs": 5000,
+    "readOnly": true
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.aws.lambda.TbLambdaNode",
+   "id": "aws_lambda",
+   "name": "aws lambda",
+   "group": "external",
+   "description": "Invoke AWS Lambda function",
+   "details": "Invokes AWS Lambda function with message payload",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeLambdaConfig",
+   "defaults": {
+    "functionName": "",
+    "qualifier": "$LATEST",
+    "accessKey": "",
+    "secretKey": "",
+    "region": "us-east-1",
+    "connectionTimeout": 10,
+    "requestTimeout": 5,
+    "tellFailureIfFuncThrowsExc": false
+   },
+   "fields": [
+    {
+     "key": "functionName",
+     "label": "Function name",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "qualifier",
+     "label": "Qualifier",
+     "hint": "If the qualifier is not specified, the default qualifier \"$LATEST\" will be used.",
+     "default": "$LATEST"
+    },
+    {
+     "key": "accessKey",
+     "label": "AWS Access Key ID",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "secretKey",
+     "label": "AWS Secret Access Key",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "region",
+     "label": "AWS Region",
+     "hint": "",
+     "default": "us-east-1"
+    },
+    {
+     "key": "connectionTimeout",
+     "label": "Connection timeout",
+     "hint": "The amount of time to wait in seconds when initially establishing a connection before giving up and timing out. A value of 0 means infinity, and is not recommended.",
+     "default": 10
+    },
+    {
+     "key": "requestTimeout",
+     "label": "Request timeout",
+     "hint": "The amount of time to wait in seconds for the request to complete before giving up and timing out. A value of 0 means infinity, and is not recommended.",
+     "default": 5
+    },
+    {
+     "key": "tellFailureIfFuncThrowsExc",
+     "label": "Tell Failure if AWS Lambda function execution raises exception",
+     "hint": "Rule node forces failure of message processing if AWS Lambda function execution raises exception.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.aws.sqs.TbSqsNode",
+   "id": "aws_sqs",
+   "name": "aws sqs",
+   "group": "external",
+   "description": "Publish to AWS SQS queue",
+   "details": "Sends message to AWS SQS queue",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeSqsConfig",
+   "defaults": {
+    "queueType": "STANDARD",
+    "queueUrlPattern": "",
+    "delaySeconds": 0,
+    "accessKeyId": null,
+    "secretAccessKey": null,
+    "region": "us-east-1",
+    "messageAttributes": {}
+   },
+   "fields": [
+    {
+     "key": "queueType",
+     "label": "Queue type",
+     "hint": "",
+     "default": "STANDARD"
+    },
+    {
+     "key": "queueUrlPattern",
+     "label": "",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": ""
+    },
+    {
+     "key": "delaySeconds",
+     "label": "Delay (seconds)",
+     "hint": "",
+     "default": 0
+    },
+    {
+     "key": "messageAttributes",
+     "label": "Name",
+     "hint": ""
+    },
+    {
+     "key": "accessKeyId",
+     "label": "AWS Access Key ID",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "secretAccessKey",
+     "label": "AWS Secret Access Key",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "region",
+     "label": "AWS Region",
+     "hint": "",
+     "default": "us-east-1"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.azure.TbAzureIotHubNode",
+   "id": "azure_iot_hub",
+   "name": "azure iot hub",
+   "group": "external",
+   "description": "Send to Azure IoT Hub",
+   "details": "Sends device-to-cloud messages to Azure IoT Hub",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeAzureIotHubConfig",
+   "defaults": {
+    "topicPattern": "devices/<device_id>/messages/events/",
+    "host": "<iot-hub-name>.azure-devices.net",
+    "port": 8883,
+    "connectTimeoutSec": 10,
+    "clientId": "<device_id>",
+    "cleanSession": true,
+    "ssl": true,
+    "protocolVersion": "MQTT_3_1_1",
+    "credentials": {
+     "type": "sas",
+     "sasKey": "",
+     "caCert": null,
+     "caCertFileName": null,
+     "privateKey": null,
+     "privateKeyFileName": null,
+     "cert": null,
+     "certFileName": null,
+     "password": null
+    }
+   },
+   "fields": [
+    {
+     "key": "topicPattern",
+     "label": "Topic",
+     "hint": "Use ${metadataKey} for value from metadata, $[messageKey] for value from message body.",
+     "default": "devices/<device_id>/messages/events/"
+    },
+    {
+     "key": "host",
+     "label": "Hostname",
+     "hint": "",
+     "default": "<iot-hub-name>.azure-devices.net"
+    },
+    {
+     "key": "clientId",
+     "label": "Device ID",
+     "hint": "",
+     "default": "<device_id>"
+    },
+    {
+     "key": "protocolVersion",
+     "label": "",
+     "hint": "",
+     "default": "MQTT_3_1_1"
+    },
+    {
+     "key": "type",
+     "label": "Credentials type",
+     "hint": "",
+     "default": "sas"
+    },
+    {
+     "key": "sasKey",
+     "label": "SAS Key",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "caCert",
+     "label": "CA certificate file",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "cert",
+     "label": "Client certificate file",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "privateKey",
+     "label": "Client private key file",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "password",
+     "label": "Private key password",
+     "hint": "",
+     "default": null
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.rabbitmq.TbRabbitMqNode",
+   "id": "rabbitmq",
+   "name": "rabbitmq",
+   "group": "external",
+   "description": "Publish to RabbitMQ",
+   "details": "Publishes message to RabbitMQ exchange",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeRabbitMqConfig",
+   "defaults": {
+    "exchangeNamePattern": "",
+    "routingKeyPattern": "",
+    "messageProperties": null,
+    "host": "localhost",
+    "port": 5672,
+    "virtualHost": "/",
+    "username": "guest",
+    "password": "guest",
+    "automaticRecoveryEnabled": false,
+    "connectionTimeout": 60000,
+    "handshakeTimeout": 10000,
+    "clientProperties": {}
+   },
+   "fields": [
+    {
+     "key": "exchangeNamePattern",
+     "label": "",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "routingKeyPattern",
+     "label": "",
+     "hint": "",
+     "default": ""
+    },
+    {
+     "key": "messageProperties",
+     "label": "Message properties",
+     "hint": "",
+     "default": null
+    },
+    {
+     "key": "host",
+     "label": "Host",
+     "hint": "",
+     "default": "localhost"
+    },
+    {
+     "key": "port",
+     "label": "Port",
+     "hint": "",
+     "default": 5672
+    },
+    {
+     "key": "virtualHost",
+     "label": "Virtual host",
+     "hint": "",
+     "default": "/"
+    },
+    {
+     "key": "username",
+     "label": "Username",
+     "hint": "",
+     "default": "guest"
+    },
+    {
+     "key": "password",
+     "label": "Password",
+     "hint": "",
+     "default": "guest"
+    },
+    {
+     "key": "automaticRecoveryEnabled",
+     "label": "Automatic recovery",
+     "hint": "",
+     "default": false
+    },
+    {
+     "key": "connectionTimeout",
+     "label": "Connection timeout (ms)",
+     "hint": "",
+     "default": 60000
+    },
+    {
+     "key": "handshakeTimeout",
+     "label": "Handshake timeout (ms)",
+     "hint": "",
+     "default": 10000
+    },
+    {
+     "key": "clientProperties",
+     "label": "Key",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.edge.TbMsgPushToCloudNode",
+   "id": "push_to_cloud",
+   "name": "push to cloud",
+   "group": "external",
+   "description": "Push message to cloud",
+   "details": "Pushes message from Edge to the cloud server",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbActionNodePushToCloudConfig",
+   "defaults": {
+    "scope": "SERVER_SCOPE"
+   },
+   "fields": [
+    {
+     "key": "scope",
+     "label": "Attributes scope",
+     "hint": "Use the 'scope' metadata key to dynamically set the attribute scope per message. If provided, this overrides the scope set in the configuration.",
+     "default": "SERVER_SCOPE"
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.ai.TbAiNode",
+   "id": "ai_request",
+   "name": "AI request",
+   "group": "external",
+   "description": "Sends a request to an AI model using system and user prompts. Supports JSON mode.",
+   "details": "Prompts may use message patterns: $[key] for data and ${key} for metadata. The answer replaces the message data: the JSON object the model returned, or {\"response\": \"<text>\"} otherwise.",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbExternalNodeAiConfig",
+   "defaults": {
+    "systemPrompt": "You are a helpful AI assistant. Your primary function is to process the user's request and respond with a valid JSON object. Do not include any text, explanations, or markdown formatting before or after the JSON output.",
+    "responseFormat": {
+     "type": "JSON"
+    },
+    "timeoutSeconds": 60,
+    "forceAck": true
+   },
+   "fields": [
+    {
+     "key": "modelId",
+     "label": "Model",
+     "hint": ""
+    },
+    {
+     "key": "systemPrompt",
+     "label": "System prompt",
+     "hint": "",
+     "default": "You are a helpful AI assistant. Your primary function is to process the user's request and respond with a valid JSON object. Do not include any text, explanations, or markdown formatting before or after the JSON output."
+    },
+    {
+     "key": "userPrompt",
+     "label": "User prompt",
+     "hint": ""
+    },
+    {
+     "key": "type",
+     "label": "Text",
+     "hint": "",
+     "default": "JSON"
+    },
+    {
+     "key": "schema",
+     "label": "JSON Schema",
+     "hint": "While any valid JSON Schema can be entered, this rule node only supports a limited subset of its features. See node documentation for details."
+    },
+    {
+     "key": "timeoutSeconds",
+     "label": "Must be from 1 second to 10 minutes.",
+     "hint": "",
+     "default": 60
+    },
+    {
+     "key": "forceAck",
+     "label": "Force acknowledgement",
+     "hint": "If enabled, the incoming message is acknowledged immediately. The model's response is then enqueued as a separate, new message.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.flow.TbRuleChainInputNode",
+   "id": "rule_chain",
+   "name": "rule chain",
+   "group": "flow",
+   "description": "Route to another rule chain",
+   "details": "Routes messages to another rule chain for processing",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbFlowNodeRuleChainInputConfig",
+   "defaults": {
+    "ruleChainId": null,
+    "forwardMsgToDefaultRuleChain": false
+   },
+   "fields": [
+    {
+     "key": "forwardMsgToDefaultRuleChain",
+     "label": "Forward message to the originator's default rule chain",
+     "hint": "If enabled, message will be forwarded to the originator's default rule chain, or rule chain from configuration, if originator has no default rule chain defined in the entity profile.",
+     "default": false
+    },
+    {
+     "key": "ruleChainId",
+     "label": "",
+     "hint": "",
+     "default": null
+    }
+   ]
+  },
+  {
+   "class": "org.sentient.rule.engine.flow.TbCheckpointNode",
+   "id": "checkpoint",
+   "name": "checkpoint",
+   "group": "flow",
+   "description": "Store intermediate processing state",
+   "details": "Checkpoints message processing state for fault tolerance",
+   "outputs": [
+    "Success",
+    "Failure"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "queueName": "Main"
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.flow.TbAckNode",
+   "id": "acknowledge",
+   "name": "acknowledge",
+   "group": "flow",
+   "description": "Acknowledge message processing",
+   "details": "Acknowledges that the message has been processed successfully",
+   "outputs": [
+    "Success"
+   ],
+   "custom_outputs": false,
+   "form": "tbNodeEmptyConfig",
+   "defaults": {
+    "ackStrategy": "SUCCESS"
+   },
+   "fields": []
+  },
+  {
+   "class": "org.sentient.rule.engine.flow.TbRuleChainOutputNode",
+   "id": "rule_chain_output",
+   "name": "output",
+   "group": "flow",
+   "description": "Mark rule chain output point",
+   "details": "Marks the output point of a rule chain when used as a nested chain",
+   "outputs": [],
+   "custom_outputs": false,
+   "form": "tbFlowNodeRuleChainOutputConfig",
+   "defaults": {
+    "version": 0
+   },
+   "fields": []
+  }
+ ]
+}

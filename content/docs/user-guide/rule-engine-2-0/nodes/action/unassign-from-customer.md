@@ -1,212 +1,41 @@
 +++
-title = "unassign from customer"
-description = "Unassigns the message originator from a customer."
+title = "Unassign from customer"
+description = "Unassign message originator entity from customer."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/action/unassign-from-customer.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Unassigns the message originator from a customer.
+The **unassign from customer** node is an action node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Unassign message originator entity from customer.
 
-## Configuration
+If the message originator is not assigned to any customer, rule node will do nothing. If the incoming message originator is a dashboard, will try to search for the customer by title specified in the configuration. If customer doesn't exist, the exception will be thrown. Otherwise will unassign the dashboard from retrieved customer. Other entities can be assigned only to one customer, so specified customer title in the configuration will be ignored if the originator isn't a dashboard. Output connections: Success , Failure .
 
-- **Unassign from specific customer if originator is dashboard** - When enabled, allows specifying which customer to unassign the dashboard from.
-- **Customer title** - The name of the customer to unassign the dashboard from. Supports templatization using `${metadataKey}` or `$[dataKey]` to
-  substitute values from the message metadata or data.
+## Outputs
 
-### JSON Schema
+The node sends the message on through one of these outputs:
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UnassignFromCustomerNodeConfiguration",
-  "type": "object",
-  "properties": {
-    "customerNamePattern": {
-      "type": "string",
-      "description": "Target customer name for dashboard unassignment, supports templatization"
-    }
-  },
-  "additionalProperties": false
-}
-```
+- **Success**
+- **Failure**
 
+## Settings
 
-## Message processing algorithm
+| Setting | Default | Notes |
+|---|---|---|
+| **Unassign from specific customer if originator is dashboard** | off | Only dashboards can be assigned to multiple customers at once. If the message originator is a dashboard, you need to explicitly specify the customer's title to unassign from. |
+| **Customer title** | empty | Use `$[messageKey]` to extract value from the message and `${metadataKey}` to extract value from the metadata. |
 
-The processing algorithm varies depending on the originator entity type:
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-**For `DASHBOARD`:**
+## Stored configuration
 
-1. Checks if **Customer title** is specified: if no customer title is provided, the processing fails with an error.
-2. Resolves any templates in the **Customer title** using values from the message data and metadata.
-3. Searches for the customer with the resolved title within the tenant.
-4. If the customer doesn't exist, the processing fails.
-5. Unassigns the dashboard from the specified customer.
-
-**For other originator types:**
-
-1. Unassigns the entity from whatever customer it's currently assigned to.
-2. If the entity is not assigned to any customer, the processing is considered successful.
-
-On successful completion, the message is forwarded to the `Success` connection. If an error occurs, the message is routed to the `Failure` connection.
-
-## Output connections
-
-- `Success`
-    - The entity was successfully unassigned from the customer or the entity was not assigned to any customer.
-- `Failure`
-    - Unexpected error occurred during processing.
-
-## Examples
-
-### Example 1 — Unassigning device from customer
-
-**Incoming message**
-
-Originator: `DEVICE`.
-
-**Node configuration**
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "customerNamePattern": ""
+  "customerNamePattern": "",
+  "unassignFromCustomer": false
 }
 ```
 
-**State of the system**
-
-- A customer named "My Customer" exists under the tenant.
-- Originator device is assigned to "My Customer".
-
-**Outgoing message**
-
-The outgoing message is identical to the incoming one. Routed via the `Success` connection.
-
-**Result**
-
-The device is unassigned from "My Customer" and becomes a tenant-level entity.
-
-### Example 2 — Unassigning dashboard from specific customer
-
-**Incoming message**
-
-Originator: `DASHBOARD`.
-
-**Node configuration**
-
-```json
-{
-  "customerNamePattern": "Target Customer"
-}
-```
-
-**State of the system**
-
-- "Target Customer" and "Other Customer" both exist under the tenant.
-- Originator dashboard is assigned to both customers.
-
-**Outgoing message**
-
-The outgoing message is identical to the incoming one. Routed via the `Success` connection.
-
-**Result**
-
-The dashboard is unassigned from "Target Customer" but remains assigned to "Other Customer".
-
-### Example 3 — Using pattern for dashboard customer title
-
-**Incoming message**
-
-Data:
-
-```json
-{
-  "customerName": "Premium"
-}
-```
-
-Metadata:
-
-```json
-{
-  "region": "North"
-}
-```
-
-Originator: `DASHBOARD`.
-
-**Node configuration**
-
-```json
-{
-  "customerNamePattern": "$[customerName] ${region}"
-}
-```
-
-**State of the system**
-
-- A customer named "Premium North" exists under the tenant.
-- Originator dashboard is assigned to "Premium North".
-
-**Outgoing message**
-
-The outgoing message is identical to the incoming one. Routed via the `Success` connection.
-
-**Result**
-
-The pattern `$[customerName] ${region}` is resolved by substituting values from data and metadata, resulting in "Premium North". The dashboard is unassigned from this customer.
-
-### Example 4 — Entity not assigned to any customer
-
-**Incoming message**
-
-Originator: `ASSET`.
-
-**Node configuration**
-
-```json
-{
-  "customerNamePattern": ""
-}
-```
-
-**State of the system**
-
-- Originator asset is not assigned to any customer (tenant-level entity).
-
-**Outgoing message**
-
-The outgoing message is identical to the incoming one. Routed via the `Success` connection.
-
-**Result**
-
-Since the asset is not assigned to any customer, no unassignment operation is performed, but the processing is considered successful.
-
-### Example 5 — Dashboard with non-existent customer
-
-**Incoming message**
-
-Originator: `DASHBOARD`.
-
-**Node configuration**
-
-```json
-{
-  "customerNamePattern": "Non-existent Customer"
-}
-```
-
-**State of the system**
-
-- No customer named "Non-existent Customer" exists.
-- Originator dashboard is assigned to some other customer.
-
-**Outgoing message**
-
-The outgoing message is identical to the incoming one. Routed via the `Failure` connection.
-
-**Result**
-
-The processing fails with an error because the specified customer "Non-existent Customer" doesn't exist.
+Related: [Action nodes](/docs/user-guide/rule-engine-2-0/nodes/action/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

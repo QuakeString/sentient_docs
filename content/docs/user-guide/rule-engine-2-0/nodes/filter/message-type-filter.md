@@ -1,120 +1,41 @@
 +++
-title = "message type filter"
-description = "Routes messages based on whether the originator entity type matches configured types."
+title = "Message type filter"
+description = "Filter messages by message type."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/filter/message-type-filter.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Checks the incoming message type against the configured set of message types. If the type is in the set, the message is routed via `True`; otherwise, via `False`.
+The **message type filter** node is a filter node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Filter messages by message type.
 
-## Configuration
+Routes messages based on message type (POST_TELEMETRY_REQUEST, etc.).
 
-### Field descriptions
+## Outputs
 
-* **Select message types** — required. A set of message types to check against; at least one must be specified.
+The node sends the message on through one of these outputs:
 
-### JSON Schema
+- **True**
+- **False**
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MsgTypeFilterNodeConfiguration",
-  "type": "object",
-  "required": [
-    "messageTypes"
-  ],
-  "additionalProperties": false,
-  "properties": {
-    "messageTypes": {
-      "description": "Non-empty set of message types to check against.",
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "uniqueItems": true,
-      "minItems": 1
-    }
-  }
-}
-```
+## Settings
 
+| Setting | Default | Notes |
+|---|---|---|
+| **Select message types** | `["POST_TELEMETRY_REQUEST"]` |  |
 
-## Message processing algorithm
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-1. Determine the incoming message **type**.
-2. Check whether the type is in the configured set.
-    1. If it is, route the message to downstream nodes via `True`.
-    2. If it is not, route the message to downstream nodes via `False`.
+## Stored configuration
 
-## Output connections
-
-* `True`:
-    * If the incoming message type matches any of the message types configured for the node.
-* `False`:
-    * If the incoming message type does not match any of the message types configured for the node.
-* `Failure`:
-    * If an unexpected error occurred during message processing.
-
-## Examples
-
-### Example 1 — Message type matches → `True`
-
-**Incoming message**
-
-Message type is `POST_TELEMETRY_REQUEST`.
-
-**Node configuration**
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
   "messageTypes": [
-    "POST_TELEMETRY_REQUEST",
-    "POST_ATTRIBUTES_REQUEST"
+    "POST_TELEMETRY_REQUEST"
   ]
 }
 ```
 
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`True`**.
-
-**Explanation**
-
-The message type is in the configured set.
-
----
-
-### Example 2 — Message type does not match → `False`
-
-**Incoming message**
-
-Message type is `POST_TELEMETRY_REQUEST`.
-
-**Node configuration**
-
-```json
-{
-  "messageTypes": [
-    "POST_ATTRIBUTES_REQUEST",
-    "TO_SERVER_RPC_REQUEST"
-  ]
-}
-```
-
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`False`**.
-
-**Explanation**
-
-The message type is not in the configured set.
+Related: [Filter nodes](/docs/user-guide/rule-engine-2-0/nodes/filter/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

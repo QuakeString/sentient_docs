@@ -1,255 +1,49 @@
 +++
-title = "generator"
-description = "Generates messages at configurable time intervals using a custom script function."
+title = "Generator"
+description = "Generate messages for testing."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/action/generator.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Periodically generates messages with configurable content and timing.
+The **generator** node is an action node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Generate messages for testing.
 
-## Configuration
+Generates messages at configured rate for testing purposes.
 
-### Generation parameters
+## Outputs
 
-- **Generated messages limit**: Number of messages to generate before stopping. Set to 0 for unlimited message generation.
-- **Generation frequency in seconds**: Time interval between message generations in seconds.
+The node sends the message on through one of these outputs:
 
-### Originator
+- **Success**
 
-Specifies the originator entity for generated messages. The configuration depends on the selected entity type:
+## Settings
 
-- **Type**: The entity type that will be set as the originator of generated messages. Supported types include:
-    - Device
-    - Asset
-    - Entity View
-    - Current Tenant
-    - Customer
-    - User
-    - Dashboard
-    - Edge
-    - Current Rule Node
-    - Converter
-    - Integration
-    - Scheduler Event
-    - Blob Entity
-    - Role
-    - Entity Group
+| Setting | Default | Notes |
+|---|---|---|
+| **Generated messages limit (0 - unlimited)** | `10` |  |
+| **Generation frequency in seconds** | `1` |  |
+| **Originator** |  |  |
+| **Rhai** | see below |  |
+| **Rhai** | `JS` |  |
+| **Rhai** | see below |  |
 
-#### Configuration by originator type:
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-- **Current Tenant / Current Rule Node**: No additional configuration required. Uses the current tenant or the generator node itself as the originator.
-- **Entity Group**: Requires additional group configuration:
-    - **Group Owner**: The owner of the group
-    - **Entity Type**: The type of entities contained within the group
-    - **Group**: The specific entity group to use
-- **All other types**: Requires selecting the specific entity to use as the originator.
+## Stored configuration
 
-### Generator function
-
-The code entered into the script editor acts as the body of a generator function. This function implicitly receives three arguments that are available as variables in your script:
-
-- `prevMsg` - the data of the previously generated message, typically as a JSON object.
-- `prevMetadata` - the metadata of the previously generated message, as a key-value object where all values are strings.
-- `prevMsgType` - the type of the previously generated message, as a string.
-
-For the very first generated message, when no previous message exists:
-
-- `prevMsg` will be an empty JSON object `{}`
-- `prevMetadata` will be an empty JSON object `{}`
-- `prevMsgType` will be an empty string `""`
-
-The function must **return** an object containing the following keys:
-
-- `msg` - the data for the new outgoing message.
-- `metadata` - the metadata for the new message.
-- `msgType` - the type for the new message.
-
-### Queue
-
-- **Queue**: Selects the queue where the generated message will be placed for persistence and durability. The "Main" queue is used when not selected.
-
-### JSON Schema
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "MsgGeneratorNodeConfiguration",
-  "type": "object",
-  "properties": {
-    "msgCount": {
-      "type": "integer",
-      "description": "Number of messages to generate (0 = unlimited)"
-    },
-    "periodInSeconds": {
-      "type": "integer",
-      "description": "Generation frequency in seconds"
-    },
-    "originatorId": {
-      "type": "string",
-      "description": "ID of the originator entity"
-    },
-    "originatorType": {
-      "type": "string",
-      "enum": [
-        "DEVICE",
-        "ASSET",
-        "ENTITY_VIEW",
-        "TENANT",
-        "CUSTOMER",
-        "USER",
-        "DASHBOARD",
-        "EDGE",
-        "RULE_NODE",
-        "CONVERTER",
-        "INTEGRATION",
-        "SCHEDULER_EVENT",
-        "BLOB_ENTITY",
-        "ROLE",
-        "ENTITY_GROUP"
-      ],
-      "description": "Type of the originator entity"
-    },
-    "scriptLang": {
-      "type": "string",
-      "enum": [
-        "Rhai",
-        "JS"
-      ],
-      "description": "Script language for generator function"
-    },
-    "jsScript": {
-      "type": "string",
-      "description": "JavaScript generator function"
-    },
-    "tbelScript": {
-      "type": "string",
-      "description": "Rhai generator function"
-    }
-  }
-}
-```
-
-
-## Message processing algorithm
-
-The generator node operates independently of incoming messages, meaning it does not accept messages from other rule nodes (only self-scheduled messages trigger generation).
-The processing follows this cycle:
-
-1. Node receives a self-scheduled `GENERATOR_NODE_SELF_MSG` message
-2. Executes the generator function with access to previous generated message
-3. Creates a new message with:
-    - Originator set to the configured entity
-    - Data, metadata, and type from script execution result
-4. Routes the generated message through the `Success` connection
-5. If message count limit not reached, schedules the next generation cycle
-6. Increments the current message count
-
-## Output connections
-
-- `Success`
-    - Generated messages
-- `Failure`
-    - Self-scheduled message if generator script fails or another unexpect error occurs during generation
-
-## Examples
-
-### Example 1 — Basic daily message generation
-
-**Node configuration**
-
-```json
-{
-  "msgCount": 0,
-  "periodInSeconds": 86400,
-  "originatorType": "RULE_NODE",
-  "scriptLang": "Rhai",
-  "tbelScript": "var msg = {};\nvar metadata = {};\nvar msgType = \"CUSTOM\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };"
-}
-```
-
-**Generated message**
-
-Type: `CUSTOM`
-
-Data:
-
-```json
-{}
-```
-
-Metadata:
-
-```json
-{}
-```
-
-Originator: `RULE_NODE` (the generator node itself)
-
-**Result**
-
-Once per day (every 86400 seconds), the node generates an empty message, running indefinitely.
-
-### Example 2 — Sequential counter messages
-
-**Node configuration**
-
-```json
-{
-  "msgCount": 3,
-  "periodInSeconds": 60,
+  "msgCount": 10,
+  "periodInSeconds": 1,
+  "originatorId": null,
   "originatorType": "DEVICE",
-  "originatorId": "3bc2eb60-8d77-11f0-8a6c-59050cd4204f",
-  "scriptLang": "Rhai",
-  "tbelScript": "var counter = 1;\nif (!prevMsg.isEmpty()) {\n    counter = prevMsg.counter + 1;\n}\n\nvar msg = {\n    counter: counter\n};\n\nvar metadata = {};\nvar msgType = \"POST_TELEMETRY_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };"
+  "scriptLang": "JS",
+  "jsScript": "var msg = { temp: 42, humidity: 77 };\nvar metadata = { data: 40 };\nvar msgType = \"POST_TELEMETRY_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+  "rhaiScript": "let msg = #{temp: 42, humidity: 77};\nlet metadata = #{data: \"40\"};\nlet msgType = \"POST_TELEMETRY_REQUEST\";\n\n#{msg: msg, metadata: metadata, msgType: msgType}"
 }
 ```
 
-**Outgoing messages**
-
-**1st message**
-
-Type: `POST_TELEMETRY_REQUEST`
-
-Data:
-
-```json
-{
-  "counter": 1
-}
-```
-
-Originator: `DEVICE` with ID `3bc2eb60-8d77-11f0-8a6c-59050cd4204f`
-
-**2nd message**
-
-Type: `POST_TELEMETRY_REQUEST`
-
-Data:
-
-```json
-{
-  "counter": 2
-}
-```
-
-Originator: `DEVICE` with ID `3bc2eb60-8d77-11f0-8a6c-59050cd4204f`
-
-**3rd message**
-
-Type: `POST_TELEMETRY_REQUEST`
-
-Data:
-
-```json
-{
-  "counter": 3
-}
-```
-
-Originator: `DEVICE` with ID `3bc2eb60-8d77-11f0-8a6c-59050cd4204f`
-
-**Result**
-
-The node generates exactly 3 messages, one per minute, with a counter field that increments from 1 to 3, then stops.
+Related: [Action nodes](/docs/user-guide/rule-engine-2-0/nodes/action/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

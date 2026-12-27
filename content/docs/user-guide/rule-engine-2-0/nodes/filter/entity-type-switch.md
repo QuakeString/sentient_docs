@@ -1,123 +1,33 @@
 +++
-title = "entity type switch"
-description = "Routes messages to different connections based on the originator entity type."
+title = "Entity type switch"
+description = "Route messages by originator entity type."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/filter/entity-type-switch.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Routes incoming messages based on the originator entity type. The message is forwarded through the output connection whose label exactly matches the entity type’s **normal name**.
+The **entity type switch** node is a filter node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Route messages by originator entity type.
 
-## Configuration
+Routes messages based on originator entity type (Device, Asset, Customer, etc.).
 
-### Field descriptions
+## Outputs
 
-There are no available configuration fields.
 
-### JSON Schema
+You can also name your own outputs on this node: type a new name when you draw the link to the next node.
+
+## Settings
+
+This node has no settings of its own. It has only the name, the **Description** and **Debug** that every node has.
+
+## Stored configuration
+
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EmptyNodeConfiguration",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
+  "version": 0
 }
 ```
 
-
-## Message processing algorithm
-
-1. Determines the incoming message’s originator entity type and looks up its normal name.
-2. Routes the message to downstream nodes using the connection with a label that **exactly matches** the normal name.
-
-## Output connections
-
-* Normal name of the originator entity type
-    * Used for all messages; the message is routed via the connection whose label exactly matches the normal name.
-* `Failure`:
-    * If an unexpected error occurred during message processing.
-
-## Examples
-
-The examples below show only the **relevant** fields of the incoming message. Unless explicitly stated otherwise, other message fields may have any values.
-
----
-
-### Example 1 — Originator entity type is a `DEVICE` → routed via **`Device`**
-
-**Incoming message**
-
-Originator entity type is a `DEVICE`.
-
-**Node configuration**
-
-```json
-{}
-```
-
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`Device`**.
-
-**Explanation**
-
-For `DEVICE`, the normal name is `Device`. The node routes the message via the connection with that exact label.
-
----
-
-### Example 2 — Originator entity type is an `ENTITY_VIEW` → routed via **`Entity View`**
-
-**Incoming message**
-
-Originator entity type is an `ENTITY_VIEW`.
-
-**Node configuration**
-
-```json
-{}
-```
-
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`Entity View`**.
-
-**Explanation**
-
-For `ENTITY_VIEW`, the normal name is `Entity View`. The node routes the message via the connection with that exact label.
-
----
-
-### Example 3 — Originator entity type is an `AI_MODEL` → routed via **`AI model`**
-
-**Incoming message**
-
-Originator entity type is an `AI_MODEL`.
-
-**Node configuration**
-
-```json
-{}
-```
-
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`AI model`**.
-
-**Explanation**
-
-For `AI_MODEL`, the normal name is `AI model`. The node routes the message via the connection with that exact label.
+Related: [Filter nodes](/docs/user-guide/rule-engine-2-0/nodes/filter/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

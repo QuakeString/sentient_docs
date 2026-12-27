@@ -1,126 +1,42 @@
 +++
-title = "log"
-description = "Executes a user-defined script to transform message data, metadata, and type into a custom formatted string and logs that string to the SENTIENT log file."
+title = "Log"
+description = "Log message to system logs."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/action/log.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Executes user-defined function to transform an incoming message into a string for logging purposes. The script can access the message data, metadata, and type to create custom log
-entries that are written to the SENTIENT log file.
-Supports **Rhai** and **JavaScript**.
+The **log** node is an action node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Log message to system logs.
 
-## Configuration
+Logs message data and metadata to the system log.
 
-The node provides a choice of scripting language and a code editor to write the logging logic.
+## Outputs
 
-- **Language Selector** - choose between **Rhai** (SENTIENT Expression Language) or **JavaScript**.
-- **Script Editor** - a text area where you write the body of the log formatting function.
+The node sends the message on through one of these outputs:
 
-### Log formatting function
+- **Success**
 
-The code entered into the script editor acts as the body of a log formatting function. This function implicitly receives three arguments that are available as variables in your
-script:
+## Settings
 
-- `msg` - the data of the incoming message, typically as a JSON object.
-- `metadata` - the metadata of the incoming message, as a key-value object where all values are strings.
-- `msgType` - the type of the incoming message, as a string.
+| Setting | Default | Notes |
+|---|---|---|
+| **Script language** | `RHAI` |  |
+| **JavaScript function** | see below |  |
+| **Rhai function** | see below |  |
 
-The function must **return** a string that will be written to the SENTIENT log file using the INFO log level.
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-### JSON Schema
+## Stored configuration
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "LogNodeConfiguration",
-  "type": "object",
-  "properties": {
-    "scriptLang": {
-      "type": "string",
-      "enum": [
-        "JS",
-        "Rhai"
-      ],
-      "description": "The scripting language to use."
-    },
-    "jsScript": {
-      "type": "string",
-      "description": "The JavaScript log formatting function body. Used when 'scriptLang' is set to 'JS'."
-    },
-    "tbelScript": {
-      "type": "string",
-      "description": "The Rhai log formatting function body. Used when 'scriptLang' is set to 'Rhai'."
-    }
-  },
-  "required": [
-    "scriptLang"
-  ],
-  "additionalProperties": false
-}
-```
-
-
-## Message processing algorithm
-
-1. The node executes the user-defined script, passing the incoming message's `msg`, `metadata`, and `msgType` as arguments.
-2. The script returns a string value that represents the log message.
-3. The returned string is written to the SENTIENT log file using the INFO log level.
-4. After successful logging, the original message is passed through to the `Success` chain unchanged.
-5. If the script encounters an error during execution (e.g., a syntax error or runtime exception), the processing fails and message is routed to the `Failure` chain.
-
-## Output connections
-
-- `Success`:
-    - The original incoming message is sent through this chain after successful logging.
-- `Failure`:
-    - If the script execution fails with an error.
-
-## Examples
-
-### Example 1 - Basic logging
-
-**Incoming message**
-
-Data:
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "temperature": 24.3,
-  "humidity": 58.7
+  "scriptLang": "RHAI",
+  "jsScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+  "rhaiScript": "\"\\nIncoming message:\\n\" + stringify(msg) + \"\\nIncoming metadata:\\n\" + stringify(metadata)"
 }
 ```
 
-Metadata:
-
-```json
-{
-  "deviceName": "Sensor-01",
-  "deviceType": "default",
-  "ts": "1756380600000"
-}
-```
-
-Type: `POST_TELEMETRY_REQUEST`
-
-**Node configuration**
-
-```json
-{
-  "scriptLang": "Rhai",
-  "tbelScript": "return 'Message Type: ' + msgType + ' | Device: ' + metadata.deviceName + ' | Temperature: ' + msg.temperature + '°C | Humidity: ' + msg.humidity + '%';"
-}
-```
-
-**Outgoing message**
-
-Same as incoming message, routed via `Success` connection.
-
-**Result**
-
-The script execution results in the following log entry in sentient.log:
-
-```
-Message Type: POST_TELEMETRY_REQUEST | Device: Sensor-01 | Temperature: 24.3°C | Humidity: 58.7%
-```
+Related: [Action nodes](/docs/user-guide/rule-engine-2-0/nodes/action/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

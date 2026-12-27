@@ -1,104 +1,45 @@
 +++
-title = "device profile"
-description = "Evaluates incoming messages against alarm rules defined in the device profile of the message originator and creates, updates, or clears alarms based on the evaluation results."
+title = "Device profile"
+description = "Process device messages based on device profile settings."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/action/device-profile.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Creates, updates and clears alarms based on the [alarm rules](/docs//user-guide/device-profiles/#alarm-rules) defined in the device profile of the message originator.
+The **device profile** node is an action node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Process device messages based on device profile settings.
 
-## Configuration
+Create and clear alarms based on alarm rules defined in device profile. The output relation type is either 'Alarm Created', 'Alarm Updated', 'Alarm Severity Updated' and 'Alarm Cleared' or simply 'Success' if no alarms were affected.
 
-- **Persist state of alarm rules**: When enabled, stores the state of alarm rules in the database.
-- **Fetch state of alarm rules**: Controls when alarm rule states are loaded from database.
-    - **Enabled**: Alarm rule states are preloaded during node startup.
-    - **Disabled**: Alarm rule states are loaded on-demand when the first message from device is received.
+## Outputs
 
+The node sends the message on through one of these outputs:
 
-<div class="st-callout info">
+- **Success**
+- **Failure**
+- **Alarm Created**
+- **Alarm Updated**
+- **Alarm Severity Updated**
+- **Alarm Cleared**
 
+## Settings
 
-**Note**: If you decide to you these options, we recommend having both enabled at the same time, but when you have a large number of devices, it can be
-beneficial to disable the fetch option to improve startup time.
+| Setting | Default | Notes |
+|---|---|---|
+| **Persist state of alarm rules** | off | If enabled, the rule node will store the state of processing to the database. |
+| **Fetch state of alarm rules** |  | If enabled, the rule node will restore the state of processing on initialization and ensure that alarms are raised even after server restarts. Otherwise, the state will be restored when the first message from the device arrives. |
 
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-</div>
+## Stored configuration
 
-
-### Persist state of alarm rules configuration
-
-This option addresses alarm rule evaluation continuity across server restarts. By default, the node tracks alarm rule states in memory, which are lost during restarts.
-
-Alarm rules require stateful evaluation over time:
-
-- **Duration conditions**: "Temperature exceeds 100°C for 10 minutes" - requires tracking when the duration during which condition is true
-- **Repeating conditions**: "Temperature exceeds 100°C five times in a row" - requires counting consecutive occurrences
-
-If the server restarts mid-evaluation (e.g., after 7 minutes of a 10-minute duration, or 3 out of 5 repetitions), the tracking state is lost and alarm evaluation restarts from
-zero.
-
-To solve this, **Persist state of alarm rules** configuration option allows persisting alarm rule states to the database instead of keeping them only in memory, ensuring evaluation
-continuity across restarts.
-
-
-<div class="st-callout info">
-
-
-**Note**: This comes at the cost of additional database writes for each message matching alarm conditions, which can be significant under high message volumes.
-
-
-</div>
-
-
-### JSON Schema
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "DeviceProfileNodeConfiguration",
-  "type": "object",
-  "properties": {
-    "persistAlarmRulesState": {
-      "type": "boolean",
-      "description": "Whether to store the processing state of alarm rules in the database",
-      "default": false
-    },
-    "fetchAlarmRulesStateOnStart": {
-      "type": "boolean",
-      "description": "Whether to restore alarm rule processing state when the rule node initializes",
-      "default": false
-    }
-  }
+  "persistAlarmRulesState": false,
+  "fetchToData": false
 }
 ```
 
-
-## Message processing algorithm
-
-1. **Load device profile**: Retrieves the device profile associated with the message originator.
-2. **Extract alarm rules**: Gets all alarm rules configured in the device profile.
-3. **Rule evaluation**: Evaluates alarm rules configured for the originator device against the incoming message.
-4. **Alarm processing**: Creates, updates, or clears alarms based on the evaluation result.
-5. **Generate alarm messages**: Produces new alarm messages depending on evaluation result. The data of the generated message represents the alarm after the alarm changes were
-   applied (after create, update, or clear).
-6. **State persistence**: If **Persist state of alarm rules** is enabled and the message matches at least one alarm condition, persists the current processing state to the
-   database.
-7. **Route message**: Routes the original message to `Success` with no modifications.
-
-## Output connections
-
-- `Success`
-    - Message was successfully processed and alarm rules were evaluated
-    - The original message is routed here with no modifications
-- `Alarm Created`
-    - Generated messages about alarm creation are routed here
-- `Alarm Updated`
-    - Generated messages about alarm updates are routed here
-- `Alarm Severity Updated`
-    - Generated messages about alarm severity updates are routed here
-- `Alarm Cleared`
-    - Generated messages about alarm clearing are routed here
-- `Failure`
-    - Unexpected error occurred during alarm rule evaluation or processing
+Related: [Action nodes](/docs/user-guide/rule-engine-2-0/nodes/action/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

@@ -1,22 +1,48 @@
 +++
-title = "deduplication"
-description = "Deduplicates messages from the same originator within a configurable time interval using strategies to return either the first, last, or all messages as a combined result."
+title = "Deduplication"
+description = "Deduplicate messages for a configurable period based on a specified deduplication strategy."
 aliases = ["/docs/reference/processors/alarm-deduplication-processor/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/transformation/deduplication.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-![image](/images/user-guide/rule-engine-2-0/nodes/transformation-nodes/deduplication-node.webp)
+The **deduplication** node is a transformation node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Deduplicate messages for a configurable period based on a specified deduplication strategy.
 
-**Deduplicate messages within the same Originator entity for a configurable period based on a specified deduplication strategy.** 
+Deduplicates the messages of each originator over the deduplication interval. Strategy FIRST sends the first message of the interval, LAST the last one, and ALL one message of the chosen type whose body lists every message body under messages . Output connections: Success , Failure .
 
-Deduplication strategies:
-- FIRST - return first message that arrived during deduplication period.
-- LAST - return last message that arrived during deduplication period.
-- ALL - return all messages as a single JSON array message. Where each element represents object with msg and metadata inner properties.
+## Outputs
 
-Configuration:
+The node sends the message on through one of these outputs:
 
-<object width="70%" data="/images/user-guide/rule-engine-2-0/nodes/transformation-nodes/deduplication-node-2-ce.webp"></object>
+- **Success**
+- **Failure**
+
+## Settings
+
+| Setting | Default | Notes |
+|---|---|---|
+| **Interval** | `60` | Deduplication interval in seconds. |
+| **Strategy** | `FIRST` |  |
+| **Output message type** | empty |  |
+| **Max pending messages** | `100` | Maximum number of messages that are stored in memory for each unique deduplication id. |
+| **Max retries** | `3` | Maximum number of retries to push the deduplicated messages into the queue. 10 seconds delay is used between retries. |
+
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
+
+## Stored configuration
+
+This is how a new node of this kind is stored in an exported rule chain file:
+
+```json
+{
+  "interval": 60,
+  "strategy": "FIRST",
+  "outMsgType": null,
+  "maxPendingMsgs": 100,
+  "maxRetries": 3
+}
+```
+
+Related: [Transformation nodes](/docs/user-guide/rule-engine-2-0/nodes/transformation/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

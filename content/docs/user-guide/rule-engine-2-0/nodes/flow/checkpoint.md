@@ -1,42 +1,35 @@
 +++
-title = "checkpoint"
-description = "Transfers messages to a specified queue."
+title = "Checkpoint"
+description = "Store intermediate processing state."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/flow/checkpoint.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Transfers messages to a specified queue. After successful transfer, the incoming message is acknowledged.
+The **checkpoint** node is a flow node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Store intermediate processing state.
 
-## Configuration
+Checkpoints message processing state for fault tolerance.
 
-* Queue name - Specify the target queue where messages should be transferred.
+## Outputs
 
-### JSON Schema
+The node sends the message on through one of these outputs:
+
+- **Success**
+- **Failure**
+
+## Settings
+
+This node has no settings of its own. It has only the name, the **Description** and **Debug** that every node has.
+
+## Stored configuration
+
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EmptyNodeConfiguration",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
+  "queueName": "Main"
 }
 ```
 
-
-## Message processing algorithm
-
-1. The node receives an incoming message.
-2. A copy of the incoming message is created. This copy is enqueued to the configured target queue.
-3. Once the copy is successfully enqueued to the target queue, the original incoming message is acknowledged.
-4. If enqueueing fails, the original message is routed via the `Failure` connection without being acknowledged.
-
-## Output connections
-
-- **Success**
-    - The message was successfully transferred to the target queue and acknowledged.
-- **Failure**
-    - An error occurred while enqueueing the message.
-    - An unexpected error occurred during processing.
+Related: [Flow nodes](/docs/user-guide/rule-engine-2-0/nodes/flow/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

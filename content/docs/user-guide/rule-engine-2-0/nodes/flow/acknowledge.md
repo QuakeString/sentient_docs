@@ -1,39 +1,34 @@
 +++
-title = "acknowledge"
-description = "Acknowledges the incoming message and forwards it to the next node in the rule chain."
+title = "Acknowledge"
+description = "Acknowledge message processing."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/flow/acknowledge.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Acknowledges the incoming message and forwards it to the next node in the rule chain. This node
-explicitly [marks the message as successfully processed](/docs/user-guide/rule-engine-2-0/overview/#message-processing-result).
+The **acknowledge** node is a flow node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Acknowledge message processing.
 
-## Configuration
+Acknowledges that the message has been processed successfully.
 
-This node requires no configuration.
+## Outputs
 
-### JSON Schema
+The node sends the message on through one of these outputs:
+
+- **Success**
+
+## Settings
+
+This node has no settings of its own. It has only the name, the **Description** and **Debug** that every node has.
+
+## Stored configuration
+
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EmptyNodeConfiguration",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
+  "ackStrategy": "SUCCESS"
 }
 ```
 
-
-## Message processing algorithm
-
-1. The node receives the incoming message.
-2. The message is immediately acknowledged.
-3. The message is forwarded to the next nodes via the `Success` connection.
-
-## Output connections
-
-- **Success**
-    - The message was successfully acknowledged and forwarded.
+Related: [Flow nodes](/docs/user-guide/rule-engine-2-0/nodes/flow/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

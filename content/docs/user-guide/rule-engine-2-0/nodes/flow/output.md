@@ -1,46 +1,32 @@
 +++
-title = "output"
-description = "Publishes result of the message processing to the caller rule chain."
+title = "Output"
+description = "Mark rule chain output point."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/flow/output.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Forwards messages back to the caller rule chain. The "output" node produces the result of rule chain processing and returns it to the rule chain that invoked the current rule chain
-via a ["rule chain" input node](/docs/user-guide/rule-engine-2-0/nodes/flow/rule-chain/).
+The **output** node is a flow node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Mark rule chain output point.
 
-## Configuration
+Marks the output point of a rule chain when used as a nested chain.
 
-This node requires no configuration.
+## Outputs
 
-### JSON Schema
+This node has no outputs: the message ends here.
+
+## Settings
+
+This node has no settings of its own. It has only the name, the **Description** and **Debug** that every node has.
+
+## Stored configuration
+
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EmptyNodeConfiguration",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
+  "version": 0
 }
 ```
 
-
-## Message processing algorithm
-
-1. The node receives an incoming message within the current rule chain.
-2. The message is forwarded back to the caller rule chain.
-3. The "output" node's **name** determines the connection label used in the caller rule chain.
-4. In the caller rule chain, the message exits from the "rule chain" input node via the connection that matches the "output" node's name.
-
-The "output" node's name acts as the connection label in the caller rule chain. For example:
-
-- An "output" node named **Success** routes messages via the **Success** connection in the caller rule chain.
-- An "output" node named **Failure** routes messages via the **Failure** connection in the caller rule chain.
-- An "output" node named **Valid** routes messages via the **Valid** connection in the caller rule chain.
-
-## Output connections
-
-This node does not have "output' connections within its own rule chain. Instead, it returns messages to the caller rule chain, where routing continues based on the "output" node's name
-as the connection label.
+Related: [Flow nodes](/docs/user-guide/rule-engine-2-0/nodes/flow/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

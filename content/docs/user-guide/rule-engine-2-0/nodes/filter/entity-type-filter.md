@@ -1,122 +1,42 @@
 +++
-title = "entity type filter"
-description = "Routes messages based on whether the originator entity type matches configured types."
+title = "Entity type filter"
+description = "Filter messages by originator type."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/rule-engine-2-0/nodes/filter/entity-type-filter.md"
+status = "checked"
+checked = "4.4.3.30"
+generated = true
 +++
-Checks the incoming message’s originator entity type against the configured set of entity types. If the type is in the set, the message is routed via `True`; otherwise, via
-`False`.
+The **entity type filter** node is a filter node of the [rule engine](/docs/user-guide/rule-engine-2-0/overview/). Filter messages by originator type.
 
-## Configuration
+Routes messages based on originator entity type (DEVICE, ASSET, etc.).
 
-### Field descriptions
+## Outputs
 
-* **Select entity types** - a set of entity types to check against; at least one must be specified.
+The node sends the message on through one of these outputs:
 
-### JSON Schema
+- **True**
+- **False**
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "OriginatorTypeFilterNodeConfiguration",
-  "type": "object",
-  "required": [
-    "originatorTypes"
-  ],
-  "additionalProperties": false,
-  "properties": {
-    "originatorTypes": {
-      "description": "Non-empty set of originator entity types to check against.",
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "uniqueItems": true,
-      "minItems": 1
-    }
-  }
-}
-```
+## Settings
 
+| Setting | Default | Notes |
+|---|---|---|
+| **Select entity types** | `["DEVICE", "ASSET"]` |  |
 
-## Message processing algorithm
+Open the node in the rule chain editor to change these. The **Description** and **Debug** settings are the same for every node.
 
-1. Determine whether the incoming message’s originator entity type matches one of the configured entity types.
-    1. If it matches, route the message to downstream nodes via `True`.
-    2. If it does not match, route the message to downstream nodes via `False`.
+## Stored configuration
 
-## Output connections
-
-* `True`:
-    * If incoming message’s originator entity type matches any of the entity types configured for the node.
-* `False`:
-    * If incoming message’s originator entity type does not match any of the entity types configured for the node.
-* `Failure`:
-    * If unexpected error occurred during message processing.
-
-## Examples
-
-The examples below show only the **relevant** fields of the incoming message. Unless explicitly stated otherwise, other message fields may have any values.
-
----
-
-### Example 1 — Entity type matches → `True`
-
-**Incoming message**
-
-Originator entity type is an `ASSET`.
-
-**Node configuration**
+This is how a new node of this kind is stored in an exported rule chain file:
 
 ```json
 {
   "originatorTypes": [
-    "ASSET",
-    "DEVICE"
+    "DEVICE",
+    "ASSET"
   ]
 }
 ```
 
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`True`**.
-
-**Explanation**
-
-Incoming message originator entity type is in the configured set, so the message is routed via `True`.
-
-### Example 2 — Entity type does not match → `False`
-
-**Incoming message**
-
-Originator entity type is a `TENANT`.
-
-**Node configuration**
-
-```json
-{
-  "originatorTypes": [
-    "ASSET",
-    "DEVICE"
-  ]
-}
-```
-
-**State of the system**
-
-Not relevant.
-
-**Result**
-
-Routed via **`False`**.
-
-**Explanation**
-
-Incoming message originator entity type is not in the configured set, so the message is routed via `False`.
+Related: [Filter nodes](/docs/user-guide/rule-engine-2-0/nodes/filter/), [All rule nodes](/docs/user-guide/rule-engine-2-0/nodes/), [Script language (Rhai)](/docs/user-guide/rhai/)

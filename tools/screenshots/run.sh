@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright © 2016-2025 The SENTIENT Authors
-# Seed the Demo Plant tenant and take every screenshot in manifest.yml.
-#   ST_DOCS_URL=http://localhost:8080 ST_DOCS_SYSADMIN='admin@sentient.local:...' tools/screenshots/run.sh [--only id,...] [--no-seed]
+# Seed the demo plant and take every screenshot in manifest.yml.
+#   ST_DOCS_URL=http://localhost:8080 ST_DOCS_USER='...' ST_DOCS_SYSADMIN='...' tools/screenshots/run.sh [--only id,...] [--no-seed]
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -d node_modules ] || { npm install --no-audit --no-fund; npx playwright install chromium; }

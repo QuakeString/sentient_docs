@@ -5,8 +5,8 @@
 //
 // Environment:
 //   ST_DOCS_URL         SENTIENT address (default http://localhost:8080)
+//   ST_DOCS_USER        tenant administrator "email:password" (the one seed.py used)
 //   ST_DOCS_SYSADMIN    system administrator "email:password"
-//   ST_DOCS_PASSWORD    password of docs@demo.plant (default as in seed.py)
 // Writes <id>.webp (and <id>-dark.webp) and tools/screenshots/report.json.
 import { chromium } from "playwright";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -23,8 +23,9 @@ const ONLY = (arg("--only", "") || "").split(",").filter(Boolean);
 const manifest = YAML.parse(readFileSync(resolve(here, "manifest.yml"), "utf8"));
 const D = manifest.defaults || {};
 const [saUser, saPass] = (process.env.ST_DOCS_SYSADMIN || ":").split(/:(.*)/s);
+const [tnUser, tnPass] = (process.env.ST_DOCS_USER || ":").split(/:(.*)/s);
 const USERS = {
-  tenant: ["docs@demo.plant", process.env.ST_DOCS_PASSWORD || "DocsDemo#2025"],
+  tenant: [tnUser, tnPass],
   sysadmin: [saUser, saPass],
 };
 
@@ -113,6 +114,7 @@ for (const s of manifest.shots) {
         if (st.fill) await page.fill(st.fill[0], st.fill[1]);
         if (st.press) await page.keyboard.press(st.press);
         if (st.hover) await page.hover(st.hover);
+        if (st.mouse) await page.mouse.move(st.mouse[0], st.mouse[1]);
         if (st.waitFor) await page.waitForSelector(st.waitFor);
         if (st.scroll) await page.locator(st.scroll).scrollIntoViewIfNeeded();
         if (st.wait) await page.waitForTimeout(st.wait);

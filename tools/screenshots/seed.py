@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 # Copyright © 2016-2025 The SENTIENT Authors
-"""Create the "Demo Plant" tenant that every documentation screenshot shows.
+"""Create the demo plant that every documentation screenshot shows.
 
   python3 tools/screenshots/seed.py --url http://localhost:8080 \
-      [--sysadmin admin@sentient.local:PASSWORD] [--hours 24]
+      --user tenant-admin@example:PASSWORD [--hours 24]
 
-Idempotent: existing tenant, user, devices and assets are reused; telemetry
-history is written again for the last --hours (default 24) so charts are
-never empty. Credentials come from --sysadmin or ST_DOCS_SYSADMIN
-("email:password"). The docs user is docs@demo.plant / ST_DOCS_PASSWORD
-(default "DocsDemo#2025"); keep this tenant for screenshots only.
+It works in the tenant of the given tenant administrator and creates no
+tenant and no user: a test instance keeps its own logins. Idempotent:
+existing devices and assets are reused; telemetry history is written again
+for the last --hours (default 24) so charts are never empty. The login comes
+from --user or ST_DOCS_USER ("email:password"); never commit it.
 """
 import argparse, json, math, os, random, sys, time, urllib.error, urllib.request, uuid
 
-TENANT = "Demo Plant"
-DOCS_USER = "docs@demo.plant"
 
 # name, type, label, telemetry generators {key: (base, amplitude, noise)}
 DEVICES = [
@@ -128,28 +126,13 @@ def find(items, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=os.environ.get("ST_DOCS_URL", "http://localhost:8080"))
-    ap.add_argument("--sysadmin", default=os.environ.get("ST_DOCS_SYSADMIN", ""))
+    ap.add_argument("--user", default=os.environ.get("ST_DOCS_USER", ""))
     ap.add_argument("--hours", type=int, default=24)
     a = ap.parse_args()
-    if ":" not in a.sysadmin:
-        sys.exit("give the system administrator as --sysadmin email:password or ST_DOCS_SYSADMIN")
-    pw = os.environ.get("ST_DOCS_PASSWORD", "DocsDemo#2025")
+    if ":" not in a.user:
+        sys.exit("give a tenant administrator of the test instance as --user email:password or ST_DOCS_USER")
     api = Api(a.url)
-    api.login(*a.sysadmin.split(":", 1))
-
-    tenants = api.call("GET", "/api/tenants?pageSize=100&page=0&textSearch=" + urllib.request.quote(TENANT))["data"]
-    tenant = find(tenants, TENANT) or api.call("POST", "/api/tenant", {"title": TENANT, "country": "India", "city": "Pune"})
-    tid = tenant["id"]["id"]
-    users = api.call("GET", f"/api/tenant/{tid}/users?pageSize=100&page=0")["data"]
-    u = find(users, DOCS_USER) or api.call("POST", "/api/user?sendActivationMail=false", {
-        "email": DOCS_USER, "firstName": "Docs", "lastName": "Demo", "authority": "TENANT_ADMIN",
-        "tenantId": {"id": tid, "entityType": "TENANT"}})
-    if not api.can_login(DOCS_USER, pw):  # new, or left unactivated by an interrupted run
-        link = api.call("GET", f"/api/user/{u['id']['id']}/activationLinkInfo")["value"]
-        token = link.split("activateToken=")[-1]
-        api.token = None
-        api.call("POST", "/api/noauth/activate?sendActivationMail=false", {"activateToken": token, "password": pw})
-    api.login(DOCS_USER, pw)
+    api.login(*a.user.split(":", 1))
 
     assets = {}
     for name, typ in ASSETS:
@@ -248,7 +231,7 @@ def main():
             continue
         api.call("POST", "/api/alarm", {"originator": dev["id"], "type": atype, "severity": sev,
                                          "details": {"source": "docs demo"}})
-    print(f"Demo Plant ready: sign in as {DOCS_USER}")
+    print("Demo plant ready")
 
 
 if __name__ == "__main__":

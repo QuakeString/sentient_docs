@@ -5,7 +5,7 @@ weight = 190
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Logs show what really happened. Collect them **soon after the problem**, before the interesting lines rotate out.
 

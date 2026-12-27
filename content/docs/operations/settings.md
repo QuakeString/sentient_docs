@@ -5,7 +5,7 @@ weight = 17
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT reads its server settings from environment variables. With Docker, they are set in the `environment:` section of the `sentient` service in your compose file. After a change, run `docker compose -f <file> up -d` to recreate the container.
 

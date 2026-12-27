@@ -5,7 +5,7 @@ aliases = ["/docs/user-guide/ui/tenant-profiles", "/docs/user-guide/ui/tenant-pr
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A **tenant profile** sets the limits for the [tenants](/docs/user-guide/ui/tenants/) that use it: how many devices they may add, how long their data is kept, how fast their devices may send. A single-plant installation can keep the `Default` profile, which is unlimited. Use profiles when one SENTIENT IIoT serves several plants or customers that must not slow each other down.
 

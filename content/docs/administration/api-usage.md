@@ -5,7 +5,7 @@ weight = 175
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 **API usage** shows what a tenant has used this month against the quotas in its [tenant profile](/docs/user-guide/tenant-profiles/): device messages, stored data, rule engine and script executions, alarms, reports and messages sent.
 

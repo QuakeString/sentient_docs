@@ -5,7 +5,7 @@ weight = 7
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT runs on one 64-bit x86 server (x86-64) together with its database. The same machine can serve a single plant with a few devices or hundreds of thousands of values per second; what changes is the CPU, memory and disk you give it.
 

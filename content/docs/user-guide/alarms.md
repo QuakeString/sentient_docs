@@ -5,7 +5,7 @@ aliases = ["/docs/samples/alarms/basic-rules/"]
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="4.2") }}
 

@@ -4,7 +4,7 @@ description = "Add, find, edit and delete devices, manage their credentials and 
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A **device** is anything that sends data to SENTIENT IIoT or receives commands from it: a PLC read through the gateway, a meter, a sensor with its own MQTT client, or the gateway itself. Every device has a name, a [device profile](/docs/user-guide/device-profiles/) and its own credentials.
 

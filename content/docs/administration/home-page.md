@@ -5,7 +5,7 @@ weight = 179
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 **Home** is the first item in the left menu and the page users see after signing in. Out of the box it is SENTIENT IIoT's built-in home page; you can replace it with one of your own dashboards.
 

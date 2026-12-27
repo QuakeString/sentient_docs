@@ -6,7 +6,7 @@ description = "How SENTIENT IIoT is built: one server program with its database,
 aliases = ["/docs/reference/iot-platform-deployment-scenarios/", "/docs/reference/mcp-server/", "/docs/reference/monolithic/", "/docs/reference/msa/", "/docs/reference/performance/", "/docs/reference/performance/tools/java-jmx-monitoring/", "/docs/reference/performance/tools/postgres-pgadmin-monitoring/", "/docs/reference/performance/tools/sentient-performance-charts/", "/docs/reference/performance-aws-instances/", "/docs/reference/1m-devices-test/", "/docs/reference/20k-devices-test/", "/docs/reference/performance-tests/", "/docs/reference/performance-tools/"]
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT is one server program, written in Rust, with its database next to it. The web UI, the REST API, the device connections, the rule engine and every background job run inside that program, so a plant runs SENTIENT IIoT on one machine without a cluster to look after.
 

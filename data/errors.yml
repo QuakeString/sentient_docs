@@ -1,7 +1,7 @@
 # Error catalogue. tools/errors.py turns this into one page per error under
 # content/docs/troubleshooting/errors/. Related links are "Title|/path/". IDs are stable: never reuse or renumber
 # an ID, only add new ones. Messages are quoted exactly as SENTIENT shows them.
-checked: "4.3.0.57"
+checked: "4.4.3.30"
 weight: 184
 intro: |
   Each error has a stable ID, such as `ST-LIC-002`. Search this site for the ID or for words from the message, or read the ID to support over the phone.
@@ -638,7 +638,7 @@ areas:
   - id: ST-GW-001
     title: Gateway cannot reach SENTIENT IIoT
     summary: The gateway shows offline because it cannot connect to the SENTIENT IIoT server.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log; **Gateways** page shows it offline
     messages:
     - "uplink connection error; retrying in …"
@@ -657,7 +657,7 @@ areas:
   - id: ST-GW-002
     title: Gateway not commissioned
     summary: The gateway was installed without a SENTIENT IIoT host and token.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log
     messages:
     - "still not commissioned: …"
@@ -672,7 +672,7 @@ areas:
   - id: ST-GW-003
     title: Modbus read failed
     summary: A Modbus device does not answer, or answers with an error.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log; the device shows no values or offline
     messages:
     - Modbus read failed
@@ -686,7 +686,7 @@ areas:
   - id: ST-GW-004
     title: Modbus exception from the PLC
     summary: The PLC answered, but refused the register address or function code.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log
     messages:
     - "the Modbus server cannot serve this value: …"
@@ -699,7 +699,7 @@ areas:
   - id: ST-GW-005
     title: OPC UA connection failed
     summary: The OPC UA server refused or did not answer the gateway.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log
     messages:
     - OPC-UA connect failed
@@ -715,7 +715,7 @@ areas:
   - id: ST-GW-006
     title: OPC UA node not found
     summary: A node ID in the connector's mapping does not exist on the server.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log
     messages:
     - node not found
@@ -728,7 +728,7 @@ areas:
   - id: ST-GW-007
     title: Siemens S7 connection failed
     summary: The S7 CPU refused or did not answer the gateway.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log
     messages:
     - S7 connect failed
@@ -746,7 +746,7 @@ areas:
   - id: ST-GW-008
     title: Write request timed out
     summary: A write (RPC) to a device behind the gateway got no answer within the timeout.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Widget or RPC debug terminal
     messages:
     - '{"error": "Request timeout", "code": 408}'
@@ -761,7 +761,7 @@ areas:
   - id: ST-GW-009
     title: No connector handles the write
     summary: A write's method name matches no running connector.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Widget or RPC debug terminal
     messages:
     - "Method not found: no running connector handles '…'"
@@ -777,7 +777,7 @@ areas:
   - id: ST-GW-010
     title: Gateway storage full
     summary: The gateway's offline queue is full, so new readings are dropped until it drains.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway log
     messages:
     - "storage full — dropping new events until the backlog drains"
@@ -792,7 +792,7 @@ areas:
   - id: ST-GW-011
     title: Local web page refuses the default password
     summary: The gateway's local web page refuses the default password from another computer.
-    checked: "gateway 4.14.0"
+    checked: "gateway 4.21.0"
     where: Gateway's local web page (port 8642); gateway log
     messages:
     - "the default password from the network, refused"

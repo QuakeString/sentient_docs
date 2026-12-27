@@ -5,7 +5,7 @@ weight = 20
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Before you uninstall, decide whether you still need the data. If you might, make a [backup](/docs/operations/backup-restore/) and copy it to another machine first. If the licence should move to another machine, **Deactivate** it on the **License** page first. See [Move to a new server](/docs/operations/move-server/).
 

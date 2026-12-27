@@ -5,7 +5,7 @@ weight = 157
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="9.2") }}
 
@@ -15,7 +15,7 @@ It needs an [AI model](/docs/ai/models/). If none is available, the panel says *
 
 ## Open it
 
-Click the ✨ button at the top right, or the **Open the AI assistant** tab at the right edge of the screen. The panel can **Float over the page** or be **Pinned to the side**.
+Click the ✨ button at the top right, or the **Open the AI assistant** tab at the right edge of the screen. The panel can **Float over the page** or be pinned with **Pin to the side**.
 
 The assistant **sees this page**: the dashboard, device, report or solution draft you have open. **Don't use this page** removes it from the conversation. The suggestions in an empty conversation change with the page, for example *Add a trend chart for the main energy meter to this dashboard* on a dashboard, or *Why did this device raise its latest alarm?* on a device.
 

@@ -5,7 +5,7 @@ weight = 82
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A **notification** always appears in the bell at the top of SENTIENT IIoT. Notification rules can also send it out through other **channels**, so that the right people hear about an alarm when they are not looking at a screen. See [Notification center](/docs/user-guide/notifications/) for the rules themselves.
 
@@ -52,7 +52,7 @@ Switching provider keeps the credentials of the others; only the selected one is
 
 ## Mobile app push
 
-Push messages to the SENTIENT IIoT mobile app go through Google Firebase. In the **Mobile settings** part of the page, upload the **Firebase service account file** (a JSON file from the Firebase console of the app's project) and click **Save**.
+Push messages to the SENTIENT IIoT mobile app go through Google Firebase. In the **Mobile settings** part of the page, upload the **Firebase service account credentials JSON file** (a JSON file from the Firebase console of the app's project) and click **Save**.
 
 ## Link a Telegram or WhatsApp account (each user)
 

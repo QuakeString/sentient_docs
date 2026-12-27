@@ -5,7 +5,7 @@ description = "Add a device, send it a value from your computer and show it on a
 aliases = ["/docs/getting-started/"]
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="1.5") }}
 

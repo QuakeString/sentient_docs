@@ -6,7 +6,7 @@ aliases = ["/docs/mobile/qr-code-settings/"]
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 The home page of SENTIENT IIoT shows a **QR code**. Scanned with a phone, it signs the user in to the SENTIENT IIoT mobile app with their own account, without typing the server address or password.
 

@@ -6,7 +6,7 @@ aliases = ["/docs/edge/reference/mcp-server/"]
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="9.3") }}
 

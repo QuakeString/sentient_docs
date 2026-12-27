@@ -6,7 +6,7 @@ aliases = ["/docs/user-guide/install/alibaba-cloud/", "/docs/user-guide/install/
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT runs on your own server, on site or in your data centre, and it keeps working without internet access. Pick the way of installing that fits the machine.
 

@@ -5,7 +5,7 @@ aliases = ["/docs/user-guide/ui/device-profiles/"]
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="2.9") }}
 
@@ -15,7 +15,7 @@ The tenant administrator manages profiles under **Profiles > Device profiles** i
 
 ## Add a profile
 
-1. Click **+**, then **Create new device profile**. To bring in a profile exported from another SENTIENT IIoT, choose **Import device profile** and load its JSON file; **Add from hub** takes a ready-made one from the [Solution hub](/docs/solution-hub/).
+1. Click **+**, then **Create new device profile**. To bring in a profile exported from another SENTIENT IIoT, choose **Import device profile** and load its JSON file; **Add from Solution hub** takes a ready-made one from the [Solution hub](/docs/solution-hub/).
 2. Fill in the **Device profile details** (below), then **Next**.
 3. On the following steps, set the **Transport configuration**, **Alarm rules** and **Device provisioning**, or leave the defaults. All of them can be changed later.
 4. Click **Add**.

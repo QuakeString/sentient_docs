@@ -5,7 +5,7 @@ weight = 187
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Licence errors appear as a dialog in the web UI or as an API error with an `errorCode`. Find your message below.
 

@@ -5,7 +5,7 @@ weight = 165
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 An **entity group** is a named set of entities of one kind: devices, assets, entity views, customers, users, dashboards or edges. Groups let you give permissions per group, for example *operators of line 2 may control the line 2 machines*, and share a set of entities with a customer's users.
 

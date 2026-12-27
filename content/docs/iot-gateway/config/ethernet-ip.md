@@ -5,7 +5,7 @@ weight = 235
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **EtherNet/IP** connector reads and writes Rockwell Automation (Allen-Bradley) controllers over EtherNet/IP (TCP port **44818**). Logix controllers are read by tag name, SLC 500 and MicroLogix by data-file address. No Rockwell software is needed on the gateway machine.
 

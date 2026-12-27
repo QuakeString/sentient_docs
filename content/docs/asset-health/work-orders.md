@@ -5,7 +5,7 @@ weight = 154
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="7.5") }}
 
@@ -58,7 +58,7 @@ The solution adds a [notification rule](/docs/user-guide/notifications/#rules) t
 
 ## Equipment history
 
-**Export history** downloads a machine's history (findings, actions taken, downtime and the health score over time) as a PDF report or as CSV, for audits and reliability reviews.
+**Download equipment history (PDF or CSV)** downloads a machine's history (findings, actions taken, downtime and the health score over time) as a PDF report or as CSV, for audits and reliability reviews.
 
 ## Related
 

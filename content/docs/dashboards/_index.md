@@ -5,7 +5,7 @@ sort_by = "weight"
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT's dashboards work like the classic editor described in [Dashboards](/docs/user-guide/dashboards/), with these additions for plant screens.
 

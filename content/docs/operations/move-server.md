@@ -5,7 +5,7 @@ weight = 16
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Moving SENTIENT IIoT means four things: release the licence on the old machine, copy the data, install the same SENTIENT IIoT version on the new machine, and point devices and gateways to the new address.
 

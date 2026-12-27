@@ -5,7 +5,7 @@ weight = 91
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Every report SENTIENT IIoT generates, on demand or by a schedule, is kept under **Reporting > Reports**.
 

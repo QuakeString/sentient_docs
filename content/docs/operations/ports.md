@@ -5,7 +5,7 @@ weight = 18
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Open only the ports that people and devices actually need. The database ports must never be reachable from the plant network or the internet.
 

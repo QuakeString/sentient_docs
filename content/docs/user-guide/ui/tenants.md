@@ -4,7 +4,7 @@ description = "Create separate, isolated workspaces on one SENTIENT IIoT server 
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A **tenant** is a separate workspace on a SENTIENT IIoT server, with its own devices, dashboards, rule chains, users and data. Tenants cannot see each other. Most plants need only one tenant; use several when one server hosts different companies or must keep business units fully apart.
 

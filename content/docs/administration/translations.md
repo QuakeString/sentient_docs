@@ -5,7 +5,7 @@ weight = 173
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT translates two kinds of text:
 

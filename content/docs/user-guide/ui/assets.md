@@ -4,7 +4,7 @@ description = "Model sites, areas, lines and machines as assets, and link them t
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 An **asset** is something in your plant that does not send data itself but that you want to organise data around: a site, a building, a production line, a machine made of several devices. Assets are linked to devices and to other assets by [relations](/docs/user-guide/entities-and-relations/), which gives you a plant tree, for example *Plant > Boiler house > Feed pump P-101*.
 

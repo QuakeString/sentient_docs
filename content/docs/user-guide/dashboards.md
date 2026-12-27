@@ -5,7 +5,7 @@ aliases = ["/docs/user-guide/ui/dashboards/", "/docs/user-guide/advanced-filters
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="3.1") }}
 
@@ -23,7 +23,7 @@ Open **Dashboards** in the left menu. The list shows each dashboard's title, its
 
 ![A dashboard in view mode: four value cards and two 24-hour charts, with Edit mode at the top right](/images/st/dashboard-view.webp)
 
-**Import dashboard** loads a dashboard exported as JSON; **Add from hub** takes a ready-made one from the [Solution hub](/docs/solution-hub/).
+**Import dashboard** loads a dashboard exported as JSON; **Add from Solution hub** takes a ready-made one from the [Solution hub](/docs/solution-hub/).
 
 ## Edit mode
 

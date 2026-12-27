@@ -5,7 +5,7 @@ aliases = ["/docs/samples/alarms/mail/"]
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT sends email for user activation, password resets, account-lockout warnings, and [notifications](/docs/user-guide/notifications/) such as alarm emails. It needs an SMTP server to send through: your company's mail server, Microsoft 365, Gmail, or a relay on the plant network.
 

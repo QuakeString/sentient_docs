@@ -5,7 +5,7 @@ weight = 171
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A **secret** is a password, token or file (for example a client certificate) stored once, encrypted, and referred to by name. Configuration holds only the reference, `${secret:<name>}`, so the value never shows in a form, an export or a version control commit, and changing it in one place updates every configuration that uses it.
 

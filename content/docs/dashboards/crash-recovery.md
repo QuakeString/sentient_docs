@@ -5,7 +5,7 @@ weight = 72
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 
 While you edit a dashboard, SENTIENT IIoT keeps a copy of your unsaved changes in the browser. If the browser crashes, the computer restarts or the tab is closed without saving, the changes are not lost: the next time you open the dashboard, SENTIENT IIoT offers them back.

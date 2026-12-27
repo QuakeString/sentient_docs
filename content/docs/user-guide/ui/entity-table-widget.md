@@ -68,4 +68,4 @@ The usual one: **On row click**, *Navigate to new dashboard state*, with **Set e
 
 ## Related tables
 
-The **Alarms table** lists alarms with acknowledge, clear and assign. The **Timeseries table** lists the history of values of one entity. The [matrix widget](/docs/dashboards/matrix-widget/) shows machines against values as a grid.
+The **Alarms table** lists alarms with acknowledge, clear and assign. The **Timeseries table** lists the history of values of one entity.

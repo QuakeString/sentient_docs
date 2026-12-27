@@ -5,7 +5,7 @@ weight = 223
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 Every SENTIENT Gateway installed on Windows or Linux has its own web page at **http://127.0.0.1:8642/**. Use it to connect a new gateway to SENTIENT IIoT at the machine, and to see why a gateway is not sending data: the link to SENTIENT IIoT, the connectors, the devices with their last values, the queue and the log. This page was checked against gateway 4.14.0.
 

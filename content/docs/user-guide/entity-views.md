@@ -5,7 +5,7 @@ aliases = ["/docs/user-guide/ui/entity-views", "/docs/user-guide/ui/entity-views
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 An **entity view** is meant to show a customer only part of a device or asset: chosen time-series keys and attributes, and only for a period, for example while the customer rents the machine. Several views of one device can go to different customers.
 

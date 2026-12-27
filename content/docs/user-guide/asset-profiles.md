@@ -5,7 +5,7 @@ aliases = ["/docs/user-guide/ui/asset-profiles", "/docs/user-guide/ui/asset-prof
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 An **asset profile** does for [assets](/docs/user-guide/ui/assets/) what a [device profile](/docs/user-guide/device-profiles/) does for devices: it holds the settings that a kind of asset has in common. Make one per kind, for example `Plant`, `Production line` or `Boiler house`. Every asset has exactly one profile; new assets get `default` unless you choose another.
 

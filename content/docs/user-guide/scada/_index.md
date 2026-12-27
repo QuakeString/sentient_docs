@@ -4,7 +4,7 @@ description = "Build process screens in SENTIENT IIoT: the SCADA layout, ready-m
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 {{ video(n="3.5") }}
 

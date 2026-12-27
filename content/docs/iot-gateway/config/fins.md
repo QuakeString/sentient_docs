@@ -5,7 +5,7 @@ weight = 244
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **FINS** connector reads and writes Omron PLCs over FINS on UDP (port **9600**), the protocol CX-Programmer uses on Ethernet. It works with CJ, CS and CP series CPUs and with NJ/NX controllers that have FINS enabled. No Omron software is needed on the gateway machine.
 

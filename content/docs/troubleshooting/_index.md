@@ -7,7 +7,7 @@ aliases = ["/docs/user-guide/troubleshooting/"]
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Every error has its own page in the [error catalogue](/docs/troubleshooting/errors/), with an ID such as `ST-LIC-002`. Search this site for the ID or for words from the message.
 

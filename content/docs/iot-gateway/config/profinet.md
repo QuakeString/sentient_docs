@@ -5,7 +5,7 @@ weight = 246
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 With the **PROFINET** connector, the gateway itself is the **PROFINET IO controller** (RT class 1) for its devices. It finds and names stations by DCP, connects them with the modules from their GSDML file, exchanges their cyclic IO, and sends their values, alarms and diagnoses to SENTIENT IIoT. No PLC or vendor tool is needed.
 

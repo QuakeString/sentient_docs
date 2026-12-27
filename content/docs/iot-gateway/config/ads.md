@@ -5,7 +5,7 @@ weight = 230
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **ADS** connector reads and writes Beckhoff TwinCAT PLCs over ADS (AMS/TCP, port **48898**). It speaks ADS itself, so the gateway needs no TwinCAT installation, and it can read by symbol name (`MAIN.fTemp`) without you giving a data type.
 

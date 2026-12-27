@@ -5,7 +5,7 @@ weight = 249
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **Serial** connector reads devices that send their own frames on a serial port, such as scales, barcode readers, analysers and simple sensors that print a line every second. It cuts each frame into values by byte position or by delimiter, and can send commands back. For Modbus RTU devices, use the [Modbus connector](/docs/iot-gateway/config/modbus/) instead; for DNP3 over serial, the [DNP3 connector](/docs/iot-gateway/config/dnp3/).
 

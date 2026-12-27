@@ -6,7 +6,7 @@ weight = 169
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A **domain** is a host name users type to reach SENTIENT IIoT, for example `sentient.example.com`. Domains decide which [OAuth 2.0](/docs/user-guide/oauth-2-support/) sign-in buttons the sign-in page shows: a provider's button appears only on the domains it is linked to.
 

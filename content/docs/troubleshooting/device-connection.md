@@ -5,7 +5,7 @@ weight = 188
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A device that sends nothing shows **Inactive** in the device list and has no recent values on its **Latest telemetry** tab. Work through the checks below in order. Each one names the line the server writes to its log, so you can confirm the cause in [the server logs](/docs/troubleshooting/logs/).
 

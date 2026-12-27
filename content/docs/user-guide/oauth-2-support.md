@@ -4,7 +4,7 @@ description = "Let users sign in to SENTIENT IIoT with Google, Microsoft Entra I
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 With **OAuth 2.0**, users sign in to SENTIENT IIoT with an account they already have, such as their company Microsoft or Google account, instead of a separate SENTIENT IIoT password. The sign-in page then shows a button for each provider, for example **Login with Microsoft**. SENTIENT IIoT can also create the user's account on first sign-in.
 

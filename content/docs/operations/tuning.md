@@ -5,7 +5,7 @@ weight = 19
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 The default settings suit a single plant on a modest server. Change them only when you see one of the signs below, one setting at a time, and compare before and after. The settings themselves are listed in [Environment settings](/docs/operations/settings/).
 

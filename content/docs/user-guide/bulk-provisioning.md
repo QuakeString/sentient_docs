@@ -4,7 +4,7 @@ description = "Add many devices or assets at once: import from a CSV file, throu
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 **Bulk provisioning** means adding many devices or assets at once, for example the 200 meters of a new building, instead of one by one.
 

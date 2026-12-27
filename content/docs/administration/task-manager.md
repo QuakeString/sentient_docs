@@ -5,7 +5,7 @@ weight = 178
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Some work takes longer than a click: recalculating a calculated field over months of history, or removing all the telemetry, attributes and alarms of a deleted device. SENTIENT IIoT runs such work as a **task** in the background. Tasks survive a restart: if the server stops halfway, the task is picked up again and failed steps are retried.
 
@@ -21,7 +21,7 @@ Open **Features > Task manager** in the left menu as a tenant administrator.
 | **Status** | **Queued**, **Pending**, **Running**, **Completed**, **Failed** or **Cancelled** |
 | **Progress** | Successful and failed entities out of the total, while running and after |
 
-Use the filter button to show only some **Task types** or **Statuses**, and the search box to find a task by name. Each row has:
+Use the filter button to show only some task types or statuses, and the search box to find a task by name. Each row has:
 
 - **Task parameters**: what the task was started with, for example the calculated field and the time range to reprocess.
 - **Task info**: the result, with the time taken, the number of entities that succeeded and failed, and the errors.

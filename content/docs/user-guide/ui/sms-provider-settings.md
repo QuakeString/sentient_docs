@@ -4,7 +4,7 @@ description = "Connect SENTIENT IIoT to an SMS service so it can text alarm noti
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT sends text messages for [notifications](/docs/user-guide/notifications/), such as alarms, and for [two-factor authentication](/docs/user-guide/two-factor-authentication/) codes. It does not send SMS itself: it hands each message to an SMS service you have an account with.
 

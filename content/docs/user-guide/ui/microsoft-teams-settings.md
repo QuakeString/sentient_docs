@@ -4,7 +4,7 @@ description = "Send SENTIENT IIoT notifications and rule chain messages to Micro
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 
 SENTIENT IIoT posts to a Teams channel through the channel's **webhook URL**. Nothing needs to be set up in SENTIENT IIoT's settings.

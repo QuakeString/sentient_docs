@@ -6,7 +6,7 @@ aliases = ["/docs/mobile/device-dashboard/", "/docs/mobile/alarm-dashboard/", "/
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 **Mobile center** is for organisations that build their own version of the SENTIENT IIoT mobile app, for example with their own name and icon. **The standard SENTIENT app needs nothing here**: install it and sign in, or scan the [QR code](/docs/user-guide/ui/mobile-qr-code/) on the home page.
 

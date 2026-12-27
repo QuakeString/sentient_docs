@@ -7,7 +7,7 @@ sort_by = "weight"
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Administration covers who can use SENTIENT IIoT and what they may do, how it is secured, and the settings that apply to everyone. Most of it is done by two kinds of administrator:
 

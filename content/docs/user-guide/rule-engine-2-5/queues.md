@@ -5,7 +5,7 @@ aliases = ["/docs/user-guide/queue", "/docs/user-guide/rule-engine-2-5/tutorials
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Between the devices and the rule engine, every message waits in a **queue**. Queues smooth out bursts, for example when a gateway sends an hour of buffered data at once, and decide what happens when a rule chain fails: retry, or skip and move on.
 

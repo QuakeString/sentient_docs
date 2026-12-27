@@ -5,7 +5,7 @@ weight = 233
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **DNP3** connector makes the gateway a DNP3 master (IEEE 1815). It polls outstations such as RTUs, protection relays and meters, receives their unsolicited events, and sends controls. It runs over **TCP**, **TLS** (IEC 62351-3), **UDP** or a **serial** RS-232 / RS-485 line, and supports Secure Authentication v5.
 

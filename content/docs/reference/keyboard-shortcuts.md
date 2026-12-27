@@ -5,7 +5,7 @@ weight = 90
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 On a Mac, use **Cmd** wherever this page says **Ctrl**. Shortcuts do not fire while you type in a text field, so **Ctrl+A** in a search box still selects its text.
 

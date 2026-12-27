@@ -4,7 +4,7 @@ description = "Register a custom build of the SENTIENT IIoT mobile app in Mobile
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Register each build of your own mobile app under **Mobile center > Applications**, one entry per platform. The standard SENTIENT IIoT app needs no entry.
 

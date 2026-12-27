@@ -6,7 +6,7 @@ weight = 156
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 An **AI model** entry tells SENTIENT IIoT how to reach a large language model: the provider, the model and the key. SENTIENT IIoT then uses it for the [AI assistant](/docs/ai/assistant/), the **AI request** rule node, and help with writing scripts.
 

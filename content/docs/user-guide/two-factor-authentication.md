@@ -4,7 +4,7 @@ description = "Ask for a one-time code after the password: authenticator app, em
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 With two-factor authentication (2FA), signing in needs a password **and** a 6-digit code that only the user can receive. A stolen password alone is then not enough. Use it at least for administrator accounts, and for every account that can be reached from outside the plant network.
 
@@ -37,7 +37,7 @@ The system administrator opens **Security > Two-factor authentication** in the l
    - **Total allowed time for verification (sec)**: how long the user has to enter a code after the password.
    - **Retry verification code period (sec)**: how soon a user may ask for a new code.
    - **Verification code check rate limit**: how many tries are allowed in a period.
-   - **Max verification failures before user lockout**: after this many wrong codes, the account is locked.
+   - **Failed attempts before lockout**: after this many wrong codes, the account is locked.
 3. Click **Save**.
 
 ## Turn it on (each user)

@@ -5,7 +5,7 @@ sort_by = "weight"
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT can use a large language model to help you build and understand your plant's setup. Nothing AI is switched on until an administrator connects a model.
 

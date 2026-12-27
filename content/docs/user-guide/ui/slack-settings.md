@@ -4,7 +4,7 @@ description = "Send SENTIENT IIoT notifications and rule chain messages to Slack
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 
 SENTIENT IIoT posts to Slack through a Slack app (a bot) in your workspace.

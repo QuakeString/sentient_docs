@@ -5,7 +5,7 @@ weight = 73
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 SENTIENT IIoT adds 46 widgets that draw plant equipment as it looks and make it move with live data: a pump that ramps up when it starts and coasts down when it stops, a valve whose stem lifts as it opens, a belt that runs at the measured speed, a burner whose flame follows the firing rate. Each one shows its own faults and readouts, so one widget replaces a picture, a few value cards and an alarm light.
 

@@ -5,7 +5,7 @@ weight = 152
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Sensors send their data with the device's access token, like any telemetry. What they send decides what the diagnosis can find:
 

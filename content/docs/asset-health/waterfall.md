@@ -5,7 +5,7 @@ weight = 153
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 A spectrum shows one moment. The **waterfall** shows many captures of one measurement point together, oldest at the back, so you can see a peak appear, grow or move: a bearing defect developing over weeks, or a resonance that comes and goes with speed.
 

@@ -5,7 +5,7 @@ weight = 234
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **EtherCAT** connector makes the gateway the **EtherCAT master** (MainDevice) of a segment: it brings up the bus, exchanges process data with the slaves every cycle, and reads and writes their object dictionaries. Use it where no PLC owns the bus, for example a test bench or a skid with I/O terminals and drives.
 

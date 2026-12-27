@@ -5,7 +5,7 @@ weight = 189
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 Most gateway problems show up in one of two places: the gateway's own log, and the **Gateways** page in SENTIENT IIoT. The log lines quoted below are what the SENTIENT Gateway writes, so you can search for them.
 

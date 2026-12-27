@@ -132,9 +132,6 @@ toc:
       path: /docs/dashboards/crash-recovery/
     - title: Industrial equipment widgets
       path: /docs/dashboards/industrial-widgets/
-    - title: Matrix widget
-      path: /docs/dashboards/matrix-widget/
-      planned: true
   - title: Entity aliases
     path: /docs/user-guide/ui/aliases/
   - title: Layouts

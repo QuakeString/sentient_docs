@@ -5,7 +5,7 @@ weight = 9
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 With the **ClickHouse** database option, SENTIENT IIoT keeps telemetry history in ClickHouse and everything else in PostgreSQL. ClickHouse has no native Windows build, so Platform Manager runs it in Docker inside WSL2 and sets all of it up for you. You do not need to install WSL, Linux or Docker yourself.
 

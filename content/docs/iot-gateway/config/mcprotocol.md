@@ -5,7 +5,7 @@ weight = 239
 
 [extra]
 status = "checked"
-checked = "gateway 4.14.0"
+checked = "gateway 4.21.0"
 +++
 The **MC Protocol** connector reads and writes Mitsubishi MELSEC PLCs over the MELSEC Communication protocol (also called SLMP), through the CPU's built-in Ethernet port or an Ethernet module. It needs no Mitsubishi software on the gateway machine.
 

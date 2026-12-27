@@ -4,7 +4,7 @@ description = "Store firmware and software packages in SENTIENT IIoT, assign the
 
 [extra]
 status = "checked"
-checked = "4.3.0.57"
+checked = "4.4.3.30"
 +++
 **OTA** (over-the-air) updates let you keep firmware and software packages in SENTIENT IIoT, say which device or device profile should run which version, and let the devices fetch their package.
 

@@ -1,136 +1,49 @@
 +++
-title = "Device Connectivity Status"
-description = "IoT device status and connectivity checks"
-aliases = ["/docs/user-guide/rule-engine-2-0/tutorials/device-online-offline/"]
+title = "Device connection state"
+description = "How SENTIENT IIoT knows whether a device is active, and how to act when it falls silent."
+aliases = ["/docs/user-guide/rule-engine-2-0/tutorials/device-online-offline/", "/docs/user-guide/psm/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/device-connectivity-status.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-## Device connectivity events
+SENTIENT IIoT keeps track of every device: is it connected, when did it last send something. You see it as **Active** or **Inactive** in the device list, and can use it in dashboards, alarms and rules.
 
-SENTIENT Device State service is responsible for monitoring the device connectivity state and triggering the device connectivity events 
-that are pushed to the [**Rule Engine**](/docs/user-guide/rule-engine-2-0/re-getting-started/). As a platform user, you are able to define how to react to these events. 
+## What is recorded
 
-Supported events are:
+For each device, as server attributes:
 
- - **Connect event** - triggered when a device connects to SENTIENT. Relevant in the case of session-based transports like MQTT.
- It is also triggered for HTTP transport, but in this case, it will be triggered on each HTTP request;
- - **Disconnect event** - triggered when the device disconnects from SENTIENT. Relevant in the case of session-based transports like MQTT. 
- It is also triggered for HTTP transport, but in this case, it will be triggered on each HTTP request;
- - **Activity event** - triggered when an inactive device becomes active by pushing telemetry, attribute update, or an RPC command.
- - **Inactivity event** - triggered when a device was inactive for a certain period of time. 
- Please note that this event may be triggered even without disconnect event from the device. Typically, means that there were no activity events triggered for a while.
+| Attribute | Meaning |
+|---|---|
+| `active` | `true` while the device is counted as active |
+| `lastActivityTime` | When it last sent telemetry or attributes |
+| `lastConnectTime`, `lastDisconnectTime` | When its connection was last opened and closed |
+| `inactivityAlarmTime` | When it was last found inactive |
 
-Device State service is responsible for maintaining the following [server-side](/docs/user-guide/attributes/#attribute-types) attributes:
+## When a device is inactive
 
- - **active** - represents current device state, either true or false;
- - **lastConnectTime** - represents the last time device connected to SENTIENT, number of milliseconds since January 1, 1970, 00:00:00 GMT;
- - **lastDisconnectTime** - represents the last time device disconnected from SENTIENT, number of milliseconds since January 1, 1970, 00:00:00 GMT;
- - **lastActivityTime** - represents the last time device pushed telemetry, attribute update, or RPC command, number of milliseconds since January 1, 1970, 00:00:00 GMT;
- - **inactivityAlarmTime** - represents the last time inactivity event was triggered, number of milliseconds since January 1, 1970, 00:00:00 GMT.
+A device is inactive when it has sent nothing for the **inactivity timeout**. The default is 10 minutes.
 
-## Controlling how a platform manages activities
+- For one device: set the server attribute `inactivityTimeout`, in milliseconds. A logger that sends once an hour needs for example `7200000`. The change takes effect at once.
+- For the whole server: the system administrator sets the environment variable `DEFAULT_INACTIVITY_TIMEOUT`, in seconds.
 
-Each device activity results in a number of actions performed by Device State service such as DB calls and internal bookkeeping.
-This provides useful information about the current device state, but at the same time impacts performance.
-For some use cases, precise monitoring of device state is not needed and users are willing to trade some degree of real time activity information for improved overall system performance.
+## Act on it
 
-To cover this need, a platform provides activity reporting strategies feature to control how often and how many activities are reported to the Device State service.
-There are four strategies: **ALL**, **FIRST**, **LAST** and **FIRST_AND_LAST**. 
-We will go into more detail about what each strategy does, but first let's understand key concepts to make the most of this feature.
+Each change makes an event in the rule chain of the device. In the **message type switch** they leave on these links:
 
-### What is an activity?
+| Link | When |
+|---|---|
+| **Connect Event**, **Disconnect Event** | The connection was opened or closed |
+| **Activity Event** | The device sent something after having been inactive |
+| **Inactivity Event** | The device was silent for the inactivity timeout |
 
-An activity represents an event that indicates a device is actively performing actions or communicating with a platform.
-Some examples of activities: 
-- connecting to or disconnecting from a platform
-- pushing time-series or attributes data via integrations or transports
-- pushing RPC commands
-- subscribing to attribute updates
+For an alarm when a device stops sending, link **Inactivity Event** to **create alarm** and **Activity Event** to **clear alarm**. See [Raise and clear an alarm](/docs/user-guide/rule-engine-2-0/tutorials/create-clear-alarms/).
 
-### Reporting an activity
+## On a dashboard
 
-Reporting an activity means notifying Device State service that an activity has occurred. 
-Device State service then updates attributes and triggers connectivity events based on a type of activity.
+Show `active` like any other attribute, for example in an entities table with a coloured cell, or use a filter on it to list only the silent devices.
 
-For example, if activity is a device connecting to a platform then Device State service, once activity is reported, 
-will update **lastConnectTime**, **lastActivityTime** attributes and trigger **Connect event**.
+## Good to know
 
-### Activity reporting period
-
-An activity reporting period is a set timeframe during which the system records activities.
-Time is divided into consecutive periods; this means as soon as one period finishes, the next one begins.
-The duration of a period is [configurable](#configuration).
-
-The very first reporting period begins when SENTIENT starts.
-For example, if the system launches at the 15-second mark, that's also when the initial reporting period starts.
-If period duration is set to 15 seconds, this period will end at 30 seconds and the next one would start.
-This pattern repeats in a cycle while SENTIENT is running.
-
-![image](/images/user-guide/activity-reporting-periods.webp)
-
-### First and last activity events
-
-- **First event**: first activity received during a reporting period.
-- **Last event**: last activity received during a reporting period.
-
-![image](/images/user-guide/first-and-last-activity-events.webp)
-
-> **Note**: If there is only one activity, then it is considered to be both first and last at the same time.
-
-![image](/images/user-guide/one-event-both-first-and-last.webp)
-
-### Activity reporting strategies
-
-- **ALL**: all activities are reported to Device State service immediately.
-
-![image](/images/user-guide/activity-strategy-all.webp)
-
-- **FIRST**: only first activity is reported immediately to Device State service.
-
-![image](/images/user-guide/activity-strategy-first.webp)
-
-> **Note**: Last activity will still be reported if there were no activities for a reporting period.
-
-![image](/images/user-guide/first-strategy-reporting-last-event.webp)
-
-- **LAST**: only last activity is reported to Device State service. Activity is reported when reporting period ends.
-
-![image](/images/user-guide/activity-strategy-last.webp)
-
-- **FIRST_AND_LAST**: both first and last activities are reported to Device State service.
-  First activity is reported immediately, last activity is reported when reporting period ends.
-
-![image](/images/user-guide/activity-strategy-first-and-last.webp)
-
-## Configuration
-
-All configuration is done using global parameters defined in **sentient.yml** configuration file.
-
-- **state.defaultInactivityTimeoutInSec** - period of time after which a device is considered inactive by Device State service if no activities were reported. Value is set in seconds.
-Default value is 600 seconds (10 minutes). A user can overwrite this parameter for an individual device by setting the **inactivityTimeout** server-side attribute (value is set in milliseconds).
-
-
-<div class="st-callout info">
-
-
-**Please note:**
-<br>
-This parameter controls only how the core service detects a device’s connectivity status (the value is stored in **"active"** attribute of device); it does **not** affect the device session timeout.
-The device session inactivity timeout is configured separately via the **transport.sessions.inactivity_timeout** property.
-
-To avoid inconsistencies, we recommend keeping these two parameters in sync: the transport session inactivity timeout should be **greater than or equal to** the device inactivity timeout.
-
-
-</div>
-
-
-- **state.defaultStateCheckIntervalInSec** - interval for periodic checks of a device activity state, performed by a Device State service. Value is set in seconds. Default value is 60 seconds (1 minute).
-- **state.telemetryTtl** - time-to-live value for activity telemetry data. Value is set in milliseconds. Default value is 0 milliseconds (meaning time-to-live mechanism is disabled).
-- **transport.activity.reporting_strategy** - activity reporting strategy for transports. Allowed values: ALL, FIRST, LAST, FIRST_AND_LAST. Default value is LAST.
-- **transport.sessions.report_timeout** - duration of a reporting period for transports. Value is set in milliseconds. Default value is 3000 milliseconds (3 seconds).
-- **transport.sessions.inactivity_timeout** - defines how long the device transport session will be opened after the last message arrives from the device. Value is set in milliseconds. Default value is 60000 milliseconds (10 min).
-
-## Next steps
+- Devices behind a gateway are tracked one by one. The gateway reports when one of them connects or disconnects.
+- A device that sends over HTTP has no lasting connection. For it, only activity counts.

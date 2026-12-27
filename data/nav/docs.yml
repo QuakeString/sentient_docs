@@ -108,30 +108,12 @@ toc:
     path: /docs/user-guide/scheduler/
   - title: Advanced filters
     path: /docs/user-guide/advanced-filters/
-  - title: PSM and eDRX
-    path: /docs/user-guide/psm/
-  - title: Device credentials and transports
+  - title: Device credentials and connections
     section:
-    - title: Authentication options
+    - title: Device credentials
       path: /docs/user-guide/device-credentials/
-    - title: MQTT access token
-      path: /docs/user-guide/access-token/
-    - title: MQTT basic credentials
-      path: /docs/user-guide/basic-mqtt/
-    - title: X.509 certificates
-      path: /docs/user-guide/certificates/
-    - title: MQTT over SSL
+    - title: Encrypted device connections
       path: /docs/user-guide/mqtt-over-ssl/
-    - title: HTTP over SSL
-      path: /docs/user-guide/ssl/http-transport-over-ssl/
-    - title: HTTP access token
-      path: /docs/user-guide/ssl/http-access-token/
-    - title: CoAP over DTLS
-      path: /docs/user-guide/coap-over-dtls/
-    - title: CoAP access token
-      path: /docs/user-guide/ssl/coap-access-token/
-    - title: CoAP X.509 certificates
-      path: /docs/user-guide/ssl/coap-x509-certificates/
 
 - title: Gateway
   section:
@@ -338,8 +320,8 @@ toc:
       path: /docs/user-guide/security/api-keys/
     - title: Secrets
       path: /docs/administration/secrets/
-    - title: Enable HTTPS
-      path: /docs/user-guide/ssl/http-over-ssl/
+    - title: Encrypted connections
+      path: /docs/user-guide/mqtt-over-ssl/
   - title: Translations
     path: /docs/administration/translations/
   - title: Audit log

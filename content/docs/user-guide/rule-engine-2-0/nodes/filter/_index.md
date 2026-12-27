@@ -1,7 +1,7 @@
 +++
 title = "Filter nodes"
 description = "Check a message and send it on through True or False, or through a named output. Filter nodes never change the message."
-aliases = ["/docs/paas/eu/user-guide/rule-engine-2-0/filter-nodes/", "/docs/paas/user-guide/rule-engine-2-0/filter-nodes/", "/docs/pe/user-guide/rule-engine-2-0/filter-nodes/", "/docs/user-guide/rule-engine-2-0/filter-nodes/"]
+aliases = ["/docs/paas/eu/user-guide/rule-engine-2-0/filter-nodes/", "/docs/paas/user-guide/rule-engine-2-0/filter-nodes/", "/docs/pe/user-guide/rule-engine-2-0/filter-nodes/", "/docs/user-guide/rule-engine-2-0/filter-nodes/", "/docs/reference/filters/device-attributes-filter/", "/docs/reference/filters/device-telemetry-filter/", "/docs/reference/filters/message-type-filter/", "/docs/reference/filters/method-name-filter/"]
 
 [extra]
 status = "checked"

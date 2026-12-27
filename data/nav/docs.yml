@@ -414,20 +414,14 @@ toc:
 
 - title: Reference
   section:
-  - title: API overview
-    path: /docs/api/
   - title: REST API
     path: /docs/reference/rest-api/
   - title: Device APIs
     section:
-    - title: Protocols
+    - title: How to connect your device
       path: /docs/reference/protocols/
     - title: MQTT
       path: /docs/reference/mqtt-api/
-    - title: MQTT Sparkplug
-      path: /docs/reference/mqtt-sparkplug-api/
-    - title: MQTT v5 error codes
-      path: /docs/reference/mqtt-v5-errors-code/
     - title: HTTP
       path: /docs/reference/http-api/
     - title: CoAP
@@ -438,12 +432,6 @@ toc:
       path: /docs/reference/snmp-api/
     - title: Gateway MQTT API
       path: /docs/reference/gateway-mqtt-api/
-  - title: Clients and SDKs
-    section:
-    - title: REST client
-      path: /docs/reference/rest-client/
-    - title: Dart client
-      path: /docs/reference/dart-client/
   - title: Widget development
     section:
     - title: Overview

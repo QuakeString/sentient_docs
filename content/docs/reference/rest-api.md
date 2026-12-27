@@ -1,158 +1,83 @@
 +++
 title = "REST API"
-description = "Supported REST API Reference for server-side integration of your IoT projects"
+description = "How a program works with SENTIENT IIoT as a user: sign in, API keys, and the page that lists every call."
+aliases = ["/docs/reference/rest-client/", "/docs/reference/python-rest-client/", "/docs/reference/dart-client/", "/docs/api/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/reference/rest-api.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-SENTIENT provides a powerful REST API that allows you to manage all platform entities, perform integrations, automate device provisioning, and build custom applications. 
-To simplify API exploration and testing, SENTIENT includes built-in interactive documentation powered by [Swagger UI](https://swagger.io/).
+Everything the web interface does, a program can do too, over the REST API: create devices, read values, send commands, manage users. The device APIs ([MQTT](/docs/reference/mqtt-api/), [HTTP](/docs/reference/http-api/)) are for devices; this one is for programs that act as a user.
 
-## Swagger UI
+## The list of all calls
 
-Swagger UI is an interactive tool that lets you:
-- browse all available REST API endpoints
-- inspect request and response schemas
-- test API calls directly in the browser
-- authenticate and run API requests as a specific user
+Open `http://<address of SENTIENT IIoT>/swagger-ui/`. The page lists every call with its parameters and lets you try it. If you are signed in to SENTIENT IIoT in the same browser, the page is signed in too.
 
-This makes it ideal for development, debugging, and API exploration.
+## Sign in
 
-## Where to find Swagger UI?
+A program signs in like a user and gets a token:
 
-
-Every SENTIENT instance hosts its own Swagger UI page at:
-
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username": "<email>", "password": "<password>"}'
 ```
-http://$SENTIENT_HOST:PORT/swagger-ui.html
-```
-
-
-&#42; Replace **$SENTIENT_HOST:PORT** with the address of your SENTIENT deployment.
-
-
- 
-
-## Authentication in Swagger UI
-
-<b><font size="3">Automatic authentication</font></b>
-
-If you are already logged in through the main SENTIENT UI, Swagger UI automatically uses your authenticated session.
-
-<b><font size="3">Manual authentication</font></b>
-
-You can authenticate or authorize as a different user using the **Authorize** button in the top-right corner of Swagger UI.
-
-Steps:
-- Open **Swagger UI**
-- Click **Authorize**
-- Enter your **username** and **password**, `or` paste your **API key** In the **API key form (apiKey)** section.
-- Click **Authorize**
-
-**Note:** Only one authentication method should be used at a time.   
-If both are authorized, **JWT takes priority**.
-
-
-<div class="st-gallery"><figure><img src="/images/user-guide/security/api-keys/authentication-in-swagger-ui-1.webp" alt="You can manually authenticate or authorize as another user by clicking the Authorize button on the right side of the Swagger page." loading="lazy"><figcaption>You can manually authenticate or authorize as another user by clicking the <b>Authorize</b> button on the right side of the Swagger page.</figcaption></figure><figure><img src="/images/user-guide/security/api-keys/authentication-in-swagger-ui-2.webp" alt="Enter your username and password, or paste your API key In the API key form (apiKey) section.Then, click Authorize." loading="lazy"><figcaption>Enter your username and password, or paste your API key In the API key form (apiKey) section.<br>Then, click <b>Authorize</b>.</figcaption></figure></div>
-
-
-### API key authentication
-
-
-
-
-API keys provide a simpler, automation-friendly alternative to JWT authentication.
-- **No login required:** You don&#39;t need to exchange passwords or manage token refresh loops
-- **Long-lived:** They stay active indefinitely or until the expiration date you choose
-- **Revocable:** You can easily disable a specific key
-
-
-<div class="st-callout info">
-
-
-**Note:** Use the **API keys** tab in the SENTIENT UI to create and manage them.
-For more details, see the [full documentation](/docs/user-guide/security/api-keys/).
-
-
-</div>
-
-
-Using API keys
-
-To authenticate via the API key, include it in the X-Authorization header with the "**ApiKey**" prefix:
-
-```
-X-Authorization: ApiKey $YOUR_API_KEY_VALUE
-```
-
-
-&#42; Replace **$YOUR_API_KEY_VALUE** with the API key.
-
-**Important:** API keys should only be used over HTTPS.
-
-Example (curl)
-
-```
-curl -X GET --header 'Accept: application/json' \
-            --header 'X-Authorization: ApiKey $YOUR_API_KEY_VALUE' \
-            'http://$SENTIENT_URL/api/auth/user'
-```
-
-<hr>
-
-### JWT authentication (deprecated)
-
-SENTIENT uses [JWT](https://jwt.io/) tokens to authenticate API requests.
-
-When you log in, your username and password are exchanged for two tokens:
-- **Access Token (JWT)** - A short-lived token used for API requests.
-- **Refresh Token** - When the Access Token expires, the Refresh Token allows obtaining a new Access Token without re-authentication.
-
-**Default expiration times**
-- **Access Token** is valid for **2.5 hours**.
-- **Refresh Token** is valid for **1 week**.
-
-
-Expiration times are [configurable](/docs/user-guide/install/config/) in system settings:
-- <span class="code-light">JWT_TOKEN_EXPIRATION_TIME</span>
-- <span class="code-light">JWT_REFRESH_TOKEN_EXPIRATION_TIME</span>
-  
-
-<hr>
-
-<b><font size="4">How to obtain a JWT token?</font></b>
-
-
-To obtain a JWT token for the user "tenant@sentient.org" with password "tenant" on "$SENTIENT_URL" (actual SENTIENT server address), execute the following command:
-
-```
-curl -X POST --header 'Content-Type: application/json' \
-             --header 'Accept: application/json' \
-             -d '{"username":"tenant@sentient.org", "password":"tenant"}' \
-             'http://$SENTIENT_URL/api/auth/login'
-```
-
-
-Response:
 
 ```json
-{"token":"$YOUR_JWT_TOKEN", "refreshToken":"$YOUR_JWT_REFRESH_TOKEN"}
+{"token": "eyJ...", "refreshToken": "eyJ..."}
 ```
 
+Send the token with every call, in the header `X-Authorization: Bearer <token>`. When it has run out, get a new one with `POST /api/auth/token` and `{"refreshToken": "..."}`.
 
-Once authenticated, use the obtained JWT token in the X-Authorization header for all API requests:
+## API keys
 
+For a program that runs for a long time, an API key is better than a password. Create one in your profile under **API keys**; it has the rights of its user and can have an end date. Send it as:
+
+```text
+X-Authorization: ApiKey <key>
 ```
-X-Authorization: Bearer $YOUR_JWT_TOKEN
+
+See [API keys](/docs/user-guide/security/api-keys/).
+
+## Examples
+
+The id of a device is in the address of its page and in its details (**Copy device Id**).
+
+```bash
+# which keys does the device have
+curl -H "X-Authorization: Bearer $TOKEN" \
+  http://localhost:8080/api/plugins/telemetry/DEVICE/<device id>/keys/timeseries
+
+# latest values
+curl -H "X-Authorization: Bearer $TOKEN" \
+  "http://localhost:8080/api/plugins/telemetry/DEVICE/<device id>/values/timeseries?keys=temperature,pressure"
+
+# history between two times, in milliseconds
+curl -H "X-Authorization: Bearer $TOKEN" \
+  "http://localhost:8080/api/plugins/telemetry/DEVICE/<device id>/values/timeseries?keys=temperature&startTs=1798400000000&endTs=1798404000000&limit=100"
+
+# set a shared attribute
+curl -X POST -H "X-Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"interval": 30}' \
+  http://localhost:8080/api/plugins/telemetry/DEVICE/<device id>/attributes/SHARED_SCOPE
+
+# send a command and wait for the answer
+curl -X POST -H "X-Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"method": "setSpeed", "params": {"rpm": 1200}, "timeout": 5000}' \
+  http://localhost:8080/api/rpc/twoway/<device id>
 ```
 
+Latest values come back like this:
 
-## Additional tools
+```json
+{"data": {"temperature": [{"ts": 1798404412270, "value": 21.5}]}}
+```
 
-For easier integration with the SENTIENT API, you can use SENTIENT team client libraries:
+## Live values
 
-- [Java REST API Client](/docs/reference/rest-client/) – client library written in Java to simplify consumption of the REST API.
+For values that must arrive as they change, use the WebSocket API in place of asking again and again. For AI assistants and agents there is the [MCP server](/docs/ai/mcp/).
 
-These clients allow you to create devices, assets, users, and other entities, as well as manage their relationships within SENTIENT.
+## Related
+
+- [API keys](/docs/user-guide/security/api-keys/)
+- [How to connect your device](/docs/reference/protocols/)

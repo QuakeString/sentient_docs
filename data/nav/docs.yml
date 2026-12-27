@@ -133,11 +133,11 @@ toc:
     - title: Matrix widget
       path: /docs/dashboards/matrix-widget/
       planned: true
-  - title: Aliases
+  - title: Entity aliases
     path: /docs/user-guide/ui/aliases/
   - title: Layouts
     path: /docs/user-guide/ui/layouts/
-  - title: Unit conversion
+  - title: Units and unit conversion
     path: /docs/user-guide/ui/unit-conversion/
   - title: Widgets
     section:
@@ -147,13 +147,13 @@ toc:
       path: /docs/user-guide/ui/widget-library/
     - title: Widget actions
       path: /docs/user-guide/ui/widget-actions/
-    - title: Advanced data key configuration
+    - title: Data key settings
       path: /docs/user-guide/ui/advanced-data-key-configuration/
-    - title: Chart widgets
+    - title: Charts
       path: /docs/user-guide/ui/chart-widget/
-    - title: Map widgets
+    - title: Maps
       path: /docs/user-guide/widgets/map-widgets/
-    - title: Entities table widget
+    - title: Entities table
       path: /docs/user-guide/ui/entity-table-widget/
     - title: Markdown/HTML card
       path: /docs/user-guide/widgets/cards/markdown-html-card/
@@ -163,7 +163,7 @@ toc:
       path: /docs/user-guide/scada/
     - title: SCADA symbol editor
       path: /docs/dashboards/scada-editor/
-    - title: Symbol development guide
+    - title: SCADA symbol scripts
       path: /docs/user-guide/scada/scada-symbols-dev-guide/
   - title: Image gallery
     path: /docs/user-guide/image-gallery/
@@ -388,14 +388,10 @@ toc:
       path: /docs/reference/gateway-mqtt-api/
   - title: Widget development
     section:
-    - title: Overview
+    - title: Your own widgets
       path: /docs/user-guide/contribution/widgets-development/
-    - title: Basic widget API
+    - title: Widget API
       path: /docs/user-guide/contribution/ui/basic-widget-api/
-    - title: Custom subscriptions
-      path: /docs/user-guide/contribution/ui/custom-subscriptions/
-    - title: Advanced development
-      path: /docs/user-guide/contribution/ui/advanced-development/
   - title: Architecture
     path: /docs/reference/architecture/
   - title: Keyboard shortcuts

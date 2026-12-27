@@ -1,295 +1,121 @@
 +++
-title = "Widgets development guide"
+title = "Your own widgets"
+description = "Write a widget in the widget editor: HTML, CSS and JavaScript that get live data from the platform."
 aliases = ["docs/user-guide/contribution/widgets-development-before-3.0/", "/docs/user-guide/contribution/how-to-contribute-your-device-integration-guide/", "/docs/user-guide/contribution/how-to-contribute/", "/docs/user-guide/contribution/rule-node-development/"]
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/contribution/widgets-development.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
-## Introduction
+When no widget of the library fits, write one. A widget is HTML, CSS and a piece of JavaScript; the platform gives it the data, the size and the settings.
 
-**SENTIENT widgets** are additional UI modules that seamlessly integrate into any [IoT Dashboard](/docs/user-guide/dashboards/).  They provide end-user functions such as data visualization, remote device control, alarms management, and display of static custom HTML content.
-Each widget definition represents a specific [Widget Type](/docs/user-guide/ui/widget-library/#widget-types)  based on the provided features.
+Before you start, look at two shorter ways: the [Markdown/HTML card](/docs/user-guide/widgets/cards/markdown-html-card/) for content of your own, and a [SCADA symbol](/docs/dashboards/scada-editor/) for a drawing that lives.
 
-## Creating new widget definition
+## The widget editor
 
-In order to create a new widget definition, navigate to "Widget Library" and open existing "Widgets Bundle" or create a new one.  In the "Widgets Bundle" view, click the “+” button at the top-right part of the screen and then click the "Create new widget" button.
+1. Open **Resources > Widgets library**, tab **Widgets**.
+2. Click **+** and **Create new widget**, and choose the **Widget type**:
 
-![image](/images/user-guide/contribution/widgets/create-new-widget-type.webp)
+| Type | Gets |
+|---|---|
+| **Latest values** | The newest value of each key |
+| **Time series** | The values of the time window |
+| **Control widget** | A target device to send commands to |
+| **Alarm widget** | Alarms |
+| **Static widget** | No data |
 
-"Select widget type" window should appear with select options corresponding to the [widget type](/docs/user-guide/ui/widget-library/#widget-types) you intend to develop.
+The editor has the code on the left and a live preview on the right.
 
-![image](/images/user-guide/contribution/widgets/select-widget-type.webp)
+| Tab | Holds |
+|---|---|
+| **Resources** | Addresses of extra JavaScript and CSS files to load. **Is extension** marks a module built against the platform's types |
+| **HTML** | The template |
+| **CSS** | Styles; they apply only inside the widget |
+| **Javascript** | The code |
+| **Settings form** | The settings a dashboard user gets on the Appearance tab, as a list of fields |
+| **Data key settings form**, **Latest data key settings form** | Settings per key |
+| **Widget settings** | Title, description, default size, picture for the library |
 
-After that, the pre-populated "Widget Editor" page will open with starter widget template according to previously selected widget type.
+**Run widget** (Ctrl+Enter) applies your changes to the preview. **Save widget** stores it; **Save widget as** makes a copy.
 
-![image](/images/user-guide/contribution/widgets/widget-editor.webp)
+## The code
 
-### Widget Editor overview
+The code runs with `self` as the widget. You define functions that the platform calls:
 
-Widget Editor view is a mini IDE designed to develop custom widget definitions.
-It consists of [top toolbar](#widget-editor-toolbar) and four main sections:
+| Function | Called |
+|---|---|
+| `self.onInit()` | Once, when the widget is ready. Build the content here |
+| `self.onDataUpdated()` | When new data arrived |
+| `self.onLatestDataUpdated()` | In a time series widget, when its latest keys changed |
+| `self.onResize()` | When the size changed |
+| `self.onEditModeChanged()` | When the dashboard goes into or out of edit mode |
+| `self.onMobileModeChanged()` | When the dashboard changes between desktop and mobile view |
+| `self.onDestroy()` | When the widget is removed. Stop timers and subscriptions here |
+| `self.typeParameters()` | Returns limits, such as the largest number of data sources and keys |
+| `self.actionSources()` | Returns the click sources your widget offers for actions |
 
- - [Resources/HTML/CSS](#resourceshtmlcss-section)    
- - [JavaScript](#javascript-section) 
- - [Settings schema](#settings-schema-section) 
- - [Widget preview](#widget-preview-section)
+Everything else comes through `self.ctx`. See [Widget API](/docs/user-guide/contribution/ui/basic-widget-api/).
 
-#### Widget Editor Toolbar
+## A latest values widget
 
-![image](/images/user-guide/contribution/widgets/widget-editor-toolbar.webp)
+HTML:
 
-Widget Editor Toolbar consists of the following items:
-
- - **Widget Title** field - used to specify title of the widget definition
- - **Widget Type** selector -  used to specify [type](/docs/user-guide/ui/widget-library/#widget-types) of the widget definition
- - **Run** button - used to run widget code and view result in **Widget preview** section
- - **Undo** button - reverts all editor sections to latest saved state
- - **Save** button - saves widget definition
- - **Save as** button - allows to save a new copy of widget definition by specifying new widget type name and target **Widgets Bundle**
- 
-#### Resources/HTML/CSS section
-
-This section consists of three tabs:
-
-
-The first **Resources** tab is used to specify external JavaScript/CSS resources used by the widget.
-
-![image](/images/user-guide/contribution/widgets/widget-editor-resources.webp)
-
-Second **HTML** tab contains the widget's HTML code *(Note: some widgets create HTML content dynamically, thus their initial HTML content can be empty).*
-
-![image](/images/user-guide/contribution/widgets/widget-editor-html.webp)
-
-Third **CSS** tab contains widget specific CSS style definitions. 
-
-![image](/images/user-guide/contribution/widgets/widget-editor-css.webp)
-
-#### JavaScript section
-
-This section contains all widget related JavaScript code according to the [Widget API](#basic-widget-api).  
-
-![image](/images/user-guide/contribution/widgets/widget-editor-javascript.webp)
-
-#### Settings schema section
-
-This section consists of two tabs:
-
-The first tab, **Settings schema**, is used to specify the JSON schema of widget settings for automatically generating a UI form using the react-schema-form [builder](http://networknt.github.io/react-schema-form/). 
-This generated UI form is displayed in the **Advanced** mode in the **Appearance** tab of widget settings. 
-The Settings Object serialized by this schema, is used to store specific widget settings and is accessible from the widget's JavaScript code.
-
-![image](/images/user-guide/contribution/widgets/widget-editor-settings-schema.webp)
- 
-The second tab, **Data key settings schema**, is used to specify JSON schema of data key settings for automatically generating a UI form using the react-schema-form [builder](http://networknt.github.io/react-schema-form/). 
-This generated UI form is displayed in **Advanced** tab of the **Data key configuration** dialog.
-The Settings Object serialized by this schema is used to store specific settings for each data key of the datasource defined in the widget. 
-These settings are accessible from widget's JavaScript code.
-
-![image](/images/user-guide/contribution/widgets/widget-editor-datakey-settings-schema.webp)
-
-The third tab, **Latest data key settings schema**, is used to specify JSON schema of the latest data key for automatically generating a UI form using the react-schema-form [builder](http://networknt.github.io/react-schema-form/).
-The **Latest data key settings schema** is available only for **Time series** widgets.
-This generated UI form is displayed in **Advanced** tab of the **Data key configuration** dialog of the Latest keys.
-The Settings Object serialized by this schema is used to store specific settings for each data key of the datasource defined in the widget.
-These settings are accessible from widget JavaScript code.
-
-![image](/images/user-guide/contribution/widgets/widget-editor-latest-datakey-setting-schema.webp)
-
-Starting from v3.4, auto-generated advanced widget settings JSON forms are replaced with [Angular components](https://github.com/sentient/sentient/pull/6545).
-When creating new settings schemas for custom widgets, don't forget to remove components from **Widget Settings** tab.
-
-![image](/images/user-guide/contribution/widgets/widget-editor-widget-settings-selectors.webp)
-
-Here is the basic example of the **settings schema**:
-
-```
-   {
-      "schema": {
-         "type": "object",
-         "title": "Settings",
-         "properties": {
-             "cardType": {
-                "title": "Card type",
-                "type": "string",
-                "default": "Average"
-             },
-             "cardTitle": {
-                "title": "Card title",
-                "type": "string",
-                "default": "Gateways online"
-             }
-          },
-          "required": ["cardType"]
-         },
-      "form": [
-      {
-         "key": "cardType",
-         "type": "rc-select",
-         "multiple": false,
-         "items": [
-         {
-           "value": "avg",
-           "label": "Average"
-         },
-         {
-           "value": "max",
-           "label": "Maximum"
-         },
-         {
-           "value": "min",
-           "label": "Minimum"
-         }]
-      },
-      "cardTitle"
-      ]
-   }
+```html
+<div class="box">
+  <div class="name"></div>
+  <div class="value"></div>
+</div>
 ```
 
-Here is the result of applying **settings schema**, will be visible in **Appearance** tab of the widget settings:
+CSS:
 
-![image](/images/user-guide/contribution/widgets/widget-editor-schema-example.webp)
-
-
-The **schema** property supports types such as **Number**, **Boolean**, **String** and **Object**.
-In the **form** array, every property can be specified as an **input**, **checkbox**, **dropdown**, **functional field**(JS, HTML, CSS), **image selection**, **color picker**, or an **array of properties**. 
-Fields can be displayed conditionally and grouped in logical blocks.
-
-Here is the complex example of the custom **settings schema**:
-
-```
-{
-    "schema": {
-        "type": "object",
-        "properties": {
-            "button": {
-                "title": "Button settings",
-                "type": "object",
-                "properties": {
-                    "color": {
-                        "title": "Primary color",
-                        "type": "string",
-                        "default": "#545454"
-                    },
-                    "backgroundColor": {
-                        "title": "Background color",
-                        "type": "string",
-                        "default": null
-                    }
-                }
-            },
-            "markerImage": {
-                "title": "Custom marker image",
-                "type": "string"
-            },
-            "markerImageSize": {
-                "title": "Custom marker image size (px)",
-                "type": "number",
-                "default": 34
-            },
-            "useMarkerImageFunction": {
-                "title": "Use marker image function",
-                "type": "boolean",
-                "default": false
-            },
-            "markerImageFunction": {
-                "title": "Marker image function: f(data, images, dsData, dsIndex)",
-                "type": "string"
-            },
-            "markerImages": {
-                "title": "Marker images",
-                "type": "array",
-                "items": {
-                    "title": "Marker image",
-                    "type": "string"
-                }
-            }
-        },
-        "required": []
-    },
-    "form": [
-        [
-            {
-                "key": "button",
-                "items": [
-                    {
-                        "key": "button.color",
-                        "type": "color"
-                    },
-                    {
-                        "key": "button.backgroundColor",
-                        "type": "color"
-                    }
-			    ]
-        	}
-        ],
-        [
-            "useMarkerImageFunction",
-            {
-                "key": "markerImage",
-                "type": "image",
-                "condition": "model.useMarkerImageFunction !== true"
-            },
-            {
-                "key": "markerImageSize",
-                "condition": "model.useMarkerImageFunction !== true"
-            },
-            {
-                "key": "markerImageFunction",
-                "type": "javascript",
-                "helpId": "widget/lib/map/marker_image_fn",
-                "condition": "model.useMarkerImageFunction === true"
-            },
-            {
-                "key": "markerImages",
-                "items": [
-                    {
-                        "key": "markerImages[]",
-                        "type": "image"
-                    }
-                ],
-                "condition": "model.useMarkerImageFunction === true"
-            }
-        ]
-    ],
-    "groupInfoes": [
-        {
-            "formIndex": 0,
-            "GroupTitle": "Button Style Settings"
-        },
-        {
-            "formIndex": 1,
-            "GroupTitle": "Marker Settings"
-        }
-    ]
-}
+```css
+.box { height: 100%; display: flex; flex-direction: column;
+       align-items: center; justify-content: center; }
+.value { font-size: 40px; font-weight: 600; }
 ```
 
-The result of applying custom **settings schema** to the widget:
+Javascript:
 
-![image](/images/user-guide/contribution/widgets/widget-editor-appearence-example.webp)
+```javascript
+self.onInit = function() {
+  self.name = self.ctx.$container[0].querySelector('.name');
+  self.value = self.ctx.$container[0].querySelector('.value');
+  self.onDataUpdated();
+};
 
+self.onDataUpdated = function() {
+  const series = self.ctx.data[0];
+  if (!series || !series.data.length) { return; }
+  const [ts, v] = series.data[series.data.length - 1];
+  self.name.textContent = series.dataKey.label;
+  self.value.textContent =
+    self.ctx.utils.formatValue(v, self.ctx.decimals, self.ctx.units, true);
+};
 
-#### Widget preview section
+self.typeParameters = function() {
+  return { maxDatasources: 1, maxDataKeys: 1 };
+};
+```
 
-This section is used to preview and test widget definitions.
-It is presented as a mini dashboard containing one widget instantiated from the current widget definition.
-It has most of the functionality provided by a typical SENTIENT dashboard, with some limitations.
-For example, "Function" can only be selected as datasource type in widget datasources section for debugging purposes.    
+`self.ctx.data` has one entry per key and entity. Each has `datasource` (the entity), `dataKey` (name, label, colour, settings) and `data`, a list of `[timestamp, value]` pairs: one pair in a latest values widget, the whole time window in a time series widget.
 
-![image](/images/user-guide/contribution/widgets/widget-editor-preview.webp)
+## Settings
 
+A field of the **Settings form** has an id, a name, a type (text, number, switch, colour, select and more) and a default. The dashboard user fills it in on the Appearance tab; your code reads it as `self.ctx.settings.<id>`.
 
-## Widget code debugging tips
+## Good habits
 
-The most simple method of debugging is Web console output.
-Just place [**console.log(...)**](https://developer.mozilla.org/en-US/docs/Web/API/Console/log) function inside any part of widget JavaScript code.
-Then click **Run** button to restart widget code and observe debug information in the Web console.
+- Take colours from the theme variables (`var(--tb-...)`) so the widget is right in light and dark.
+- Never keep a value only in a variable that the template reads after a timer or a callback; write to the page yourself, or call `self.ctx.detectChanges()`.
+- Free in `onDestroy` what you created.
+- Keep the code small. Logic that reports or alarms also need belongs in a [calculated field](/docs/user-guide/calculated-fields/).
 
-Another and most effective method of debugging is to invoke browser debugger.
-Put [**debugger;**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger) statement into the place of widget code you are interested in and then click **Run** button to restart widget code.
-Browser debugger (if enabled) will automatically pause code execution at the debugger statement and you will be able to analyze script execution using browser debugging tools.
+## Move a widget
 
+Export a widget as a file from the library and import it on another server. A system administrator's widgets are there for every tenant.
 
-### Next steps
+## Related
+
+- [Widget API](/docs/user-guide/contribution/ui/basic-widget-api/)
+- [Widget library](/docs/user-guide/ui/widget-library/)

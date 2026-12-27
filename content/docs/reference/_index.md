@@ -1,7 +1,7 @@
 +++
 title = "Reference"
 description = "APIs, protocols, client libraries, widget development, architecture, keyboard shortcuts, glossary and release notes."
-aliases = ["/docs/user-guide/rule-engine-2-0/architecture/"]
+aliases = ["/docs/user-guide/rule-engine-2-0/architecture/", "/docs/user-guide/customization/"]
 
 [extra]
 status = "checked"

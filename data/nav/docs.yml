@@ -106,8 +106,6 @@ toc:
     path: /docs/user-guide/recipes/
   - title: Scheduler
     path: /docs/user-guide/scheduler/
-  - title: Advanced filters
-    path: /docs/user-guide/advanced-filters/
   - title: Device credentials and connections
     section:
     - title: Device credentials
@@ -328,8 +326,6 @@ toc:
     path: /docs/user-guide/audit-log/
   - title: API usage and limits
     path: /docs/administration/api-usage/
-  - title: Rate limits
-    path: /docs/user-guide/api-limits/
   - title: Version control
     path: /docs/user-guide/version-control/
   - title: Task manager
@@ -338,8 +334,6 @@ toc:
     path: /docs/administration/home-page/
   - title: Mobile app QR code
     path: /docs/user-guide/ui/mobile-qr-code/
-  - title: Customization
-    path: /docs/user-guide/customization/
 
 - title: Mobile app
   section:
@@ -369,8 +363,6 @@ toc:
     path: /docs/troubleshooting/gateway-errors/
   - title: Collect logs for support
     path: /docs/troubleshooting/logs/
-  - title: Server troubleshooting
-    path: /docs/user-guide/troubleshooting/
   - title: FAQ
     path: /docs/faq/
 

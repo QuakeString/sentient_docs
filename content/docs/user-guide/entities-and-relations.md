@@ -1,86 +1,58 @@
 +++
 title = "Entities and relations"
-description = "IoT asset management using SENTIENT entities and relations feature"
+description = "The things SENTIENT IIoT knows, such as devices, assets and customers, and how relations build a plant model from them."
 
 [extra]
-status = "imported"
-checked = ""
-source = "docs/user-guide/entities-and-relations.md"
+status = "checked"
+checked = "4.4.3.30"
 +++
 {{ video(n="2.10") }}
 
-## Entities Overview
+## Entities
 
-SENTIENT provides the user interface and REST APIs to provision and manage multiple entity types and their relations in your IoT application.
-Supported entities are:
+Everything you work with in SENTIENT IIoT is an **entity**:
 
- - **[Tenants](/docs/user-guide/ui/tenants/)** - you can treat the tenant as a separate business-entity: it's an individual or an organization who owns or produce devices and assets;
- Tenant may have multiple tenant administrator users and millions of customers, devices and assets;
- - **[Customers](/docs/user-guide/ui/customers/)** - the customer is also a separate business-entity: individual or organization who purchase or uses tenant devices and/or assets;
- Customer may have multiple users and millions of devices and/or assets;
- - **[Users](/docs/user-guide/ui/users/)** - users are able to browse dashboards and manage entities;
- - **[Devices](/docs/user-guide/ui/devices/)** - basic IoT entities that may produce telemetry data and handle RPC commands. For example, sensors, actuators, switches;
- - **[Assets](/docs/user-guide/ui/assets/)** - abstract IoT entities that may be related to other devices and assets. For example factory, field, vehicle;
- - **[Entity Views](/docs/user-guide/entity-views/)** - useful if you like to share only part of device or asset data to the customers;
- - **[Alarms](/docs/user-guide/alarms/)** - events that identify issues with your assets, devices, or other entities;
- - **[Dashboards](/docs/user-guide/dashboards/)** - visualization of your IoT data and ability to control particular devices through the user interface;
- - **Rule Node** - processing units for incoming messages, entity lifecycle events, etc;
- - **Rule Chain** - defines the flow of the processing in the [Rule Engine](/docs/user-guide/rule-engine-2-0/re-getting-started/). May contain many rule nodes and links to other rule chains;
+| Entity | Is |
+|---|---|
+| **Device** | Something that sends data: a PLC, a meter, a sensor |
+| **Asset** | Something that has data but does not send it itself: a plant, a line, a machine, a tank |
+| **Entity view** | A limited view of a device or an asset, to share part of it |
+| **Customer** | A company or a department that sees only what is assigned to it |
+| **User** | A person who signs in |
+| **Dashboard** | A screen |
+| **Tenant** | The whole organisation, with everything above |
 
-Each entity supports:
+Devices and assets have a **profile**, which holds what all of one kind share: alarm rules, calculated fields, the rule chain. See [Device profiles](/docs/user-guide/device-profiles/) and [Asset profiles](/docs/user-guide/asset-profiles/).
 
- - **[Attributes](/docs/user-guide/attributes/)** - static and semi-static key-value pairs associated with entities. For example serial number, model, firmware version;
- - **[Time-series data](/docs/user-guide/telemetry/)** - time-series data points available for storage, querying and visualization. For example temperature, humidity, battery level;
- - **[Relations](#relations)** - directed connections to other entities. For example contains, manages, owns, produces.
-
-Some entities support profiles:
-
-  - **[Tenant Profiles](/docs/user-guide/tenant-profiles/)** - contains common settings for multiple tenants: entity, API and rate limits, etc. Each Tenant has the one and only profile at a single point in time.
-  - **[Device Profiles](/docs/user-guide/device-profiles/)** - contains common settings for multiple devices: processing and transport configuration, etc. Each Device has the one and only profile at a single point in time.
-  - **[Asset Profiles](/docs/user-guide/asset-profiles/)** - contains common settings for multiple assets: processing configuration, etc. Each Asset has the one and only profile at a single point in time.
-
-
-This guide provides an overview of the features listed above, some useful links to get more details, and real-life examples of their usage.
+Every entity can have [attributes](/docs/user-guide/attributes/) and [telemetry](/docs/user-guide/telemetry/), also an asset: the total power of a line is telemetry of the line.
 
 ## Relations
 
-Entity relation defines connection between two SENTIENT entities that belong to the same [Tenant](/docs/user-guide/ui/tenants/).
-The relation has an arbitrary type: Contains, Manages, Supports, etc. The relation is also directional.
-You may treat SENTIENT relations as a [Has-a](https://en.wikipedia.org/wiki/Has-a) relationship from object-oriented programming.
+A **relation** links two entities, with a direction and a type:
 
-Relations help to model physical world objects in SENTIENT. The easiest way to understand them is using the example.
-Let’s assume we want to build an application that collects data from soil moisture and temperature sensors, visualize this data on the dashboard, detect issues, raise alarms and control the irrigation.
-Let’s also assume we want to support multiple fields with hundreds of sensors. Fields may be also grouped into the Geo regions.
+```text
+Plant  --Contains-->  Line 1  --Contains-->  Press 3  --Contains-->  Temperature sensor
+```
 
-The following diagram explains how those entities are configured and stored in SENTIENT:
+The usual types are **Contains** (a line contains its machines) and **Manages**. You can type any other name.
 
-{{ diagram(name="entities-and-relations") }}
+## Add a relation
 
+1. Open an entity and its tab **Relations**.
+2. Choose the **Direction**: **Outbound relations** go from this entity to others, **Inbound relations** come from others to this one.
+3. Click **Add relation**, choose the **Relation type** and the entity on the other side.
 
-See ["add and delete assets"](/docs/user-guide/ui/assets/#add-and-delete-assets) and ["manage asset relations"](/docs/user-guide/ui/assets/#manage-asset-relations)
-to learn how to configure this entities via Administration UI. You may also use [REST API](/docs/reference/rest-client/) to create entities and relations programmatically.
+For many entities at once, the [import](/docs/user-guide/bulk-provisioning/) is quicker.
 
-## Next steps
+## What relations are used for
 
-**Assign attributes to the assets and devices**
+- **Dashboards**: an alias such as "all devices below this line" follows the relations, so one dashboard serves every line. See [Dashboards](/docs/user-guide/dashboards/).
+- **Calculated fields**: the total over all machines of a line, or a value passed from a machine to its line. See [Related entities aggregation](/docs/user-guide/calculated-fields/related-entities-aggregation-calculated-field/).
+- **Rule chains**: read an attribute of the parent, or send a message on to it.
+- **Navigation**: the plant tree on the left of a dashboard is built from them.
 
-SENTIENT provides the ability to assign attributes to entities and manage them.
-You are welcome to learn how to do it here:
-<p><a href="/docs/user-guide/attributes" class="button">Working with device attributes</a></p>
+## Good to know
 
-
-**Upload telemetry data from devices**
-
-SENTIENT provides the ability to work with telemetry data for devices and other entities.
-You are welcome to learn how to do it here:
-<p><a href="/docs/user-guide/telemetry" class="button">Working with telemetry data</a></p>
-
-**Creating Rules for Alarms**
-
-SENTIENT provides the ability to raise alarms using rule engine for devices and other entities.
-You are welcome to learn how to do it here:
-<p><a href="/docs/user-guide/alarms" class="button">Working with alarms</a></p>
-
-**Design your dashboard**
-
-Please [import](/docs/user-guide/ui/dashboards/#dashboard-import) the following [**dashboard**](/docs/user-guide/resources/region_fields_dashboard.json) that demonstrates Map, Alarm, Entity Table and Charts widgets.
+- A device created by a gateway gets a relation from the gateway to the device by itself.
+- Relations do not give rights. What a user may see is decided by customers, groups and [roles](/docs/administration/roles/).
+- Deleting an entity deletes its relations.

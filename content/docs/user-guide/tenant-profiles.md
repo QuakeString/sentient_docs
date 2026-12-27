@@ -1,7 +1,7 @@
 +++
 title = "Tenant profiles"
 description = "Set what each tenant may use: entity counts, monthly quotas, data retention, rate limits, files, WebSocket sessions and AI."
-aliases = ["/docs/user-guide/ui/tenant-profiles", "/docs/user-guide/ui/tenant-profiles/"]
+aliases = ["/docs/user-guide/ui/tenant-profiles", "/docs/user-guide/ui/tenant-profiles/", "/docs/user-guide/api-limits/"]
 
 [extra]
 status = "checked"

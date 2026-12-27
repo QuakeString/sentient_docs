@@ -1,7 +1,7 @@
 +++
 title = "Dashboards"
 description = "Build, edit and share dashboards: widgets, layouts, states, aliases, filters, time window, languages and split views for control-room screens."
-aliases = ["/docs/user-guide/ui/dashboards/"]
+aliases = ["/docs/user-guide/ui/dashboards/", "/docs/user-guide/advanced-filters/"]
 
 [extra]
 status = "checked"

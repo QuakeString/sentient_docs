@@ -3,6 +3,8 @@ title = "Troubleshooting and error codes"
 description = "Find the fix for common errors in SENTIENT, the gateway, Platform Manager and devices."
 sort_by = "weight"
 
+aliases = ["/docs/user-guide/troubleshooting/"]
+
 [extra]
 status = "checked"
 checked = "4.3.0.57"

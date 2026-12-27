@@ -283,3 +283,32 @@ shots:
     page: /docs/user-guide/integrations/decode/
     clip: [56, 50, 1384, 190]
     themes: [light, dark]
+  - id: rule-chain-validate
+    url: /ruleChains/{ruleChain:Docs T1 validate}
+    page: /docs/user-guide/rule-engine-2-0/tutorials/validate-incoming-telemetry/
+    themes: [light, dark]
+  - id: rule-chain-alarm
+    url: /ruleChains/{ruleChain:Docs T3 alarm}
+    page: /docs/user-guide/rule-engine-2-0/tutorials/create-clear-alarms/
+    themes: [light, dark]
+  - id: rule-chain-rpc-reply
+    url: /ruleChains/{ruleChain:Docs T5 rpc}
+    page: /docs/user-guide/rule-engine-2-0/tutorials/rpc-reply-tutorial/
+    themes: [light, dark]
+  - id: rule-chain-rest-call
+    url: /ruleChains/{ruleChain:Docs T6 rest}
+    page: /docs/user-guide/rule-engine-2-0/tutorials/get-weather-using-rest-api-call/
+    themes: [light, dark]
+  - id: asset-relations
+    url: /entities/assets/{asset:Plant}
+    steps:
+      - click: "div[role=tab]:has-text('Relations')"
+      - wait: 800
+    clip: [0, 0, 904, 900]
+    page: /docs/user-guide/entities-and-relations/
+    themes: [light, dark]
+  - id: audit-logs
+    url: /security-settings/auditLogs
+    page: /docs/user-guide/audit-log/
+    clip: [56, 50, 1384, 600]
+    themes: [light, dark]

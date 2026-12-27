@@ -15,6 +15,8 @@ Do the steps of [Your first rule chain](/docs/user-guide/rule-engine-2-0/re-gett
 
 ## The rule chain
 
+![The finished rule chain: message type switch, a script filter and save time series](/images/st/rule-chain-validate.webp)
+
 **Input** → **message type switch** → (Post telemetry) → **script** filter → (True) → **save time series**
 
 1. From **Filter**, add a **script** node between the switch and **save time series**. Name it `Plausible?`.

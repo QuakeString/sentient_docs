@@ -16,6 +16,8 @@ The **rest api call** node sends an HTTP request from the rule chain. Two uses:
 
 Do the steps of [Your first rule chain](/docs/user-guide/rule-engine-2-0/re-getting-started/) once: there you make a rule chain of your own, link it to a device profile and send a value. The scripts on this page are written in Rhai. In each script node, choose **Rhai** as language.
 
+![The finished rule chain: rest api call with its Success and Failure outputs](/images/st/rule-chain-rest-call.webp)
+
 ## Ask: outdoor weather for a building
 
 **Input** → **message type switch** → (Post telemetry) → **rest api call** → (Success) → **script** transformation → (Success) → **save time series**

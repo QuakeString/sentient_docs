@@ -14,6 +14,8 @@ The **audit log** records what users do: who signed in, who changed a device, wh
 
 Open **Security**, **Audit logs** in the menu. A tenant administrator sees the whole tenant. On the page of a single entity or user, the tab **Audit logs** shows only what concerns it.
 
+![The audit log: time, entity, user, action and status](/images/st/audit-logs.webp)
+
 ## What a line shows
 
 | Column | Meaning |

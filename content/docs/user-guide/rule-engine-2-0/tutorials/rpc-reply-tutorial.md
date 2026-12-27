@@ -15,6 +15,8 @@ Do the steps of [Your first rule chain](/docs/user-guide/rule-engine-2-0/re-gett
 
 ## The rule chain
 
+![The finished rule chain: a request from the device is answered by the rpc call reply node](/images/st/rule-chain-rpc-reply.webp)
+
 **Input** → **message type switch** → (RPC Request from Device) → **script** transformation → (Success) → **rpc call reply**
 
 1. From **Transformation**, add a **script** node `Build answer`:

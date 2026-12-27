@@ -26,6 +26,8 @@ Devices and assets have a **profile**, which holds what all of one kind share: a
 
 Every entity can have [attributes](/docs/user-guide/attributes/) and [telemetry](/docs/user-guide/telemetry/), also an asset: the total power of a line is telemetry of the line.
 
+![The Relations tab of an asset: the areas the plant contains](/images/st/asset-relations.webp)
+
 ## Relations
 
 A **relation** links two entities, with a direction and a type:

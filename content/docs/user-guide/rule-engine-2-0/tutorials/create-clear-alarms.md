@@ -17,6 +17,8 @@ Do the steps of [Your first rule chain](/docs/user-guide/rule-engine-2-0/re-gett
 
 ## The rule chain
 
+![The finished rule chain: a script filter decides between create alarm and clear alarm](/images/st/rule-chain-alarm.webp)
+
 **Input** → **message type switch** → (Post telemetry) → **save time series** → (Success) → **script** filter → (True) → **create alarm**, (False) → **clear alarm**
 
 1. From **Filter**, add a **script** node `Too hot?`:

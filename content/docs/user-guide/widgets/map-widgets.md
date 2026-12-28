@@ -19,6 +19,8 @@ A map widget places entities by their position. The position comes from the valu
 
 A map provider on the internet needs the internet, and some need a key of your own. A closed network uses the image map or its own tile server.
 
+![The settings of a map: three map layers, and a marker overlay that takes latitude and longitude from the machines](/images/st/widget-map.webp)
+
 ## What is drawn
 
 **Overlays** are the things on the map. Each has its own data source (alias and filter), keys and appearance.

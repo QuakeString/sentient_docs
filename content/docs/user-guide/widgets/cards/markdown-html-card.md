@@ -15,6 +15,8 @@ The **Markdown/HTML Card** shows text that you write, with values of the entity 
 3. Open **Appearance** and write the **Markdown/HTML pattern**.
 4. **Add**.
 
+![The Appearance tab of a Markdown/HTML card with a pattern that shows the name and the flow of a pump](/images/st/widget-markdown.webp)
+
 ## The pattern
 
 Write Markdown or HTML. A variable in `${...}` is replaced by the value:

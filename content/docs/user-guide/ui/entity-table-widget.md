@@ -15,6 +15,8 @@ The **Entities table** shows one row per entity of an alias and one column per d
 3. Add the keys for the columns: time series, attributes and entity fields such as the name or the creation time.
 4. **Add**.
 
+![The settings of an entities table: an alias for all pumps and three columns with their labels](/images/st/widget-entities-table.webp)
+
 ## Table settings
 
 | Setting | Does |

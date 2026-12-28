@@ -28,7 +28,8 @@ ASSETS = [("Plant", "Site"), ("Boiler house", "Area"), ("Packing line", "Area"),
 ATTRIBUTES = {"Pump": {"ratedFlow": 50, "maker": "KSB", "commissioned": "2021-03-14"},
               "Compressor": {"ratedPressure": 8, "maker": "Atlas Copco"}}
 GATEWAY = "Plant gateway GW-1"
-DASHBOARDS = ["Boiler house overview", "Utilities energy", "Packing line OEE"]
+DASHBOARDS = ["Boiler house overview", "Utilities energy", "Packing line OEE", "Plant map and tables"]
+POSITIONS = {"Feed pump P-101": (22.5726, 88.3639), "Feed pump P-102": (22.5731, 88.3652), "Air compressor C-201": (22.5718, 88.3661), "Tank level LT-301": (22.5709, 88.3642)}
 ALARMS = [("Feed pump P-102", "High vibration", "MAJOR"), ("Air compressor C-201", "High temperature", "WARNING"),
           ("Tank level LT-301", "Level low", "MINOR")]
 
@@ -119,6 +120,31 @@ def overview_config(api, title, devices):
                            "aggregation": {"type": "NONE", "limit": 2000}}}
 
 
+def map_config(api, title):
+    """A map, an entities table and a Markdown card, for the pictures of their settings."""
+    pumps, plant = (str(uuid.uuid5(uuid.NAMESPACE_URL, "alias" + n)) for n in ("Pumps", "Machines"))
+    aliases = {
+        pumps: {"id": pumps, "alias": "Pumps", "filter": {"type": "deviceType", "deviceTypes": ["Pump"], "deviceNameFilter": "", "resolveMultiple": True}},
+        plant: {"id": plant, "alias": "Machines", "filter": {"type": "entityName", "entityType": "DEVICE", "entityNameFilter": "", "resolveMultiple": True}},
+    }
+    marker = {"dsType": "entity", "dsEntityAliasId": plant, "dsFilterId": None, "additionalDataKeys": [],
+              "xKey": {"name": "latitude", "label": "latitude", "type": "attribute"}, "yKey": {"name": "longitude", "label": "longitude", "type": "attribute"}}
+    mid, m = dash_widget(api, "system.map", "Machines on the site", (0, 0, 12, 10), [])
+    first = dict((m["config"]["settings"].get("markers") or [{}])[0])
+    m["config"]["settings"]["markers"] = [{**first, **marker}]
+    tid, t = dash_widget(api, "system.cards.entities_table", "Pumps", (0, 12, 12, 6), [(pumps, "", ["flow", "pressure", "vibration"])],
+                         settings={"entitiesTitle": "Pumps", "displayEntityName": True})
+    for k, label in zip(t["config"]["datasources"][0]["dataKeys"], ("Flow", "Pressure", "Vibration")):
+        k["label"] = label
+    cid, c = dash_widget(api, "system.cards.markdown_card", "Pump note", (6, 12, 12, 4), [(pumps, "", ["flow"])],
+                         settings={"markdownTextPattern": "### ${entityName}\n - **Flow**: ${flow:1} m³/h\n - **Area**: Boiler house"})
+    widgets = {mid: m, tid: t, cid: c}
+    layout = {w: {k: v[k] for k in ("sizeX", "sizeY", "row", "col")} for w, v in widgets.items()}
+    return {"widgets": widgets, "entityAliases": aliases, "filters": {}, "settings": {},
+            "states": {"default": {"name": title, "root": True, "layouts": {"main": {"widgets": layout, "gridSettings": {"columns": 24, "margin": 8, "outerMargin": True, "backgroundColor": "#eeeeee"}}}}},
+            "timewindow": {"selectedTab": 0, "realtime": {"realtimeType": 0, "timewindowMs": 86_400_000, "interval": 300_000}, "aggregation": {"type": "NONE", "limit": 2000}}}
+
+
 def find(items, name):
     return next((x for x in items if x.get("name") == name or x.get("title") == name or x.get("email") == name), None)
 
@@ -178,6 +204,15 @@ def main():
     board = api.call("GET", "/api/dashboard/" + find(listed, DASHBOARDS[0])["id"]["id"])
     if not (board.get("configuration") or {}).get("widgets"):
         board["configuration"] = overview_config(api, DASHBOARDS[0], ["Feed pump P-101", "Feed pump P-102"])
+        api.call("POST", "/api/dashboard", board)
+
+    for name, (lat, lon) in POSITIONS.items():
+        dev = api.call("GET", "/api/tenant/devices?deviceName=" + urllib.request.quote(name))
+        api.call("POST", f"/api/plugins/telemetry/DEVICE/{dev['id']['id']}/attributes/SERVER_SCOPE", {"latitude": lat, "longitude": lon})
+    listed = api.call("GET", "/api/tenant/dashboards?pageSize=100&page=0&textSearch=" + urllib.request.quote(DASHBOARDS[3]))["data"]
+    board = api.call("GET", "/api/dashboard/" + find(listed, DASHBOARDS[3])["id"]["id"])
+    if not (board.get("configuration") or {}).get("widgets"):
+        board["configuration"] = map_config(api, DASHBOARDS[3])
         api.call("POST", "/api/dashboard", board)
 
     # A calculated field on each pump: flow per amp of motor current.

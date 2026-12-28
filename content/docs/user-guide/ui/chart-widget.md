@@ -24,6 +24,8 @@ checked = "4.4.3.30"
 2. Choose the device or the alias, and the keys. Each key becomes a series.
 3. **Add**. Set the time window in the header of the widget or use the one of the dashboard.
 
+![The settings of a time series chart in Basic mode: time window, data source, series and Y axes](/images/st/widget-chart-basic.webp)
+
 ### Series
 
 In the settings of a key:

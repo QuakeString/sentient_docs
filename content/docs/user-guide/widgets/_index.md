@@ -46,7 +46,23 @@ Many widgets open in **Basic** mode with the settings most people need. **Advanc
 | **Appearance** | What this kind of widget offers: colours, ranges, layout of the value, legend |
 | **Widget card** | Title, icon, background, border, padding, shadow, **Enable fullscreen**, **Enable data export** |
 | **Actions** | What clicks do. See [Widget actions](/docs/user-guide/ui/widget-actions/) |
-| **Mobile** | Order and height on a phone, **Hide widget in mobile mode** |
+| **Layout** | Resizing, **Preserve aspect ratio**, and for the phone the order, the height and **Hide widget in mobile mode** |
+
+The **Data** tab of a chart with two data sources:
+
+![The Data tab of a chart: time window and two data sources, each with an entity alias and its time series data keys](/images/st/widget-chart-data.webp)
+
+**Appearance** holds what this kind of widget offers. For a chart that is units, comparison, axes and thresholds:
+
+![The Appearance tab of a chart: units, decimals, comparison, Y axes and thresholds](/images/st/widget-chart-appearance.webp)
+
+**Widget card** is the same for most widgets:
+
+![The Widget card tab: title, icon, text and background colour, padding and margin](/images/st/widget-chart-card.webp)
+
+![The Layout tab: resize options, and the settings for mobile](/images/st/widget-chart-layout.webp)
+
+**Preview** shows the widget with your changes. **Apply** takes them over, **Decline** drops them; the dashboard still has to be saved.
 
 Units and decimals are set for the widget and can differ per key. See [Data key settings](/docs/user-guide/ui/advanced-data-key-configuration/).
 

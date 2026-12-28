@@ -111,6 +111,7 @@ for (const s of manifest.shots) {
       await settle(page);
       for (const st of s.steps || []) {
         if (st.click) await page.click(st.click);
+        if (st.rightClick) await page.click(st.rightClick, { button: "right" });
         if (st.fill) await page.fill(st.fill[0], st.fill[1]);
         if (st.press) await page.keyboard.press(st.press);
         if (st.hover) await page.hover(st.hover);

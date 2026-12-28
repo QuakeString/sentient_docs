@@ -1,0 +1,407 @@
+# Main sidebar for /docs/. Order follows the table of contents agreed in
+# SENTIENT docs/analysis/DOCS_OVERHAUL_PLAN.md (section 5).
+# planned: true marks a page that is only an outline so far (shown as SOON).
+toc:
+- title: Getting started
+  section:
+  - title: Introduction
+    path: /docs/
+  - title: What is SENTIENT IIoT?
+    path: /docs/getting-started-guides/what-is-sentient/
+  - title: Sign in for the first time
+    path: /docs/getting-started-guides/first-login/
+  - title: First device to dashboard
+    path: /docs/getting-started-guides/helloworld/
+  - title: How to connect your device
+    path: /docs/reference/protocols/
+  - title: Video tutorials
+    path: /docs/videos/
+
+- title: Installation and operations
+  section:
+  - title: Install SENTIENT IIoT
+    section:
+    - title: Choose an installation
+      path: /docs/installation/
+    - title: System requirements
+      path: /docs/installation/requirements/
+    - title: Windows with Platform Manager
+      path: /docs/installation/windows/
+    - title: Windows with ClickHouse (WSL2)
+      path: /docs/installation/windows-clickhouse/
+    - title: Docker
+      path: /docs/installation/docker/
+    - title: Linux
+      path: /docs/installation/linux/
+    - title: Activate your licence
+      path: /docs/installation/licence/
+  - title: Operate
+    section:
+    - title: Overview
+      path: /docs/operations/
+    - title: Back up and restore
+      path: /docs/operations/backup-restore/
+    - title: Upgrade and roll back
+      path: /docs/operations/upgrade/
+    - title: Move to a new server
+      path: /docs/operations/move-server/
+    - title: Environment settings
+      path: /docs/operations/settings/
+    - title: Ports and firewall
+      path: /docs/operations/ports/
+    - title: Performance tuning
+      path: /docs/operations/tuning/
+    - title: Uninstall
+      path: /docs/operations/uninstall/
+
+- title: Devices and data
+  section:
+  - title: Entities and relations
+    path: /docs/user-guide/entities-and-relations/
+  - title: Devices
+    path: /docs/user-guide/ui/devices/
+  - title: Assets
+    path: /docs/user-guide/ui/assets/
+  - title: Device profiles
+    path: /docs/user-guide/device-profiles/
+  - title: Asset profiles
+    path: /docs/user-guide/asset-profiles/
+  - title: Attributes
+    path: /docs/user-guide/attributes/
+  - title: Time series data
+    path: /docs/user-guide/telemetry/
+  - title: Calculated fields
+    section:
+    - title: Overview
+      path: /docs/user-guide/calculated-fields/
+    - title: Simple
+      path: /docs/user-guide/calculated-fields/simple-calculated-field/
+    - title: Script
+      path: /docs/user-guide/calculated-fields/script-calculated-field/
+    - title: Geofencing
+      path: /docs/user-guide/calculated-fields/geofencing-calculated-field/
+    - title: Propagation
+      path: /docs/user-guide/calculated-fields/propagation-calculated-field/
+    - title: Related entities aggregation
+      path: /docs/user-guide/calculated-fields/related-entities-aggregation-calculated-field/
+    - title: Time series aggregation
+      path: /docs/user-guide/calculated-fields/time-series-data-aggregation-calculated-field/
+  - title: Remote commands (RPC)
+    path: /docs/user-guide/rpc/
+  - title: Device connection state
+    path: /docs/user-guide/device-connectivity-status/
+  - title: Provisioning and claiming
+    section:
+    - title: Device provisioning
+      path: /docs/user-guide/device-provisioning/
+    - title: Bulk provisioning
+      path: /docs/user-guide/bulk-provisioning/
+    - title: Claiming devices
+      path: /docs/user-guide/claiming-devices/
+  - title: OTA updates
+    path: /docs/user-guide/ota-updates/
+  - title: Entity views
+    path: /docs/user-guide/entity-views/
+  - title: Recipes
+    path: /docs/user-guide/recipes/
+  - title: Scheduler
+    path: /docs/user-guide/scheduler/
+  - title: Device credentials and connections
+    section:
+    - title: Device credentials
+      path: /docs/user-guide/device-credentials/
+    - title: Encrypted device connections
+      path: /docs/user-guide/mqtt-over-ssl/
+
+- title: Gateway
+  section:
+  - title: SENTIENT Gateway
+    path: /docs/iot-gateway/
+
+- title: Dashboards and widgets
+  section:
+  - title: Dashboards
+    path: /docs/user-guide/dashboards/
+  - title: What is new in SENTIENT IIoT
+    section:
+    - title: Overview
+      path: /docs/dashboards/
+    - title: A dashboard without login
+      path: /docs/dashboards/sharing/
+    - title: Drafts and crash recovery
+      path: /docs/dashboards/crash-recovery/
+    - title: Industrial equipment widgets
+      path: /docs/dashboards/industrial-widgets/
+  - title: Entity aliases
+    path: /docs/user-guide/ui/aliases/
+  - title: Layouts
+    path: /docs/user-guide/ui/layouts/
+  - title: Units and unit conversion
+    path: /docs/user-guide/ui/unit-conversion/
+  - title: Widgets
+    section:
+    - title: Working with widgets
+      path: /docs/user-guide/widgets/
+    - title: Widget library
+      path: /docs/user-guide/ui/widget-library/
+    - title: Widget actions
+      path: /docs/user-guide/ui/widget-actions/
+    - title: Data key settings
+      path: /docs/user-guide/ui/advanced-data-key-configuration/
+    - title: Charts
+      path: /docs/user-guide/ui/chart-widget/
+    - title: Maps
+      path: /docs/user-guide/widgets/map-widgets/
+    - title: Entities table
+      path: /docs/user-guide/ui/entity-table-widget/
+    - title: Markdown/HTML card
+      path: /docs/user-guide/widgets/cards/markdown-html-card/
+  - title: SCADA
+    section:
+    - title: SCADA dashboards
+      path: /docs/user-guide/scada/
+    - title: SCADA symbol editor
+      path: /docs/dashboards/scada-editor/
+    - title: SCADA symbol scripts
+      path: /docs/user-guide/scada/scada-symbols-dev-guide/
+  - title: Image gallery
+    path: /docs/user-guide/image-gallery/
+
+- title: Alarms and notifications
+  section:
+  - title: Working with alarms
+    path: /docs/user-guide/alarms/
+  - title: Alarm rules
+    path: /docs/user-guide/alarm-rules/
+  - title: Notification center
+    path: /docs/user-guide/notifications/
+  - title: Notification channels
+    path: /docs/user-guide/notification-channels/
+  - title: Mail server
+    path: /docs/user-guide/ui/mail-settings/
+  - title: SMS provider
+    path: /docs/user-guide/ui/sms-provider-settings/
+  - title: Slack
+    path: /docs/user-guide/ui/slack-settings/
+  - title: Microsoft Teams
+    path: /docs/user-guide/ui/microsoft-teams-settings/
+
+- title: Reports
+  section:
+  - title: Overview
+    path: /docs/reports/
+  - title: Report templates
+    path: /docs/reports/templates/
+  - title: Report builder
+    path: /docs/reports/builder/
+  - title: Schedule and send
+    path: /docs/reports/scheduling/
+  - title: PDF and spreadsheet export
+    path: /docs/reports/export/
+
+- title: Rule engine and solution hub
+  section:
+  - title: Rule engine overview
+    path: /docs/user-guide/rule-engine-2-0/overview/
+  - title: Getting started with rule chains
+    path: /docs/user-guide/rule-engine-2-0/re-getting-started/
+  - title: Rule nodes
+    section:
+    - title: All nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/
+    - title: Filter nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/filter/
+    - title: Enrichment nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/enrichment/
+    - title: Transformation nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/transformation/
+    - title: Action nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/action/
+    - title: External nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/external/
+    - title: Flow nodes
+      path: /docs/user-guide/rule-engine-2-0/nodes/flow/
+  - title: Queues
+    path: /docs/user-guide/rule-engine-2-5/queues/
+  - title: Script language (Rhai)
+    path: /docs/user-guide/rhai/
+  - title: Templatization
+    path: /docs/user-guide/templatization/
+  - title: Tutorials
+    section:
+    - title: Check incoming values
+      path: /docs/user-guide/rule-engine-2-0/tutorials/validate-incoming-telemetry/
+    - title: Change values on the way
+      path: /docs/user-guide/rule-engine-2-0/tutorials/transform-telemetry/
+    - title: Raise and clear an alarm
+      path: /docs/user-guide/rule-engine-2-0/tutorials/create-clear-alarms/
+    - title: Answer a request of a device
+      path: /docs/user-guide/rule-engine-2-0/tutorials/rpc-reply-tutorial/
+    - title: Call another system
+      path: /docs/user-guide/rule-engine-2-0/tutorials/get-weather-using-rest-api-call/
+    - title: Send an email
+      path: /docs/user-guide/rule-engine-2-0/tutorials/send-email/
+  - title: Solution hub
+    section:
+    - title: Overview
+      path: /docs/solution-hub/
+    - title: Data pipelines
+      path: /docs/solution-hub/pipelines/
+  - title: Integrations
+    section:
+    - title: Overview
+      path: /docs/user-guide/integrations/
+    - title: Data converters
+      path: /docs/user-guide/integrations/decode/
+    - title: HTTP
+      path: /docs/user-guide/integrations/http/
+    - title: MQTT
+      path: /docs/user-guide/integrations/mqtt/
+    - title: LoRaWAN network servers
+      path: /docs/user-guide/integrations/lorawan/
+    - title: Queues and streams
+      path: /docs/user-guide/integrations/queues/
+    - title: 'UDP, TCP and CoAP'
+      path: /docs/user-guide/integrations/sockets/
+- title: Asset health
+  section:
+  - title: Overview
+    path: /docs/asset-health/
+  - title: Set up a machine
+    path: /docs/asset-health/machine-setup/
+  - title: Sensors
+    path: /docs/asset-health/sensors/
+  - title: The page of a machine
+    path: /docs/asset-health/machine-page/
+  - title: Vibration analysis
+    path: /docs/asset-health/vibration-analysis/
+  - title: Waterfall views
+    path: /docs/asset-health/waterfall/
+  - title: Work orders
+    path: /docs/asset-health/work-orders/
+  - title: Inspection routes
+    path: /docs/asset-health/inspection-routes/
+
+- title: AI features
+  section:
+  - title: Overview
+    path: /docs/ai/
+  - title: AI models
+    path: /docs/ai/models/
+  - title: AI assistant
+    path: /docs/ai/assistant/
+  - title: MCP server
+    path: /docs/ai/mcp/
+
+- title: Administration
+  section:
+  - title: Overview
+    path: /docs/administration/
+  - title: Tenants
+    path: /docs/user-guide/ui/tenants/
+  - title: Tenant profiles
+    path: /docs/user-guide/tenant-profiles/
+  - title: Customers
+    path: /docs/user-guide/ui/customers/
+  - title: Users
+    path: /docs/user-guide/ui/users/
+  - title: Roles and permissions
+    path: /docs/administration/roles/
+  - title: Entity groups
+    path: /docs/administration/entity-groups/
+  - title: Security
+    section:
+    - title: Security settings
+      path: /docs/user-guide/ui/security-settings/
+    - title: Two-factor authentication
+      path: /docs/user-guide/two-factor-authentication/
+    - title: OAuth 2.0
+      path: /docs/user-guide/oauth-2-support/
+    - title: Domains
+      path: /docs/administration/domains/
+    - title: API keys
+      path: /docs/user-guide/security/api-keys/
+    - title: Secrets
+      path: /docs/administration/secrets/
+    - title: Encrypted connections
+      path: /docs/user-guide/mqtt-over-ssl/
+  - title: Translations
+    path: /docs/administration/translations/
+  - title: Audit log
+    path: /docs/user-guide/audit-log/
+  - title: API usage and limits
+    path: /docs/administration/api-usage/
+  - title: Version control
+    path: /docs/user-guide/version-control/
+  - title: Task manager
+    path: /docs/administration/task-manager/
+  - title: Home page settings
+    path: /docs/administration/home-page/
+  - title: Mobile app QR code
+    path: /docs/user-guide/ui/mobile-qr-code/
+
+- title: Mobile app
+  section:
+  - title: SENTIENT IIoT mobile app
+    path: /docs/mobile/
+
+- title: Edge
+  section:
+  - title: SENTIENT Edge
+    path: /docs/edge/
+
+- title: Troubleshooting
+  section:
+  - title: Overview
+    path: /docs/troubleshooting/
+  - title: Error catalogue
+    path: /docs/troubleshooting/errors/
+  - title: API error codes
+    path: /docs/troubleshooting/error-codes/
+  - title: Installation and upgrade errors
+    path: /docs/troubleshooting/install-errors/
+  - title: Licence errors
+    path: /docs/troubleshooting/licence-errors/
+  - title: Devices do not connect
+    path: /docs/troubleshooting/device-connection/
+  - title: Gateway errors
+    path: /docs/troubleshooting/gateway-errors/
+  - title: Collect logs for support
+    path: /docs/troubleshooting/logs/
+  - title: FAQ
+    path: /docs/faq/
+
+- title: Reference
+  section:
+  - title: REST API
+    path: /docs/reference/rest-api/
+  - title: Device APIs
+    section:
+    - title: How to connect your device
+      path: /docs/reference/protocols/
+    - title: MQTT
+      path: /docs/reference/mqtt-api/
+    - title: HTTP
+      path: /docs/reference/http-api/
+    - title: CoAP
+      path: /docs/reference/coap-api/
+    - title: LwM2M
+      path: /docs/reference/lwm2m-api/
+    - title: SNMP
+      path: /docs/reference/snmp-api/
+    - title: Gateway MQTT API
+      path: /docs/reference/gateway-mqtt-api/
+  - title: Widget development
+    section:
+    - title: Your own widgets
+      path: /docs/user-guide/contribution/widgets-development/
+    - title: Widget API
+      path: /docs/user-guide/contribution/ui/basic-widget-api/
+  - title: Architecture
+    path: /docs/reference/architecture/
+  - title: Keyboard shortcuts
+    path: /docs/reference/keyboard-shortcuts/
+  - title: Glossary
+    path: /docs/reference/glossary/
+  - title: Release notes
+    path: /docs/reference/release-notes/

@@ -1,0 +1,17 @@
+toc:
+- title: Mobile app
+  section:
+  - title: Overview
+    path: /docs/mobile/
+  - title: Install the app and sign in
+    path: /docs/mobile/getting-started/
+  - title: QR code to sign in
+    path: /docs/user-guide/ui/mobile-qr-code/
+  - title: Actions for the phone
+    path: /docs/mobile/mobile-actions/
+- title: Your own build of the app
+  section:
+  - title: Mobile center
+    path: /docs/mobile-center/mobile-center/
+  - title: Applications
+    path: /docs/mobile-center/applications/

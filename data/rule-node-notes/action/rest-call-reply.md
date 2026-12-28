@@ -1,0 +1,1 @@
+> **Not working in 4.4.3.30.** This node has nothing to answer. The server has no REST API that sends a request into a rule chain and waits for the reply, so a message that reaches this node is not returned to any caller. To answer a device, use the [rpc call reply](/docs/user-guide/rule-engine-2-0/nodes/action/rpc-call-reply/) node.

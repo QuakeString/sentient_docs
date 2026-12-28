@@ -1,0 +1,11 @@
+{#- Copyright © 2016-2025 The SENTIENT Authors. Every training video, by series. -#}
+{%- set d = load_data(path="data/videos.json") -%}
+{% for s in d.series %}
+<h2 id="series-{{ s.id }}">{{ s.id }}. {{ s.title }}</h2>
+<div class="st-video-grid">
+{%- for v in d.videos %}{% if v.series == s.id %}
+<article class="st-video-card"><a class="st-video-thumb" href="https://www.youtube.com/watch?v={{ v.yt }}" target="_blank" rel="noopener" aria-label="Watch video {{ v.n }} on YouTube"><img src="/images/videos/{{ v.n }}.webp" alt="" loading="lazy" width="1280" height="720"><span class="st-video-len">{{ v.length }}</span></a>
+<h3>{{ v.n }} {{ v.title }}</h3><p>{{ v.summary }}</p>{% if v.page %}<a class="st-video-more" href="{{ v.page }}">Read the page</a>{% endif %}</article>
+{%- endif %}{% endfor %}
+</div>
+{% endfor %}

@@ -20,6 +20,8 @@ In edit mode, click **Manage layouts** in the toolbar. Here you
 
 A side layout is good for details: a list in the main layout, and the values of the picked machine beside it.
 
+![The Manage layouts dialog: the layout and its breakpoints](/images/st/dashboard-layouts.webp)
+
 ## Other screen sizes
 
 A layout can be arranged differently for each screen size, called a **breakpoint**:

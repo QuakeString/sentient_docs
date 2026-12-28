@@ -27,6 +27,8 @@ SENTIENT IIoT has an LwM2M server. It works with LwM2M 1.0, 1.1 and 1.2 devices 
 
 The device registers, and the values of the chosen resources arrive as the profile says.
 
+![A new device profile with the transport type LWM2M and its tabs](/images/st/device-profile-lwm2m.webp)
+
 ## Security
 
 | Mode | The device has |

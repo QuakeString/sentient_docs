@@ -312,3 +312,58 @@ shots:
     page: /docs/user-guide/audit-log/
     clip: [56, 50, 1384, 600]
     themes: [light, dark]
+  - id: dashboard-aliases
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - click: "button:has-text('Edit mode')"
+      - wait: 1500
+      - click: "button:has(mat-icon:text-is('devices_other')) >> visible=true"
+      - waitFor: "mat-dialog-container"
+      - wait: 1000
+    capture: "mat-dialog-container"
+    page: /docs/user-guide/ui/aliases/
+    themes: [light, dark]
+  - id: dashboard-layouts
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - click: "button:has-text('Edit mode')"
+      - wait: 1500
+      - click: "button:has-text('Layouts')"
+      - waitFor: "mat-dialog-container"
+      - wait: 1000
+    capture: "mat-dialog-container"
+    page: /docs/user-guide/ui/layouts/
+    themes: [light, dark]
+  - id: dashboard-settings
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - click: "button:has-text('Edit mode')"
+      - wait: 1500
+      - click: "button:has-text('Settings')"
+      - waitFor: "mat-dialog-container"
+      - wait: 1000
+    capture: "mat-dialog-container"
+    page: /docs/user-guide/dashboards/
+    themes: [light, dark]
+  - id: mobile-center
+    url: /mobile-center
+    steps:
+      - wait: 1500
+    clip: [56, 0, 1384, 260]
+    page: /docs/mobile-center/mobile-center/
+    themes: [light, dark]
+  - id: device-profile-lwm2m
+    url: /profiles/deviceProfiles
+    steps:
+      - click: "button:has(mat-icon:text-is('add')) >> visible=true >> nth=0"
+      - click: "button:has-text('Create new device profile') >> visible=true"
+      - waitFor: "mat-dialog-container"
+      - fill: ["mat-dialog-container input[formcontrolname=name]", "Water meter LwM2M"]
+      - click: "button:has-text('Next: Transport configuration')"
+      - wait: 800
+      - click: "mat-dialog-container mat-select[formcontrolname=transportType]"
+      - click: "mat-option:has-text('LwM2M'), mat-option:has-text('LWM2M')"
+      - wait: 1500
+    capture: "mat-dialog-container"
+    page: /docs/reference/lwm2m-api/
+    themes: [light, dark]

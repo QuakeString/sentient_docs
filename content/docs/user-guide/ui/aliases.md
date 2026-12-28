@@ -18,6 +18,8 @@ A widget does not name its device directly. It names an **alias**, and the alias
 4. **Resolve as multiple entities** decides what a widget gets. On: all entities that match, for a table, a map or a chart with one line per machine. Off: the first one, for a widget that shows one machine.
 5. **Add**, then **Save** the aliases and the dashboard.
 
+![The Entity aliases dialog of a dashboard with two aliases](/images/st/dashboard-aliases.webp)
+
 You can also create an alias while you set the data of a widget: type a new name in its **Entity alias** field.
 
 ## Filter types

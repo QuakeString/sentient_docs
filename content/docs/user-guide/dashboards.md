@@ -54,6 +54,8 @@ Unsaved changes live only in this browser tab. Save often while you build a larg
 | **Export** | Downloads the dashboard as JSON, optionally with its images and resources embedded |
 | **Version control** | Commits or restores the dashboard in Git, when [version control](/docs/user-guide/version-control/) is set up |
 
+![The dashboard Settings dialog](/images/st/dashboard-settings.webp)
+
 ## Entity aliases
 
 A widget does not name devices directly: it uses an **alias**, such as `Pumps` or `Selected pump`. The alias says how to find the entities: one named device, all devices of a profile, the devices related to an asset, the entity the user clicked, and so on. Change the alias, and every widget that uses it follows. Edit them under **Entity aliases** in edit mode.

@@ -12,7 +12,16 @@
 
   /* ---------- theme ---------- */
   function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
-  function syncIcon() { var i = $("#themeIcon"); if (i) i.setAttribute("href", isDark() ? "#i-sun" : "#i-moon"); }
+  /* the button shows the chosen mode: Auto (follows the device), Light or Dark */
+  function mode() { return root.dataset.theme === "dark" || root.dataset.theme === "light" ? root.dataset.theme : "auto"; }
+  function syncIcon() {
+    var m = mode(), i = $("#themeIcon"), b = $("#themeBtn");
+    if (i) i.setAttribute("href", m === "auto" ? "#i-auto" : m === "dark" ? "#i-moon" : "#i-sun");
+    if (b) {
+      var label = m === "auto" ? t("theme_auto", "Theme: Auto (follows your device)") : m === "dark" ? t("theme_dark", "Theme: Dark") : t("theme_light", "Theme: Light");
+      b.setAttribute("title", label); b.setAttribute("aria-label", label);
+    }
+  }
   /* screenshots with a -dark twin follow the theme */
   function syncShots() {
     var d = isDark();
@@ -25,15 +34,14 @@
   syncIcon(); syncShots();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { syncIcon(); syncShots(); });
   $("#themeBtn").addEventListener("click", function () {
-    /* picking the theme the system already uses goes back to following the system */
-    var want = isDark() ? "light" : "dark";
-    var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    if (want === sys) {
+    /* Auto, then Light, then Dark, then Auto again */
+    var next = { auto: "light", light: "dark", dark: "auto" }[mode()];
+    if (next === "auto") {
       delete root.dataset.theme;
       try { localStorage.removeItem("st-docs-theme"); } catch (e) {}
     } else {
-      root.dataset.theme = want;
-      try { localStorage.setItem("st-docs-theme", want); } catch (e) {}
+      root.dataset.theme = next;
+      try { localStorage.setItem("st-docs-theme", next); } catch (e) {}
     }
     syncIcon(); syncShots();
   });

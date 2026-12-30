@@ -28,7 +28,7 @@ The gateway can also act as a Modbus server itself, so that another system reads
 
 ## Add a device
 
-Open the **Client** tab and click **Add Slave**. The **Server (Slave)** dialog opens.
+Open the **Client** tab and click **Add Slave**. The **Master (Client)** dialog opens.
 
 | Setting | Meaning |
 |---|---|

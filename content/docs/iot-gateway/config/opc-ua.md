@@ -18,7 +18,7 @@ Many machines and control systems have an OPC UA server. With OPC UA you do not 
 
 ## Find the server
 
-Open the **Server** tab and click **Discover**.
+Open the **Client** tab and click **Discover**.
 
 - You know the address: type it, for example `opc.tcp://192.168.1.40:4840`.
 - You do not know it: click **Scan network**. The gateway searches its own networks on port 4840. A gateway in Docker sees only the container network, so enter yours under **Network to scan**, such as `192.168.1.0/24` or `192.168.1.10-50`. A server on another port needs its address typed in.
@@ -34,17 +34,17 @@ Pick the server from the list. On the right you see what is inside it.
 
 Under **Data mapping** you now find one entry per device. Click **Save**. After a few seconds the status of the connector turns green, and the devices appear under **Devices**. The values come in by themselves each time they change.
 
-## Server settings
+## Client settings
 
 | Setting | Meaning |
 |---|---|
-| **Server endpoint url** | Address of the server, `opc.tcp://host:port/path` |
+| **Endpoint URL** | Address of the server, `opc.tcp://host:port/path` |
 | **Timeout** | Time in milliseconds to wait for the connection |
 | **Security policy** | The security the server asks for. Filled in by **Discover** |
 | Security | **Anonymous**, **Username and Password**, or certificate files. Paths are on the gateway machine |
 | **Enable subscription** | On: the server reports each change by itself. Off: the gateway reads every **Poll period (ms)** |
 | **Scan period (ms)** | How often the gateway looks for new and removed nodes |
-| **Subscription check period (ms)** | How often the gateway checks that its subscriptions are alive |
+| **Sampling interval (ms)** | With subscriptions: how often the server checks the tags for changes |
 | **Show map** | Write the found nodes to the gateway log |
 
 ## A device by hand
@@ -78,6 +78,18 @@ Some machines give values only as the answer of a method. Under **Scheduled meth
 
 - **Attribute updates**: add a key with the tag to write. Changing the shared attribute in SENTIENT IIoT writes it.
 - Or tick read keys and use [Add to RPC write](/docs/iot-gateway/rpc-write/).
+
+## The gateway as an OPC UA server
+
+Open the **Server** tab and switch on **Enable server**. The gateway then provides the values of all its connectors to OPC UA clients, such as a SCADA system or a historian. This needs gateway 4.23.0 and SENTIENT 4.4.3.34 or newer.
+
+1. Under **Security**, set a user name and password, and choose the security policies.
+2. Under **Tags**, click **Add tags** and tick the values.
+3. To let clients write a tag, set its access to **Read and write**, and choose the write method and the limits.
+4. Click **Save**. Enter the endpoint URL shown under **Connection** in the client.
+5. When the client connects for the first time, open **Clients** and click **Trust** beside its certificate.
+
+The **Client** and **Data mapping** tabs can stay empty when you use only the server.
 
 ## When something is wrong
 

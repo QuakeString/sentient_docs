@@ -28,7 +28,7 @@ The gateway can also act as a Modbus server itself, so that another system reads
 
 ## Add a device
 
-Open **Master Connections** and click **Add Slave**. The **Server (Slave)** dialog opens.
+Open the **Client** tab and click **Add Slave**. The **Server (Slave)** dialog opens.
 
 | Setting | Meaning |
 |---|---|
@@ -106,7 +106,12 @@ Use function code 05 or 15 for coils and 06 or 16 for holding registers.
 
 ## The gateway as a Modbus server
 
-Under **Server configuration**, switch on **Enable**. The gateway then answers Modbus requests itself, on the host, port and unit ID you set, with the values you list. Another system, such as a PLC or a building controller, can read them. With **Send data to platform** the values also go to SENTIENT IIoT.
+Open the **Server** tab and switch on **Enable server**. The gateway then provides the values of all its connectors to other systems, such as a PLC or a SCADA system, over TCP, UDP or a serial line. This needs gateway 4.23.0 and SENTIENT 4.4.3.34 or newer.
+
+1. Under **Connection**, set the port and unit ID.
+2. Under **Register map**, click **Add tags** and tick the values. Each value gets its registers.
+3. To let clients write a holding register or a coil, set its access to **Read and write**, and choose the write method and the limits. Input registers and discrete inputs are always read only.
+4. Click **Save**. **Clients** shows who is connected.
 
 ## When something is wrong
 

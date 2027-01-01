@@ -1,6 +1,6 @@
 +++
 title = "Cameras"
-description = "Live CCTV pictures on dashboards: find cameras on the network, add them, and show them next to a machine's values and alarms."
+description = "Live CCTV pictures on dashboards: find cameras on the network, add them, show them next to a machine's values and alarms, record alarm clips and play back."
 
 [extra]
 status = "checked"
@@ -74,11 +74,64 @@ Add the widget **Camera** from the bundle **Video**.
 - **The cameras of a machine:** use the machine (the asset or device the cameras **Watch**) as the datasource. Add its keys, such as belt speed and load, and they show over the picture. An active alarm of the machine puts a banner with its severity and a coloured border on the picture.
 - **A grid:** use an alias that finds several cameras, e.g. all devices of the profile **Camera**. **Columns** sets the grid; **Stream** **Auto** uses the sub stream in a grid.
 
-Each picture has **Save a picture** (a snapshot to your computer) and **Full screen**. A picture that is not on screen stops after a short while and starts again when it comes back into view.
+Each picture has **Playback**, **Save a picture** (a snapshot to your computer) and **Full screen**. A picture that is not on screen stops after a short while and starts again when it comes back into view.
+
+## Recording and clips
+
+Each camera records in one of three ways, set under **Recording** in its settings:
+
+| Record | What is kept |
+|---|---|
+| **Alarm clips** (default) | A rolling 15 minutes, so a clip can start before the alarm. Only saved clips are kept longer. |
+| **Continuous** | Everything, for the hours set in **Keep** (48 by default). Uses the most disk space. |
+| **Off** | Nothing: no clips and no playback. |
+
+The recordings stay on the server (the volume `st-video-data`). Saved clips, each a video and a picture, are kept for 90 days.
+
+**Cameras on a recorder.** When a camera's stream comes from a channel of a Hikvision, HiFocus, Dahua or CP Plus recorder, set **Recorder** to that make (Find cameras does it for you). The recorder keeps the video itself, so SENTIENT IIoT records nothing again: playback and clips play straight from the recorder. Other recorders (ONVIF only) give the live picture, and SENTIENT IIoT records it as for a camera.
+
+### Playback
+
+**Playback** on a camera picture (or in the Cameras list) shows a bar of the last 1, 6 or 24 hours with the recorded stretches marked. Click on the bar to play from that time; the arrow keys step a minute. **Save clip** keeps 30 seconds around the play position, or the last 30 seconds when the live picture shows.
+
+![Playback: the recorded stretches on a time bar and Save clip](/images/st/cameras-playback.webp)
+
+### Clips page
+
+**Entities**, **Cameras**, **Clips** lists the saved clips with their picture, camera, time and reason. Click one to play it, download it or open the camera. Filter by camera and time. A clip that is still being copied shows **Saving** and turns playable a few seconds after its end.
+
+![The Clips page](/images/st/cameras-clips.webp)
+
+### Camera clip rule node
+
+The rule node **camera clip** (Action) saves a clip when a message passes, typically when an alarm starts:
+
+1. Open the rule chain that handles alarms, for example the **Root Rule Chain**.
+2. Add **camera clip** and connect **Device Profile Node** to it with **Alarm Created**.
+3. Leave **Cameras** on **Of the originator**: the clip comes from the originator itself when it is a camera, and from the cameras whose **Watches** setting names it (the cameras on the conveyor whose alarm started). **One camera** always uses the camera you pick.
+4. **Before the event** and **After the event** set the length (10 s and 20 s by default, at most 300 s each).
+
+On an alarm message the clip belongs to the alarm and shows in the alarm's details, under **Clips**. The node adds `cameraClipIds`, `cameraClipCount` and `cameraClipUrl` to the message metadata. Put `${cameraClipUrl}` in a notification template to send a link to the clip with the alarm email or message.
+
+A ready-made rule chain with this node is in [alarm-camera-clips.json](/files/alarm-camera-clips.json): **Rule chains**, **Import rule chain**, then connect **Device Profile Node** to it with **Alarm Created**.
+
+Clips can also be saved over the REST API: `POST /api/camera/{deviceId}/clip` with `startTime` and `endTime` (epoch milliseconds).
+
+## Privacy masks
+
+Areas a camera must not show, such as a neighbour's window or a desk, are hidden under **Privacy masks** in the camera settings: drag on the picture to draw an area, the cross removes one. The areas are covered in every picture SENTIENT IIoT shows: live, playback, clips and their pictures. A downloaded clip file is the camera's full picture.
+
+## SCADA symbol
+
+The SCADA symbol **HP CCTV camera** (bundle **General high-performance SCADA symbols**) marks where a camera films on a SCADA screen. It shows whether the camera is online (the `cameraOnline` time series that SENTIENT saves for each camera), flashes on an alarm, and **On click** can open a dashboard state with the **Camera** widget for that camera.
+
+## Camera licence
+
+A licence sets how many cameras (and recorder channels) a server may have: 4 without a licence or on Basic, 8 on Professional, 16 on Advance, unlimited on Enterprise. Adding a camera past the limit is refused with a message that says so.
 
 ## Who can watch
 
-Watching a camera needs the right **View video** on the camera (Devices). Tenant users and read-only users have it by default; take it away in a role to hide the pictures from someone who may still see the device. Every time someone starts watching, the audit log records a **Video viewed** line with the user and the camera.
+Watching a camera needs the right **View video** on the camera (Devices). Tenant users and read-only users have it by default; take it away in a role to hide the pictures from someone who may still see the device. Every time someone starts watching, or plays back a recording, the audit log records a **Video viewed** line with the user, the camera and, for playback, the time played.
 
 ## When there is no picture
 

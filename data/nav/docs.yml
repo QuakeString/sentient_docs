@@ -106,6 +106,8 @@ toc:
     path: /docs/user-guide/recipes/
   - title: Scheduler
     path: /docs/user-guide/scheduler/
+  - title: Cameras
+    path: /docs/user-guide/cameras/
   - title: Device credentials and connections
     section:
     - title: Device credentials

@@ -117,6 +117,18 @@ A ready-made rule chain with this node is in [alarm-camera-clips.json](/files/al
 
 Clips can also be saved over the REST API: `POST /api/camera/{deviceId}/clip` with `startTime` and `endTime` (epoch milliseconds).
 
+## Cameras at remote sites
+
+When SENTIENT IIoT runs in the cloud or at head office and the cameras are on a plant network, the plant runs [SENTIENT Edge](/docs/edge/) with its **Cameras** switch on. The relay beside the edge reads the cameras; nothing at the plant needs to accept connections from outside.
+
+1. On the server, add the camera as usual (find it, or give its address and login). The server cannot reach it, so **Test connection** fails there; that is expected.
+2. Assign the camera's device to the plant's edge (**Edge instances** › the edge › **Edge devices**). The server sends the camera's settings to the edge, which puts the camera on its own relay.
+3. Open the camera on the server. The server asks the edge to send the picture, and the edge's relay sends it out to the server's port **8890/udp**, encrypted with a key of that site. It stops sending a little after the last viewer closes the picture, so a plant link carries video only while someone watches.
+
+The server's port 8890/udp has to be open from the plants (firewall and cloud security group). The edge sends to the address it uses to reach the server; set `SENTIENT_VIDEO_SITE_HOST` on the edge when video should go to another address.
+
+On the edge itself the camera works like any local camera: live view, recording, clips and the **Camera clip** rule node all run at the plant. Playback of the plant's recordings and clips is on the edge's own pages; the server shows the live picture.
+
 ## Privacy masks
 
 Areas a camera must not show, such as a neighbour's window or a desk, are hidden under **Privacy masks** in the camera settings: drag on the picture to draw an area, the cross removes one. The areas are covered in every picture SENTIENT IIoT shows: live, playback, clips and their pictures. A downloaded clip file is the camera's full picture.
@@ -138,6 +150,7 @@ Watching a camera needs the right **View video** on the camera (Devices). Tenant
 | What you see | What to check |
 |---|---|
 | **Cameras are off on this server** | Turn cameras on (above). |
+| **The camera's Edge did not send the video** | A camera at a remote site: the edge is connected (its status page), its **Cameras** switch is on, and port 8890/udp of the server is open from the plant. |
 | **No picture from the camera** | The address, login and network path from the server to the camera; **Test connection** in the camera settings says what failed. |
 | The **HLS** chip instead of **LIVE** | Port 8189 of the server is closed between the browser and the server. The picture still plays, a few seconds behind. |
 | **Test connection** says the codec plays only in some browsers | The camera sends H.265. Set its stream to H.264 in the camera's own settings for a picture in every browser. |

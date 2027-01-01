@@ -8,6 +8,8 @@ checked = "4.4.3.30"
 +++
 A **data key** is one value that a widget shows: a time series key, an attribute, a field of the entity such as its name, or a field of an alarm. In the data of a widget, click the pencil of a key to open its **Data key configuration**.
 
+![Data key configuration of a flow value: key, label, units, decimals, colour and post-processing](/images/st/widget-data-key.webp)
+
 ## General
 
 | Setting | Does |

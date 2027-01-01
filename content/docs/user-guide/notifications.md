@@ -76,7 +76,7 @@ A **rule** sends a template to recipients when its trigger fires. Click **+** in
 | **Alarm comment** | Someone comments on an alarm | Alarm types, severities; **Notify only user comments** |
 | **Alarm assignment** | An alarm is assigned or unassigned | Alarm types, severities |
 
-> **Note for 4.4.3.30:** the system administrator's triggers **Entities limit**, **New platform version**, **Task processing failure** and **Resources shortage** can be saved but do not send anything yet.
+> **Note for 4.4.3.30:** the system administrator's triggers **API usage limit**, **Entities limit**, **New platform version**, **Rate limits**, **Resources shortage** and **Task processing failure** can be saved but do not send anything yet.
 
 ### Escalation for alarms
 

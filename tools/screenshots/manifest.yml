@@ -6,7 +6,7 @@
 #   as       sysadmin | tenant | none        (default tenant = ST_DOCS_USER)
 #   url      path in the SENTIENT UI; {device:Name}, {asset:Name},
 #            {dashboard:Title} and {ruleChain:Name} are replaced by ids
-#   steps    optional list: {click: sel} {fill: [sel, text]} {press: key}
+#   steps    optional list: {click: sel} {rightClick: sel} {fill: [sel, text]} {press: key}
 #            {hover: sel} {mouse: [x, y]} {wait: ms} {waitFor: sel} {scroll: sel}
 #   capture  optional selector to crop to (default: whole viewport)
 #   clip     optional [x, y, width, height] crop
@@ -366,4 +366,146 @@ shots:
       - wait: 1500
     capture: "mat-dialog-container"
     page: /docs/reference/lwm2m-api/
+    themes: [light, dark]
+  # Widget settings: the panel at the right of a dashboard in edit mode
+  - id: widget-chart-basic
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Flow, last 24 hours'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/ui/chart-widget/
+    themes: [light, dark]
+  - id: widget-chart-data
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Flow, last 24 hours'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - click: "button:has-text('Advanced') >> visible=true"
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/widgets/
+    themes: [light, dark]
+  - id: widget-chart-appearance
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Flow, last 24 hours'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - click: "button:has-text('Advanced') >> visible=true"
+      - click: "button:has(:text-is('Appearance')) >> visible=true"
+      - wait: 800
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/widgets/
+    themes: [light, dark]
+  - id: widget-chart-card
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Flow, last 24 hours'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - click: "button:has-text('Advanced') >> visible=true"
+      - click: "button:has(:text-is('Widget card')) >> visible=true"
+      - wait: 800
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/widgets/
+    themes: [light, dark]
+  - id: widget-chart-layout
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Flow, last 24 hours'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - click: "button:has-text('Advanced') >> visible=true"
+      - click: "button:has(:text-is('Layout')) >> visible=true"
+      - wait: 800
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/widgets/
+    themes: [light, dark]
+  - id: widget-data-key
+    url: /dashboards/{dashboard:Boiler house overview}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Flow, last 24 hours'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - click: "button:has-text('Advanced') >> visible=true"
+      - click: "mat-chip-row button:has(mat-icon:text-is('edit')) >> visible=true >> nth=0"
+      - wait: 1200
+      - mouse: [460, 860]
+      - wait: 400
+    capture: "mat-dialog-container"
+    page: /docs/user-guide/ui/advanced-data-key-configuration/
+    themes: [light, dark]
+  - id: widget-map
+    url: /dashboards/{dashboard:Plant map and tables}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Machines on the site'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/widgets/map-widgets/
+    themes: [light, dark]
+  - id: widget-entities-table
+    url: /dashboards/{dashboard:Plant map and tables}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Pumps'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [488, 0, 952, 900]
+    page: /docs/user-guide/ui/entity-table-widget/
+    themes: [light, dark]
+  - id: widget-markdown
+    url: /dashboards/{dashboard:Plant map and tables}
+    steps:
+      - wait: 1500
+      - click: "button:has-text('Edit mode')"
+      - wait: 800
+      - rightClick: "[data-st-widget-title='Pump note'] >> visible=true >> nth=0"
+      - click: ".cdk-overlay-container button:has-text('edit')"
+      - wait: 1500
+      - click: "button:has(:text-is('Appearance')) >> visible=true"
+      - wait: 800
+      - mouse: [460, 860]
+      - wait: 400
+    clip: [920, 0, 520, 900]
+    page: /docs/user-guide/widgets/cards/markdown-html-card/
     themes: [light, dark]

@@ -38,7 +38,7 @@ A layout can be arranged differently for each screen size, called a **breakpoint
 2. Choose the **Breakpoint** and, with **Copy from**, which arrangement to start with.
 3. In edit mode, pick the breakpoint in the toolbar and move and size the widgets for it. The other sizes stay as they are.
 
-Without an own breakpoint for phones, the widgets of the default arrangement are stacked one under the other on a phone. Each widget then has, on its **Mobile** tab, an **Order**, a **Height**, and **Hide widget in mobile mode**.
+Without an own breakpoint for phones, the widgets of the default arrangement are stacked one under the other on a phone. Each widget then has, on its **Layout** tab under **Mobile**, an **Order**, a **Height**, and **Hide widget in mobile mode**.
 
 On a phone, a side layout is not shown beside the main one. A widget action can open it: **Open right dashboard layout (mobile view)**.
 

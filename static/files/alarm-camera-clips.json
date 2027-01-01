@@ -1,0 +1,59 @@
+{
+  "ruleChain": {
+    "name": "Alarm camera clips",
+    "type": "CORE",
+    "firstRuleNodeId": null,
+    "root": false,
+    "debugMode": false,
+    "configuration": null,
+    "additionalInfo": {
+      "description": "Saves a camera clip when an alarm starts. Connect Device Profile Node to it with Alarm Created."
+    }
+  },
+  "metadata": {
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "additionalInfo": {
+          "layoutX": 320,
+          "layoutY": 150,
+          "description": "Clip of the cameras that watch the alarm's originator: 10 s before to 20 s after."
+        },
+        "type": "org.sentient.rule.engine.action.TbCameraClipNode",
+        "name": "Camera clip",
+        "debugMode": false,
+        "configuration": {
+          "cameraSource": "ORIGINATOR",
+          "cameraId": null,
+          "preSeconds": 10,
+          "postSeconds": 20,
+          "reason": ""
+        }
+      },
+      {
+        "additionalInfo": {
+          "layoutX": 620,
+          "layoutY": 250,
+          "description": "No camera watches the originator, or cameras are off."
+        },
+        "type": "org.sentient.rule.engine.action.TbLogNode",
+        "name": "No camera",
+        "debugMode": false,
+        "configuration": {
+          "scriptLang": "RHAI",
+          "jsScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+          "tbelScript": "return '\\nIncoming message:\\n' + JSON.stringify(msg) + '\\nIncoming metadata:\\n' + JSON.stringify(metadata);",
+          "rhaiScript": "\"\\nIncoming message:\\n\" + stringify(msg) + \"\\nIncoming metadata:\\n\" + stringify(metadata)"
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Failure"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}
